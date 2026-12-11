@@ -16,11 +16,12 @@
   var h = p.get('h') || '945';
   var lang = p.get('lang') || 'ko';
   var sec = p.get('sec') || '';
+  var cb = p.get('cb') || '';
   f.setAttribute('width', w);
   f.setAttribute('height', h);
   f.style.width = w + 'px';
   f.style.height = h + 'px';
-  f.src = 'https://bitcard1-art.github.io/outsourcing-aidodo/?static=1&lang=' + lang + (sec ? '#' + sec : '');
+  f.src = 'https://bitcard1-art.github.io/outsourcing-aidodo/?static=1&lang=' + lang + (sec ? '#' + sec : '') + (cb ? '&cb=' + cb : '');
 })();
 </script>
 </body>
