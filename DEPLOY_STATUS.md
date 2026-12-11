@@ -1,12 +1,13 @@
 # 배포 상태 — AIDODO AI 아웃소싱 (AI BPO) · bpo.aidodo.kr
 
-## 결과 (2026-12-11 19:42 ICT)
+## 결과 (2026-12-11 20:48 ICT · 커스텀 도메인·HTTPS·Search Console 완료)
 
 | 구성 | 값 |
 |---|---|
-| 사이트 | **https://bpo.aidodo.kr/** (커스텀 도메인 — DNS 등록 대기) · 현재 라이브: **https://bitcard1-art.github.io/outsourcing-aidodo/** |
-| 저장소 | GitHub `bitcard1-art/outsourcing-aidodo` (Public) · Pages `main` /(root) · `.nojekyll` |
-| 도메인 | `bpo.aidodo.kr` → uhost CNAME `bitcard1-art.github.io` **미등록**(2026-12-11 19:42 조회 시 A 레코드 없음) |
+| 사이트 | **https://bpo.aidodo.kr/** — HTTP 200, 인증서 `CN=bpo.aidodo.kr` (2026-12-11 ~ 2027-03-11 발급, GitHub/Let’s Encrypt) · `http://bpo.aidodo.kr/` → 301 https |
+| 저장소 | GitHub `bitcard1-art/outsourcing-aidodo` (Public) · Pages `main` /(root) · `.nojekyll` · `CNAME` = `bpo.aidodo.kr` (커밋 `938db3c`) |
+| 도메인 | uhost CNAME `bpo` → `bitcard1-art.github.io` **전파 완료**(공인 DNS 질의 결과 185.199.108~111.153) · Pages Custom domain `bpo.aidodo.kr` · DNS check successful · **Enforce HTTPS 켜짐** |
+| Search Console | 속성 `https://bpo.aidodo.kr/` (URL 접두어) 추가·**소유권 확인 완료**(HTML 파일 `googlefcef9feaf09088bb.html`) · `sitemap.xml` 제출 **성공**(발견 1페이지) · `/` **색인 생성 요청 완료** |
 | 문의 API | `POST https://b2b-aidodo-api.onrender.com/api/rfq` · Render `ALLOWED_ORIGINS` = b2b · aidodo.kr · cloud · **bpo.aidodo.kr** · **bitcard1-art.github.io** (5개, 2026-12-11 19:27 갱신·재배포) |
 | DB | Supabase `vera-market` · `public.b2b_rfq_inquiries` (검증 후 테스트 행 삭제, 테이블 비어 있음) |
 
@@ -39,8 +40,18 @@
 | i18n 키 | HTML 260 = EN 260 (누락 0) |
 | 스크린샷 | `screenshots/` — 데스크톱 1440 KO(서비스·요금)·EN(히어로), 모바일 390 KO(히어로), 문의 접수 완료 화면(1920) |
 
+## 커스텀 도메인 작업 기록 (2026-12-11 20:35~20:48 ICT)
+
+1. DNS 전파 확인(공인 리졸버 A/CNAME 정상) 후 `CNAME` 파일 커밋·푸시 → Pages Custom domain 자동 설정.
+2. 인증서 발급 대기(20:36 활성) → `https://bpo.aidodo.kr/` 200 확인.
+3. Pages 설정에서 Enforce HTTPS 활성(체크) → `http://` 301 확인.
+4. Search Console: 속성 추가 → HTML 파일 방식 자동 인증 → `sitemap.xml` 제출.
+   - 첫 제출(20:36)은 Google 크롤러의 DNS 네거티브 캐시로 "가져올 수 없음" → 20:46 실시간 테스트 정상(DNS 오류 해소) 후 재제출하여 **성공**.
+   - `/` 색인 생성 요청 완료.
+5. CORS는 이미 5개 오리진으로 열려 있어 폼 전송 가능 상태.
+
 ## 남은 일
 
-1. **DNS**: uhost에 `bpo` CNAME → `bitcard1-art.github.io` 등록 → GitHub Pages → Settings → Pages → Custom domain `bpo.aidodo.kr` → Enforce HTTPS. 등록 후 저장소에 `CNAME` 파일(`bpo.aidodo.kr`)을 커밋하면 자동 적용된다. DNS 전에 CNAME을 커밋하면 `github.io` 경로가 리다이렉트되어 검증이 막히므로 순서를 지킨다.
-2. CORS는 이미 5개 오리진으로 열려 있어 DNS 연결 즉시 폼 전송이 된다.
-3. `_preview.html`·`_shot.html`은 스크린샷용 임시 파일로, 촬영 후 저장소에서 제거했다.
+없음. 이후 할 일은 색인 반영 확인(`site:bpo.aidodo.kr`)과, 노출이 시작되면 Search Console 실적·페이지 보고서를 보는 것.
+
+`_preview.html`·`_shot.html`은 스크린샷용 임시 파일로, 촬영 후 저장소에서 제거했다.
