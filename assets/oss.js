@@ -79,7 +79,11 @@
 
   /* ---------- reveal on scroll ---------- */
   var reveals = Array.prototype.slice.call(document.querySelectorAll(".reveal"));
-  if ("IntersectionObserver" in window) {
+  var staticShot = /[?&]static=1/.test(location.search);
+  if (staticShot) {
+    /* screenshot / print capture: show every section without scrolling */
+    reveals.forEach(function (el) { el.classList.add("in"); });
+  } else if ("IntersectionObserver" in window) {
     var io = new IntersectionObserver(function (entries) {
       entries.forEach(function (en) {
         if (en.isIntersecting) { en.target.classList.add("in"); io.unobserve(en.target); }
