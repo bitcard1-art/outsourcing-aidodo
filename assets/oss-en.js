@@ -372,6 +372,20 @@ window.AX_EN = {
   footNote: "AIDODO AI Outsourcing is an AI business process outsourcing (AI BPO) service operated directly by KRSYS Inc. on the KR AX Cloud engine. AI executes; people handle exceptions and approvals. Function scope and status are labelled to separate running in-house systems from designed models, and unverified client results or figures are not published. Payments, refunds and contract confirmations cannot be executed by AI alone, and per-client tenant isolation plus the scope and limits of liability are stated in the contract.",
   footLegal: "No use of information beyond answering inquiries",
 
+  /* related sites · AIDODO ecosystem */
+  ecoHead: "Related Sites · AIDODO Ecosystem",
+  ecoLead: "Four sites run by the same team and the same engine.",
+  ecoBadge: "Current site",
+  ecoLinoName: "AIDODO · Lino",
+  ecoLinoRole: "Unmanned AX diagnosis — one workstream, a 4-page report by email within 24 hours",
+  ecoB2bName: "AIDODO B2B · Global Trade",
+  ecoB2bRole: "Cross-border B2B sourcing desk across seven verticals",
+  ecoCloudName: "KR AX Cloud",
+  ecoCloudRole: "The same engine inside your company — enterprise AI SaaS work infrastructure",
+  ecoBpoName: "AIDODO AI Outsourcing",
+  ecoBpoRole: "Call centre, CS, trade documents and settlement — AI BPO",
+
+
   sending: "Sending…",
   errRequired: "Please enter the company name and email.",
   errEmail: "Please check the email address.",
