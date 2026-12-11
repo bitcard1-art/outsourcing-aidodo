@@ -13,6 +13,7 @@ window.AX_EN = {
   navRisk: "Risk",
   navFaq: "FAQ",
   navCta: "Talk to us",
+  navAccount: "Account",
 
   heroEyebrow: "KRSYS Inc. · AI business process outsourcing (AI BPO) for Korean and global SMEs",
   heroH: "No hiring, no training —<br>hand over the repetitive work<br><em>as a whole</em>",
