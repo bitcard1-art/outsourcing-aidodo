@@ -296,7 +296,7 @@ window.AX_EN = {
   mk4b: "Quoted per case or per person<small>No defined scope, no defined rate</small>",
   mk4c: "Scope and integrations quoted separately<small>Reconciliation, drafts and closing prep (no transfers or payments)</small>",
   mk4d: "AI does the reconciliation and drafts; anything that moves money stays with people",
-  mkGlobal: "<b>Korean and global SMEs can both outsource.</b> Intake in English and Korean is open 24 hours regardless of country, covering CS, overseas sales, trade documents and research on the same basis. Korean customers are settled by tax invoice with VAT excluded; overseas customers are invoiced in <b>USD</b>. USD figures are approximate conversions.",
+  mkGlobal: "<b>Korean and global SMEs can both outsource.</b> Intake in English and Korean is open 24 hours regardless of country, covering CS, overseas sales, trade documents and research on the same basis. Korean customers are settled by tax invoice with VAT excluded; overseas customers are invoiced in <b>USD</b>. USD figures are approximate conversions. Payment and settlement routes for overseas invoices are handled by <a href=\"https://pay.aidodo.kr/\" target=\"_blank\" rel=\"noopener\">AIDODO Pay · pay.aidodo.kr</a>.",
   mkNote: "<b>Basis of the rates.</b> The figures on the left are Korean staffing and BPO market rates surveyed in December 2026 and vary by region, industry, contract length and scope. Our proposed amounts are <b>pre-scope proposals</b>, and all amounts exclude VAT. Korean customers are settled by tax invoice with VAT excluded; overseas customers are invoiced in USD, and USD figures are approximate conversions.",
 
   pgKicker: "Packages",
@@ -375,7 +375,7 @@ window.AX_EN = {
 
   /* related sites · AIDODO ecosystem */
   ecoHead: "Related Sites · AIDODO Ecosystem",
-  ecoLead: "Four sites run by the same team and the same engine.",
+  ecoLead: "Five sites run by the same team and the same engine.",
   ecoBadge: "Current site",
   ecoLinoName: "AIDODO · Lino",
   ecoLinoRole: "Unmanned AX diagnosis — one workstream, a 4-page report by email within 24 hours",
@@ -385,6 +385,8 @@ window.AX_EN = {
   ecoCloudRole: "The same engine inside your company — enterprise AI SaaS work infrastructure",
   ecoBpoName: "AIDODO AI Outsourcing",
   ecoBpoRole: "Call centre, CS, trade documents and settlement — AI BPO",
+  ecoPayName: "AIDODO Pay · Non-Custodial Global Settlement",
+  ecoPayRole: "Non-custodial payment orchestration — Korea and Hong Kong settlement entities",
 
 
   sending: "Sending…",
