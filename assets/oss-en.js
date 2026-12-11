@@ -63,6 +63,10 @@ window.AX_EN = {
   sv2sub: "Inquiries · orders · delivery · bookings and escalation",
   sv2ai: "First response around the clock, FAQ, order and delivery lookups, triage of cases that need a person, multilingual replies",
   sv2hu: "Refunds, compensation, exception approvals, escalated complaints",
+  sv2out: "Daily response log, unresolved queue, report of recurring inquiry types",
+  sv3out: "Contact list, reply report, follow-up schedule",
+  sv4out: "Trade document set, quote comparison, missing-item checklist",
+  sv5out: "Receivables reconciliation, settlement results, closing checklist",
   sv2gu: "Refunds and compensation run only after the approval line, cases it cannot answer are handed over and the handover is logged",
   sv2pf: "<b>Basis</b> PANCK card intake running 24 hours (in-house)",
 
