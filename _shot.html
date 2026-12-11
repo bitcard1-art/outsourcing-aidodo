@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="ko">
+<head><meta charset="utf-8"><title>shot</title><meta name="robots" content="noindex,nofollow">
+<style>html,body{margin:0;padding:0;background:#fff}iframe{border:0;display:block}</style>
+</head>
+<body>
+<iframe id="f" aria-hidden="true" tabindex="-1" title="shot"></iframe>
+<script>
+(function(){
+  var p = new URLSearchParams(location.search);
+  var f = document.getElementById('f');
+  var w = p.get('w') || '1440';
+  var h = p.get('h') || '945';
+  var lang = p.get('lang') || 'ko';
+  var sec = p.get('sec') || '';
+  f.setAttribute('width', w);
+  f.setAttribute('height', h);
+  f.style.width = w + 'px';
+  f.style.height = h + 'px';
+  f.src = './?lang=' + lang + (sec ? '#' + sec : '');
+})();
+</script>
+</body>
+</html>
