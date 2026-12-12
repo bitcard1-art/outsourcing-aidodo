@@ -376,7 +376,7 @@ window.AX_EN = {
 
   /* related sites · AIDODO ecosystem */
   ecoHead: "Related Sites · AIDODO Ecosystem",
-  ecoLead: "Five sites run by the same team and the same engine.",
+  ecoLead: "Eight sites run by the same team and the same engine.",
   ecoBadge: "Current site",
   ecoLinoName: "AIDODO · Lino",
   ecoLinoRole: "Unmanned AX diagnosis — one workstream, a 4-page report by email within 24 hours",
@@ -388,6 +388,12 @@ window.AX_EN = {
   ecoBpoRole: "Call centre, CS, trade documents and settlement — AI BPO",
   ecoPayName: "AIDODO Pay · Non-Custodial Global Settlement",
   ecoPayRole: "Non-custodial payment orchestration — Korea and Hong Kong settlement entities",
+  ecoProName: "AIDODO PRO · Expert twin market",
+  ecoProRole: "Verified experts’ PANC twins take the first consultation and pre-arrangement, 24/7 — 5 languages, PWA",
+  ecoShowcaseName: "AIDODO Showcase · Life and judgement record",
+  ecoShowcaseRole: "One line is enough — it is sorted into a record, and judgement cases feed market research and hiring matches",
+  ecoKamfName: "KAMF · Store AI Manager",
+  ecoKamfRole: "Guest ↔ store — bookings, guidance, proof of visit; the owner’s SNS and tax assistant",
 
 
   sending: "Sending…",
