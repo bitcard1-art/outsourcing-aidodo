@@ -10,10 +10,10 @@ window.AX_EN = {
   navData: "Data",
 
   dtKicker: "Data network we hold",
-  dtH: "Data you can use from day one —<br>69,787 Korean companies · 32,379 overseas buyers",
+  dtH: "Data you can use from day one —<br>108,358 Korean companies · 32,379 overseas buyers",
   dtLead: "The speed of AI BPO comes from the data, not the model. When the pool of who sells, whom to contact and which documents are required is already normalised, the work runs in the first week of the pilot. The figures below were read from the databases we actually hold and clean. Personal contacts and raw e-mail addresses are used inside the outsourced work only and are not published on this site.",
-  dt1v: "69,787",
-  dt1p: "Korean company database: public procurement registry 39,002 + venture-confirmed SMEs 25,964 + Innobiz product companies 4,718 + 103 partners verified on their own official pages.",
+  dt1v: "108,358",
+  dt1p: "Korean company database: public procurement 39,002 + venture-confirmed 25,964 + MainBiz 18,389 + Innobiz 15,881 + KOTRA overseas 4,769 + BI centres 4,029 + Gobiz 221 + 103 partners verified on their own pages. 26,303 of them have a live website.",
   dt1w: "Public data + hand-verified",
   dt1b: "2026-12",
   dt2v: "32,379",
