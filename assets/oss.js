@@ -95,7 +95,7 @@
   }
 
   /* ---------- inquiry form ---------- */
-  var ENDPOINT = window.KRAX_ENDPOINT || "https://b2b-aidodo-api.onrender.com/api/rfq";
+  var ENDPOINT = window.KRAX_ENDPOINT || "https://api.aidodo.kr/api/rfq";
   var form = document.getElementById("rfqForm");
   var errEl = document.getElementById("formErr");
   var resultEl = document.getElementById("result");
@@ -179,8 +179,9 @@
       fetch(ENDPOINT, {
         method: "POST",
         mode: "cors",
+        credentials: "include", /* .aidodo.kr SSO 쿠키 → 로그인 회원 member_id 귀속 */
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(payload)
+        body: JSON.stringify(Object.assign({ site: "bpo" }, payload))
       }).then(function (res) {
         return res.json().catch(function () { return {}; }).then(function (body) {
           return { status: res.status, body: body };
