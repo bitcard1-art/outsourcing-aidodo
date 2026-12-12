@@ -392,6 +392,8 @@ form.rfq{margin-top:18px;display:grid;gap:14px;}
 
 /* ---------- guide flow (5 steps) ---------- */
 .flow.five{grid-template-columns:repeat(5,1fr);}
+.flow.three{grid-template-columns:repeat(3,1fr);}
+.flow.three li:nth-child(3n){border-right:0;}
 
 /* ---------- FAQ ---------- */
 .faq-wrap{margin-top:34px;display:grid;grid-template-columns:.42fr .58fr;gap:30px;align-items:start;}
@@ -533,9 +535,23 @@ form.rfq{margin-top:18px;display:grid;gap:14px;}
 .price-card .pc-price small{display:block;margin-top:3px;font-size:11.5px;font-weight:500;color:var(--muted);letter-spacing:0;}
 
 /* ---------- nav breathing room for the longer brand ---------- */
+@media (max-width:1320px){
+  .nav-links a{padding:8px 7px;}
+}
 @media (max-width:1180px){
   .brand-name{font-size:12.5px;letter-spacing:.07em;}
   .nav-links a{font-size:12.8px;padding:8px 8px;}
+  /* header가 좁아지면 일부 메뉴는 푸터로 넘기고 가로 스크롤을 막는다 */
+  .nav-links a:nth-child(7),.nav-links a:nth-child(8){display:none;}
+}
+@media (max-width:1060px){
+  .nav-links a:nth-child(n+5){display:none;}
+}
+@media (min-width:821px) and (max-width:920px){
+  .nav-cta{display:none;}
+}
+@media (max-width:380px){
+  .nav-cta{display:none;}
 }
 @media (max-width:1040px){
   .brand-sub{display:none;}
