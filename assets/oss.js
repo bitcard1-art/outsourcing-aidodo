@@ -64,6 +64,8 @@
     });
     try { localStorage.setItem("aidodo-bpo-lang", current); } catch (e) {}
     if (submitBtn && submitting) submitBtn.textContent = tr("sending", "접수 중…");
+    renderCalc();
+    syncTableLabels();
   }
 
   Array.prototype.forEach.call(document.querySelectorAll(".lang-btn"), function (b) {
@@ -76,6 +78,117 @@
   try { q = new URLSearchParams(location.search).get("lang"); } catch (e) {}
   if (q === "en" || q === "ko") apply(q);
   else if (stored === "en") apply("en");
+
+  /* ---------- BPO cost calculator (#price) ---------- */
+  var calcEls = {
+    people: document.getElementById("calcPeople"),
+    cost: document.getElementById("calcCost"),
+    ratio: document.getElementById("calcRatio"),
+    bpo: document.getElementById("calcBpo"),
+    peopleOut: document.getElementById("calcPeopleOut"),
+    costOut: document.getElementById("calcCostOut"),
+    ratioOut: document.getElementById("calcRatioOut"),
+    bpoOut: document.getElementById("calcBpoOut"),
+    labor: document.getElementById("calcLabor"),
+    laborSub: document.getElementById("calcLaborSub"),
+    bpoYear: document.getElementById("calcBpoYear"),
+    bpoSub: document.getElementById("calcBpoSub"),
+    gap: document.getElementById("calcGap"),
+    gapSub: document.getElementById("calcGapSub"),
+    barLabor: document.getElementById("calcBarLabor"),
+    barBpo: document.getElementById("calcBarBpo")
+  };
+
+  function numOf(el) {
+    var n = parseFloat(el && el.value);
+    return isFinite(n) ? n : 0;
+  }
+  function nf(n) {
+    return Math.round(n).toLocaleString(current === "en" ? "en-US" : "ko-KR");
+  }
+  function fmtWon(v) {
+    var man = Math.round(v / 10000);
+    if (current === "en") {
+      if (man >= 10) {
+        var m = man / 100;
+        var shown = m >= 10 ? Math.round(m * 10) / 10 : Math.round(m * 100) / 100;
+        return "KRW " + shown.toLocaleString("en-US") + "M";
+      }
+      return "KRW " + (man * 10).toLocaleString("en-US") + "K";
+    }
+    return nf(man) + "만 원";
+  }
+
+  function renderCalc() {
+    if (!calcEls || !calcEls.people) return;
+    var people = numOf(calcEls.people);
+    var perCap = numOf(calcEls.cost) * 10000;
+    var ratioPct = numOf(calcEls.ratio);
+    var monthly = numOf(calcEls.bpo) * 10000;
+    var labor = people * perCap * (ratioPct / 100);
+    var bpoYear = monthly * 12;
+    var gap = labor - bpoYear;
+    var fte = people * (ratioPct / 100);
+
+    if (calcEls.peopleOut) {
+      calcEls.peopleOut.textContent = current === "en"
+        ? people + (people === 1 ? " person" : " people")
+        : nf(people) + "명";
+    }
+    if (calcEls.costOut) calcEls.costOut.textContent = fmtWon(perCap);
+    if (calcEls.ratioOut) calcEls.ratioOut.textContent = nf(ratioPct) + "%";
+    if (calcEls.bpoOut) {
+      calcEls.bpoOut.textContent = current === "en" ? fmtWon(monthly) + " / mo" : "월 " + fmtWon(monthly);
+    }
+
+    if (calcEls.labor) calcEls.labor.textContent = fmtWon(labor);
+    if (calcEls.laborSub) {
+      calcEls.laborSub.textContent = current === "en"
+        ? people + " × " + fmtWon(perCap) + " × " + nf(ratioPct) + "%"
+        : nf(people) + "명 × " + fmtWon(perCap) + " × " + nf(ratioPct) + "%";
+    }
+    if (calcEls.bpoYear) calcEls.bpoYear.textContent = fmtWon(bpoYear);
+    if (calcEls.bpoSub) {
+      calcEls.bpoSub.textContent = current === "en"
+        ? fmtWon(monthly) + " / mo × 12 (VAT excluded)"
+        : "월 " + fmtWon(monthly) + " × 12개월 (VAT 별도)";
+    }
+    if (calcEls.gap) {
+      calcEls.gap.textContent = (gap < 0 ? (current === "en" ? "-" : "−") : "") + fmtWon(Math.abs(gap));
+      calcEls.gap.setAttribute("data-state", gap < 0 ? "negative" : "positive");
+    }
+    if (calcEls.gapSub) {
+      calcEls.gapSub.textContent = gap < 0
+        ? (current === "en" ? "BPO costs more than the staffing equivalent" : "BPO 연간 비용이 인건비 환산보다 큽니다")
+        : (current === "en"
+            ? "≈ " + fte.toFixed(1) + " FTE re-deployed or not hired, per year"
+            : "재배치·채용 대체 기준 약 " + fte.toFixed(1) + "명분");
+    }
+    var max = Math.max(labor, bpoYear, 1);
+    if (calcEls.barLabor) calcEls.barLabor.style.width = (labor / max * 100).toFixed(1) + "%";
+    if (calcEls.barBpo) calcEls.barBpo.style.width = (bpoYear / max * 100).toFixed(1) + "%";
+  }
+
+  Array.prototype.forEach.call(document.querySelectorAll(".cf-range"), function (el) {
+    el.addEventListener("input", renderCalc);
+    el.addEventListener("change", renderCalc);
+  });
+  renderCalc();
+
+  /* 좁은 화면 카드형 표 — 각 셀 앞에 열 이름을 붙인다 (KO/EN 재계산) */
+  function syncTableLabels() {
+    Array.prototype.forEach.call(document.querySelectorAll("table.tbl[data-stack]"), function (tbl) {
+      var heads = Array.prototype.map.call(tbl.querySelectorAll("thead th"), function (th) {
+        return (th.textContent || "").replace(/\s+/g, " ").trim();
+      });
+      Array.prototype.forEach.call(tbl.querySelectorAll("tbody tr"), function (row) {
+        Array.prototype.forEach.call(row.children, function (cell, i) {
+          if (heads[i]) cell.setAttribute("data-label", heads[i]);
+        });
+      });
+    });
+  }
+  syncTableLabels();
 
   /* ---------- reveal on scroll ---------- */
   var reveals = Array.prototype.slice.call(document.querySelectorAll(".reveal"));
