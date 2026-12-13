@@ -94,3 +94,9 @@
 없음. 이후 할 일은 색인 반영 확인(`site:bpo.aidodo.kr`)과, 노출이 시작되면 Search Console 실적·페이지 보고서를 보는 것.
 
 `_preview.html`·`_shot.html`은 스크린샷용 임시 파일로, 촬영 후 저장소에서 제거했다.
+
+## 2026-12-13 — AI 고객센터 임베드 챗봇 (cs.aidodo.kr)
+
+- `index.html` 끝에 한 줄: `<script src="https://cs.aidodo.kr/widget.js" data-site="bpo" defer></script>` — 우측 하단 「AI 상담」 → BPO 상담 AI(05) 인사 → 상담 접수·전체 화면(`https://cs.aidodo.kr/?site=bpo`).
+- 라이브 검증(Playwright 1440×900 · 390×844): 위젯 노출·전담 에이전트 인사말·콘솔 에러 0·페이지 오류 0·가로 넘침 0px(`scrollWidth == innerWidth`).
+- 스크린샷: `work/cs-aidodo/.qa/embed8/bpo-*.png`
