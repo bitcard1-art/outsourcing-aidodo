@@ -1127,7 +1127,7 @@
       });
       logEl.scrollTop = logEl.scrollHeight;
     }
-    logEl.classList.toggle("is-scrolled", logEl.scrollTop > 4);
+    if (logEl.parentElement) logEl.parentElement.classList.toggle("is-scrolled", logEl.scrollTop > 4);
 
     /* 응답 영역 */
     if (box && quick) {
