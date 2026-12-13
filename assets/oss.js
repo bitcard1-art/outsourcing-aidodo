@@ -59,18 +59,18 @@
     document.documentElement.setAttribute("lang", current);
     document.title = current === "en" && EN.metaTitle ? EN.metaTitle : koTitle;
     if (descEl) descEl.setAttribute("content", current === "en" && EN.metaDesc ? EN.metaDesc : koDesc);
-    Array.prototype.forEach.call(document.querySelectorAll(".lang-btn"), function (b) {
-      b.setAttribute("aria-pressed", b.getAttribute("data-lang") === current ? "true" : "false");
-    });
+    var langSel = document.querySelector("[data-lang-select]");
+    if (langSel) langSel.value = current;
+    var langCode = document.querySelector("[data-lang-code]");
+    if (langCode) langCode.textContent = current.toUpperCase();
     try { localStorage.setItem("aidodo-bpo-lang", current); } catch (e) {}
     if (submitBtn && submitting) submitBtn.textContent = tr("sending", "접수 중…");
     renderCalc();
     syncTableLabels();
   }
 
-  Array.prototype.forEach.call(document.querySelectorAll(".lang-btn"), function (b) {
-    b.addEventListener("click", function () { apply(b.getAttribute("data-lang")); });
-  });
+  var langSelect = document.querySelector("[data-lang-select]");
+  if (langSelect) langSelect.addEventListener("change", function () { apply(langSelect.value); });
 
   var stored = null;
   try { stored = localStorage.getItem("aidodo-bpo-lang"); } catch (e) {}
