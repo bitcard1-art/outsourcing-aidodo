@@ -2,6 +2,14 @@
    Korean is the source text in index.html; this file holds the English text
    that oss.js swaps in when the visitor chooses EN. */
 window.AX_EN = {
+
+  heroCloud: "<b>Deciding between running it in-house and handing it over?</b> Compare it first with <a href=\"https://cloud.aidodo.kr\" target=\"_blank\" rel=\"noopener\">KR AX Cloud · cloud.aidodo.kr</a> in <a href=\"#compare\">what you are buying</a> — Cloud is the tool your own team runs; BPO is the work run for you.",
+  priceCloud: "If a monthly retainer is not the right fit yet, compare it with <a href=\"https://cloud.aidodo.kr\" target=\"_blank\" rel=\"noopener\">KR AX Cloud · cloud.aidodo.kr ↗</a>, the same engine inside your own tenant. In Cloud you buy the tool and your team runs it; in BPO we run it. You can start with BPO and move to Cloud later, or keep Cloud and hand only the work that needs outsourcing to BPO.",
+  consent: "I agree to the collection and use of my personal information (required). Company name, contact name, email and the message are used only to answer this outsourcing inquiry and to send a quote, and are deleted once that purpose is served.",
+  consentMore: "Privacy policy",
+  consentErr: "Please agree to the collection and use of your personal information.",
+  replyNote: "We reply within one business day (24 hours on business days) from ydlee@krsys.net, and the reference number lets you follow the progress.",
+  bizAcct: "Account & privacy requests",
   metaTitle: "AIDODO AI Outsourcing — AI BPO for repetitive work, call center, CS and overseas sales | KRSYS Inc.",
   metaDesc: "Hand over repetitive work, call center, CS and overseas sales without hiring or training. AI runs 24 hours on the KR AX Cloud engine and only exceptions and approvals come back to your team. AI business process outsourcing by KRSYS Inc., starting with a two-week pilot.",
 
@@ -51,7 +59,7 @@ window.AX_EN = {
   btnInquiry: "Ask about outsourcing",
   btnPanc: "Ask through the PANCK card ↗",
   btnPilot: "See the 2-week pilot",
-  heroNote: "The PANCK card is open 24 hours · email <a href=\"mailto:bitcard1@gmail.com\">bitcard1@gmail.com</a>",
+  heroNote: "The PANCK card is open 24 hours · email <a href=\"mailto:ydlee@krsys.net\">ydlee@krsys.net</a>",
 
   hcKicker: "Three layers of the arrangement",
   hcTitle: "Your rules · AI runs 24h · only exceptions reach people",
@@ -319,7 +327,7 @@ window.AX_EN = {
   btnSubmit: "Send inquiry",
   btnMail: "Send by email",
   privacy: "The company name, name, email and message you enter are used only to answer this outsourcing inquiry and quote, and are deleted once that purpose is served. They are not shared with third parties for marketing.",
-  formErr: "We could not receive it. Please try again shortly or write to bitcard1@gmail.com.",
+  formErr: "We could not receive it. Please try again shortly or write to ydlee@krsys.net.",
   resH: "Your inquiry has been received",
   resP: "Our team will review it and reply. If you quote the reference number below, we can find it faster.",
   resAgain: "Write another inquiry",
@@ -461,8 +469,8 @@ window.AX_EN = {
   sending: "Sending…",
   errRequired: "Please enter the company name and email.",
   errEmail: "Please check the email address.",
-  errRate: "Too many submissions for now. Please try again shortly or write to bitcard1@gmail.com.",
-  errNetwork: "No network response. Please retry or write to bitcard1@gmail.com.",
+  errRate: "Too many submissions for now. Please try again shortly or write to ydlee@krsys.net.",
+  errNetwork: "No network response. Please retry or write to ydlee@krsys.net.",
   bizName: "KRSYS Inc. · CEO Youngdo Lee",
   bizReg: "Business registration no. 214-87-82859 · E-commerce registration 제2014-경기광명-0064호",
   bizAddr: "B-1008, 60 Haan-ro, Gwangmyeong-si, Gyeonggi-do, Korea (Soha-dong, Gwangmyeong Technopark)",

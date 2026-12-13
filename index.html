@@ -91,7 +91,7 @@
   ]
 }
 </script>
-<link rel="stylesheet" href="assets/oss.css?v=20261212flow">
+<link rel="stylesheet" href="assets/oss.css?v=20261213qa">
 <link rel="stylesheet" href="/assets/legal.css?v=20261212a">
 </head>
 <body>
@@ -139,7 +139,8 @@
           <a class="btn btn-card-light" href="https://panc.krsys.net/c/cmvv6c7eb009jnbb2hehlkf2u" target="_blank" rel="noopener" data-i18n="btnPanc">판크 명함으로 바로 문의 ↗</a>
           <a class="btn btn-ghost-light" href="#price" data-i18n="btnPilot">2주 파일럿 보기</a>
         </div>
-        <p class="hero-note" data-i18n="heroNote">판크 명함은 24시간 열려 있습니다 · 이메일 <a href="mailto:bitcard1@gmail.com">bitcard1@gmail.com</a></p>
+        <p class="hero-cloud" data-i18n="heroCloud"><b>직접 운영할지, 통째로 맡길지 고민된다면</b> — 같은 엔진을 우리 회사에 설치하는 <a href="https://cloud.aidodo.kr" target="_blank" rel="noopener">KR AX Cloud · cloud.aidodo.kr</a>와의 차이를 <a href="#compare">무엇을 사는가</a>에서 먼저 확인하세요. 도구는 사고 운영은 우리 팀이 하는 쪽(Cloud)과, 운영까지 넘기는 쪽(BPO)입니다.</p>
+        <p class="hero-note" data-i18n="heroNote">판크 명함은 24시간 열려 있습니다 · 이메일 <a href="mailto:ydlee@krsys.net">ydlee@krsys.net</a></p>
       </div>
       <aside class="hero-card" aria-label="위탁 구조 요약">
         <h2 data-i18n="hcKicker">위탁 구조 세 층</h2>
@@ -502,6 +503,7 @@
       <span class="kicker" data-i18n="pkKicker">요금 구조</span>
       <h2 class="sec-h" data-i18n="pkH">사람에게 맡길 때의 시세와<br>나란히 놓고 봅니다</h2>
       <p class="sec-lead" data-i18n="pkLead">전담 인력 1명을 주간으로 두는 월정액, 콜당 단가, 무역 BPO 월정액 — 같은 일을 사람에게 맡길 때의 국내 시세입니다(2026년 12월 조사 기준). AIDODO AI BPO는 그 옆에 야간·주말과 기록을 얹고, 아래 구간으로 제안합니다. 국내·해외 중소기업 모두 같은 구간에서 시작하며, 원화와 USD 근사치를 함께 표기합니다.</p>
+      <p class="price-cloud" data-i18n="priceCloud">월정액 위탁이 지금은 부담스럽다면, 같은 엔진을 자사 테넌트로 들이는 <a href="https://cloud.aidodo.kr" target="_blank" rel="noopener">KR AX Cloud · cloud.aidodo.kr ↗</a>와 비교해 보세요. Cloud는 도구를 사서 귀사 팀이 운영하고, BPO는 운영까지 맡기는 쪽입니다. BPO로 시작해 안정된 뒤 Cloud로 옮기거나, Cloud를 쓰다 위탁이 필요한 업무만 BPO로 넘길 수 있습니다.</p>
     </div>
     <div class="tbl-wrap reveal">
       <table class="tbl">
@@ -821,12 +823,17 @@
             <label for="f_hp">website</label>
             <input id="f_hp" name="company_url" type="text" tabindex="-1" autocomplete="off">
           </div>
+          <div class="consent">
+            <input type="checkbox" id="f_consent" name="consent" required>
+            <label for="f_consent"><span data-i18n="consent">개인정보 수집·이용에 동의합니다 (필수). 회사명·이름·이메일·문의 내용을 위탁 문의 응대와 견적 안내 목적으로만 사용하고, 목적이 끝나면 파기합니다.</span> <a href="/privacy.html" target="_blank" rel="noopener" data-i18n="consentMore">개인정보처리방침</a></label>
+          </div>
           <div class="form-foot">
             <button class="btn btn-primary" type="submit" id="submitBtn" data-i18n="btnSubmit">문의 접수하기</button>
-            <a class="btn btn-outline btn-sm" href="mailto:bitcard1@gmail.com?subject=AIDODO%20AI%20%EC%95%84%EC%9B%83%EC%86%8C%EC%8B%B1%20%EC%9C%84%ED%83%81%20%EB%AC%B8%EC%9D%98" data-i18n="btnMail">이메일로 보내기</a>
+            <a class="btn btn-outline btn-sm" href="mailto:ydlee@krsys.net?subject=AIDODO%20AI%20%EC%95%84%EC%9B%83%EC%86%8C%EC%8B%B1%20%EC%9C%84%ED%83%81%20%EB%AC%B8%EC%9D%98" data-i18n="btnMail">이메일로 보내기</a>
           </div>
+          <p class="privacy" data-i18n="replyNote">영업일 기준 24시간 안에 회신합니다. 회신은 ydlee@krsys.net 에서 나가며, 접수번호로 진행 상황을 확인하실 수 있습니다.</p>
           <p class="privacy" data-i18n="privacy">입력하신 회사명·이름·이메일·문의 내용은 위탁 문의 응대와 견적 안내 목적으로만 사용하며, 목적이 끝나면 파기합니다. 마케팅 목적의 제3자 제공은 하지 않습니다.</p>
-          <p class="form-err" id="formErr" role="alert" data-i18n="formErr">접수에 실패했습니다. 잠시 후 다시 시도하시거나 bitcard1@gmail.com 으로 보내 주세요.</p>
+          <p class="form-err" id="formErr" role="alert" data-i18n="formErr">접수에 실패했습니다. 잠시 후 다시 시도하시거나 ydlee@krsys.net 으로 보내 주세요.</p>
         </form>
         <div class="result" id="result" role="status" aria-live="polite">
           <h4 data-i18n="resH">문의가 접수되었습니다</h4>
@@ -845,7 +852,7 @@
           </div>
           <div class="row">
             <div class="k" data-i18n="ct2k">이메일</div>
-            <div class="v"><a href="mailto:bitcard1@gmail.com">bitcard1@gmail.com</a><small data-i18n="ct2s">파일럿 · 견적 문의</small></div>
+            <div class="v"><a href="mailto:ydlee@krsys.net">ydlee@krsys.net</a><small data-i18n="ct2s">파일럿 · 견적 문의</small></div>
           </div>
           <div class="row">
             <div class="k" data-i18n="ct3k">회사</div>
@@ -913,7 +920,7 @@
     <p class="foot-note" data-i18n="footNote">AIDODO AI 아웃소싱은 케이알시스(KRSYS Inc.)가 KR AX Cloud 엔진 위에서 직접 운영하는 AI 업무 아웃소싱(AI BPO)입니다. AI가 실행하고, 예외와 승인은 사람이 합니다. 표시된 업무 범위·상태는 가동 중인 자사 시스템과 설계 단계 모델을 구분해 표기하며, 확인되지 않은 고객사 실적·수치는 게재하지 않습니다. 결제·환불·계약 확정은 AI 단독 실행이 불가하고, 고객사별 테넌트 격리와 위탁 범위·책임 한계를 계약서에 명시합니다.</p>
     <div class="foot-legal">
       <span>© 2026 KRSYS Inc.</span>
-      <span>bitcard1@gmail.com</span>
+      <span>ydlee@krsys.net</span>
       <span data-i18n="footLegal">문의 응대 목적 외 정보 사용 없음</span>
     </div>
     <!-- 사업자 정보 · 이용약관 · 개인정보처리방침 (AIDODO 공통) -->
@@ -922,13 +929,39 @@
       <p class="biz-line" data-i18n="bizReg">사업자등록번호 214-87-82859 · 통신판매업신고 제2014-경기광명-0064호</p>
       <p class="biz-line" data-i18n="bizAddr">경기도 광명시 하안로 60, B동 1008호 (소하동, 광명테크노파크)</p>
       <p class="biz-line"><span data-i18n="bizContact">대표전화 02-1544-7668 · 이메일 ydlee@krsys.net</span> · <a href="https://www.krsys.net" target="_blank" rel="noopener">www.krsys.net</a></p>
-      <p class="biz-links"><a href="/terms.html" data-i18n="bizTerms">이용약관</a><span class="sep" aria-hidden="true">·</span><a href="/privacy.html" data-i18n="bizPrivacy">개인정보처리방침</a><span class="sep" aria-hidden="true">·</span><a href="#biz-info" data-i18n="bizInfo">사업자 정보</a></p>
+      <p class="biz-links"><a href="/terms.html" data-i18n="bizTerms">이용약관</a><span class="sep" aria-hidden="true">·</span><a href="/privacy.html" data-i18n="bizPrivacy">개인정보처리방침</a><span class="sep" aria-hidden="true">·</span><a href="#biz-info" data-i18n="bizInfo">사업자 정보</a><span class="sep" aria-hidden="true">·</span><a href="mailto:ydlee@krsys.net?subject=Account%20%26%20privacy%20request" data-i18n="bizAcct">계정·개인정보 문의</a></p>
     </div>
   </div>
 </footer>
 
-<script src="assets/oss-en.js?v=20261212flow"></script>
-<script src="assets/oss.js?v=20261212sso"></script>
+<script src="assets/oss-en.js?v=20261213qa"></script>
+<script src="assets/oss.js?v=20261213qa"></script>
 <script src="https://cloud.aidodo.kr/assets/account-widget.js?v=20261212bw2" defer></script>
+
+<script>
+/* 로그인 버튼 글자 라벨 — 430px 이하에서도 '로그인'을 유지한다 (QA T06) */
+(function () {
+  var host = document.getElementById('aidodoAccount');
+  if (!host) return;
+  var css = "@media (max-width:430px){:host([data-aidodo-site='bpo']) .aw-btn{padding:0 9px;gap:0;}" +
+    ":host([data-aidodo-site='bpo']) .aw-lbl{display:inline;font-size:12px;letter-spacing:0;}" +
+    ":host([data-aidodo-site='bpo']) .aw-ico{display:none;}}";
+  var tries = 0;
+  (function paint() {
+    var root = host.shadowRoot;
+    if (root && root.querySelector('.aw-root')) {
+      if (!root.querySelector('style[data-bpo-login-label]')) {
+        var st = document.createElement('style');
+        st.setAttribute('data-bpo-login-label', '1');
+        st.textContent = css;
+        root.appendChild(st);
+      }
+      return;
+    }
+    if (tries++ < 80) setTimeout(paint, 100);
+  })();
+})();
+</script>
+
 </body>
 </html>
