@@ -3,6 +3,12 @@
    that oss.js swaps in when the visitor chooses EN. */
 window.AX_EN = {
 
+  pbTag: "NEW",
+  pbT: "EDC pilot workspace",
+  pbS: " — run the duplicate-hold check yourself",
+  pbGo: "bpo.aidodo.kr/edc →",
+  footEdc: "EDC pilot",
+
   heroCloud: "<b>Deciding between running it in-house and handing it over?</b> Compare it first with <a href=\"https://cloud.aidodo.kr\" target=\"_blank\" rel=\"noopener\">AX Cloud · cloud.aidodo.kr</a> in <a href=\"#compare\">what you are buying</a> — Cloud is the tool your own team runs; BPO is the work run for you.",
   priceCloud: "If a monthly retainer is not the right fit yet, compare it with <a href=\"https://cloud.aidodo.kr\" target=\"_blank\" rel=\"noopener\">AX Cloud · cloud.aidodo.kr ↗</a>, the same engine inside your own tenant. In Cloud you buy the tool and your team runs it; in BPO we run it. You can start with BPO and move to Cloud later, or keep Cloud and hand only the work that needs outsourcing to BPO.",
   consent: "I agree to the collection and use of my personal information (required). Company name, contact name, email and the message are used only to answer this outsourcing inquiry and to send a quote, and are deleted once that purpose is served.",
@@ -253,7 +259,7 @@ window.AX_EN = {
   pr3c: "KRSYS runs its repetitive evidence, settlement and confirmation work on the same structure. Any confirmation that moves money is approved by a person.",
   pr4a: "Outbound call center (scripted OB)",
   pr4b: "Designed model · not a live record",
-  pr4c: "A pilot model designed for scripted outbound work at an EDC call center. It is not a live record and is labelled as being at the pilot discussion stage.",
+  pr4c: "A pilot model designed for scripted outbound work at an EDC call center. It is not a live record and is labelled as being at the pilot discussion stage. <a href=\"/edc/\" style=\"color:#B08344;font-weight:650;white-space:nowrap\">Try the pilot workspace →</a>",
   pr5a: "Trade documents · logistics sourcing",
   pr5b: "Desk collaboration · running",
   pr5c: "Uses the document check and freight comparison procedure of the b2b.aidodo.kr trade and logistics desk as it is. It does not replace a customs broker or filing agent.",
