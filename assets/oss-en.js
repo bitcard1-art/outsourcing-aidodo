@@ -8,6 +8,11 @@ window.AX_EN = {
   pbS: " — run the duplicate-hold check yourself",
   pbGo: "bpo.aidodo.kr/edc →",
   footEdc: "EDC pilot",
+  footConsult: "Engagement desk",
+  btnConsult: "Scope, materials & quote",
+  cslB: "Want the scope and materials fixed before you write to us?",
+  cslT: " Set the work, monthly volume, needed materials and order terms in six panels and you get an <b>estimate and a viability draft</b> with them. A submission is reviewed by sales planning, and amounts and contract terms go up for owner approval.",
+  cslBtn: "Open the engagement desk →",
 
   heroCloud: "<b>Deciding between running it in-house and handing it over?</b> Compare it first with <a href=\"https://cloud.aidodo.kr\" target=\"_blank\" rel=\"noopener\">AX Cloud · cloud.aidodo.kr</a> in <a href=\"#compare\">what you are buying</a> — Cloud is the tool your own team runs; BPO is the work run for you.",
   priceCloud: "If a monthly retainer is not the right fit yet, compare it with <a href=\"https://cloud.aidodo.kr\" target=\"_blank\" rel=\"noopener\">AX Cloud · cloud.aidodo.kr ↗</a>, the same engine inside your own tenant. In Cloud you buy the tool and your team runs it; in BPO we run it. You can start with BPO and move to Cloud later, or keep Cloud and hand only the work that needs outsourcing to BPO.",
