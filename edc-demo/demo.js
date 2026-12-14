@@ -902,6 +902,7 @@
     if (!n) { console.warn('[demo] missing node:', state.scn, id); return; }
     state.node = id;
     var rid = state.runId;
+    if (id === 'a_release') markCheck('approval');
 
     if (n.who === 'agent') {
       if (n.mark) markCheck(n.mark);
