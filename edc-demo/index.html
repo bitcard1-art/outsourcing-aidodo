@@ -1,0 +1,466 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>KREP 실스크립트 AI 상담 시뮬레이터 — 중복거래 확인 | AIDODO AI 아웃소싱</title>
+<meta name="description" content="KREP 고객센터 실제 중복거래 스크립트(2026.09 상세본)를 그대로 옮긴 AI 상담 시뮬레이터. 정상·무효·1건 취소 예외·보이스피싱 방어 4개 시나리오를 눌러 보고 귀로 듣고, 전산 처리결과·상담메모·가드레일 체크까지 자동 생성합니다. 가상 가맹점 데이터만 사용합니다.">
+<meta name="author" content="KRSYS Inc. · 이영도 (Founder &amp; Chairman)">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#0F172A">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='13' fill='%230F172A'/%3E%3Cpath d='M18 45 32 18l14 27' stroke='%23fff' stroke-width='4.2' fill='none' stroke-linecap='square'/%3E%3Crect x='42' y='43' width='8' height='8' fill='%23B08344'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="/edc-demo/demo.css?v=20261214a">
+</head>
+<body>
+
+<header class="site-header">
+  <div class="nav-inner">
+    <a class="brand" href="/" aria-label="AIDODO AI 아웃소싱 — 홈">
+      <svg class="brand-mark" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="13" fill="#0F172A"/><path d="M18 45 32 18l14 27" stroke="#fff" stroke-width="4.2" fill="none"/><rect x="42" y="43" width="8" height="8" fill="#B08344"/></svg>
+      <span class="brand-txt">
+        <span class="brand-name">AIDODO AI OUTSOURCING</span>
+        <span class="brand-sub">KRSYS Inc. · KREP SCRIPT DEMO</span>
+      </span>
+    </a>
+    <nav class="nav-links" aria-label="페이지 메뉴">
+      <a href="#sim">시뮬레이터</a>
+      <a href="#scenarios">4개 시나리오</a>
+      <a href="#rules">가드레일</a>
+      <a href="#source">스크립트 근거</a>
+      <a href="#honest">검토 안내</a>
+      <a href="/edc/">EDC 파일럿</a>
+    </nav>
+    <span class="nav-tag" title="검토용 페이지 · 검색 노출 없음">검토용 · noindex</span>
+  </div>
+</header>
+
+<main id="top">
+
+<!-- ================= HERO ================= -->
+<section class="hero">
+  <div class="container">
+    <p class="kicker">KREP 고객센터 중복거래 스크립트 (2026.12)</p>
+    <h1 class="h1">스크립트 그대로, <em>AI가 걸어 보는 통화</em></h1>
+    <p class="lead">
+      받으신 <b>「KREP고객센터 중복거래 스크립트 (2026.12)」</b>의 가장 최신 상세 시트 <b>「(상세)중복거래스크립트_20260917」</b>을 화면 규칙으로 옮겼습니다.
+      카드사·결제수단을 바꿔 가며 4개 시나리오를 직접 눌러 보고, 음성으로도 들어 보십시오.
+      통화가 끝나면 <b>캠페인 처리결과 · 전산 상담메모 · 가드레일 체크</b>가 원문 규칙대로 자동 생성됩니다.
+    </p>
+    <div class="meta-row">
+      <span class="meta-chip"><span class="dot"></span>원문 <b>3개 시트</b> 대조</span>
+      <span class="meta-chip"><span class="dot"></span>상세 스크립트 기준일 <b>2026.05.15 / 수정 2026.09.17</b></span>
+      <span class="meta-chip"><span class="dot"></span>가상 가맹점 <b>광명 하안동 백반집</b> · 실데이터 없음</span>
+      <span class="meta-chip"><span class="dot"></span>음성 <b>브라우저 TTS(ko-KR)</b></span>
+    </div>
+  </div>
+</section>
+
+<!-- ================= SIMULATOR ================= -->
+<section id="sim" class="sec">
+  <div class="container">
+    <div class="sec-head">
+      <div>
+        <p class="sec-no">01 · SIMULATOR</p>
+        <h2>AI 상담 시뮬레이터</h2>
+        <p>가맹점주 자리에서 답하듯 버튼을 누르거나 직접 입력해 보십시오. 상담사 발화는 원문 셀을 그대로 쓰고, 각 발화 옆 <span class="say-src" style="vertical-align:middle">B27</span> 배지에서 원문을 확인할 수 있습니다.</p>
+      </div>
+    </div>
+
+    <div class="sim-wrap">
+      <!-- scenario tabs -->
+      <div class="scn-tabs" role="tablist" aria-label="시나리오 선택">
+        <button class="scn-tab" role="tab" data-scn="s1" aria-selected="true" id="tab-s1" aria-controls="sim-panel">
+          <span class="st-n">①  CASE 1</span>
+          <span class="st-t">정상 결제 · 보류해제</span>
+          <span class="st-s">2건 모두 정상 → 입금요청 → 성함 확인</span>
+        </button>
+        <button class="scn-tab" role="tab" data-scn="s2" aria-selected="false" id="tab-s2" aria-controls="sim-panel">
+          <span class="st-n">②  CASE 2</span>
+          <span class="st-t">1건만 정상 · 무효처리</span>
+          <span class="st-s">신한(취소) ↔ 롯데·하나·삼성·국민·농협(미매입)</span>
+        </button>
+        <button class="scn-tab" role="tab" data-scn="s3" aria-selected="false" id="tab-s3" aria-controls="sim-panel">
+          <span class="st-n">③  CASE 3</span>
+          <span class="st-t">“1건 취소했어요”</span>
+          <span class="st-s">전산 미반영 → 보류건·자동매입건·확인불가 분기</span>
+        </button>
+        <button class="scn-tab" role="tab" data-scn="s4" aria-selected="false" id="tab-s4" aria-controls="sim-panel">
+          <span class="st-n">④  CASE 4</span>
+          <span class="st-t">보이스피싱 의심 · 반론</span>
+          <span class="st-s">센터 소개 · 카드주 개인정보 미보유 · 수신거부</span>
+        </button>
+      </div>
+
+      <!-- settings -->
+      <div class="set-row">
+        <div class="set-cell">
+          <span class="lbl">카드사</span>
+          <span class="sel-wrap">
+            <select id="setCard" aria-label="카드사 선택">
+              <option value="shinhan" selected>신한카드</option>
+              <option value="samsung">삼성카드</option>
+              <option value="lotte">롯데카드</option>
+              <option value="hana">하나카드</option>
+              <option value="kb">국민카드</option>
+              <option value="nh">농협카드</option>
+            </select>
+          </span>
+        </div>
+        <div class="set-cell">
+          <span class="lbl">결제수단</span>
+          <div class="seg" role="group" aria-label="결제수단">
+            <button type="button" data-pay="credit" aria-pressed="true">신용</button>
+            <button type="button" data-pay="check" aria-pressed="false">체크</button>
+          </div>
+        </div>
+        <div class="set-cell">
+          <span class="lbl">가맹점</span>
+          <div class="seg" role="group" aria-label="가맹점 유형">
+            <button type="button" data-mtype="new" aria-pressed="true">신규</button>
+            <button type="button" data-mtype="existing" aria-pressed="false">기존</button>
+          </div>
+        </div>
+        <p class="set-hint" id="setHint"><span>②③에서 <b>카드사 분기</b>가 결과를 바꿉니다 — 설정을 바꾸면 통화가 처음부터 다시 시작됩니다.</span></p>
+      </div>
+
+      <div class="sim-grid">
+        <!-- CALL -->
+        <div class="call-panel" id="sim-panel" role="tabpanel" aria-labelledby="tab-s1">
+          <div class="call-head">
+            <span class="call-live" id="callLive"><span class="pulse"></span><span id="callState">통화 중</span></span>
+            <span class="call-time" id="callTime">00:00</span>
+            <div class="who">
+              <b>KREP 중복거래 확인센터 · 상담사 김서연 <span style="font-weight:500;color:#8FA2BA">(가상)</span></b>
+              <span id="callTarget">발신 → 광명 하안동 백반집 · 2026-12-14</span>
+            </div>
+            <div class="call-tools">
+              <button class="tool-btn" id="btnVoice" aria-pressed="false" title="상담사 음성으로 듣기">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4V5Z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/></svg><span>음성</span>
+              </button>
+              <button class="tool-btn" id="btnAuto" aria-pressed="false" title="기본 답변으로 통화를 끝까지 자동 재생">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 4.5 18 12 6 19.5v-15Z"/></svg><span>자동 재생</span>
+              </button>
+              <button class="tool-btn" id="btnRestart" title="이 시나리오를 처음부터">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 12a8.5 8.5 0 1 0 2.8-6.3"/><path d="M3.5 4.5V10H9"/></svg><span>처음부터</span>
+              </button>
+            </div>
+          </div>
+
+          <ul class="check-strip" aria-label="상담 필수 확인 항목">
+            <li data-check="basic"><span class="bx"></span>기본사항 (가맹점명·사업자번호)</li>
+            <li data-check="tx"><span class="bx"></span>1차 확인 (일자·시간·카드사·금액)</li>
+            <li data-check="approval"><span class="bx"></span>승인번호·취소 여부</li>
+            <li data-check="name"><span class="bx"></span>통화자 성함</li>
+          </ul>
+
+          <div class="call-log" id="log" aria-live="polite" aria-label="통화 내용"><div class="log-fade" aria-hidden="true"></div></div>
+
+          <div class="call-actions">
+            <p class="act-label" id="actLabel">가맹점 답변 선택</p>
+            <div class="opt-list" id="options"></div>
+            <div class="input-row">
+              <input id="freeInput" type="text" autocomplete="off" placeholder="가맹점주 대사 직접 입력" aria-label="가맹점 발화 직접 입력">
+              <button class="btn btn-out btn-sm" id="btnSend">보내기</button>
+            </div>
+            <div class="result-strip" id="resultStrip"></div>
+            <div class="act-foot">
+              <p class="act-note" id="actNote">버튼은 원문 분기 그대로입니다. 직접 입력하면 센터 소개·개인정보·승인취소 같은 반론 응대가 먼저 나갑니다.</p>
+              <a href="#rules" class="btn btn-out btn-sm">가드레일 기준 보기</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- MONITOR -->
+        <aside class="monitor" id="monitor" aria-label="실시간 관제 패널">
+          <div class="mon-head">
+            <b>실시간 관제</b>
+            <span class="sub">통화 종료 시 자동 확정</span>
+            <span class="live"><i></i>LIVE</span>
+          </div>
+          <div class="mon-body">
+            <div class="mcard">
+              <h3><span class="n">1</span>캠페인 처리결과</h3>
+              <div class="body" id="monCampaign"><p class="camp-empty">통화 진행 중 — 확정 전</p></div>
+            </div>
+            <div class="mcard">
+              <h3><span class="n">2</span>전산 상담메모</h3>
+              <div class="body" id="monMemo"><p class="camp-empty">성함 확인 후 자동 작성</p></div>
+            </div>
+            <div class="mcard">
+              <h3><span class="n">3</span>KREP 가드레일 체크</h3>
+              <div class="body"><ul class="guard-list" id="monGuards"></ul></div>
+            </div>
+            <div class="mcard">
+              <h3><span class="n">4</span>통화 기록 (TRACE)</h3>
+              <div class="body">
+                <ul class="trace-list" id="monTrace"></ul>
+                <p class="rule-note" id="monTraceNote">발화·분기·근거 셀을 턴마다 기록합니다.</p>
+                <div style="margin-top:9px;display:flex;gap:6px;flex-wrap:wrap">
+                  <button class="btn btn-out btn-sm" id="btnCopyScript">통화 스크립트 복사</button>
+                </div>
+              </div>
+            </div>
+          </div>
+          <p class="mon-foot">이 패널의 체크는 연출이 아니라 <b>실제 발화문 검사</b> 결과입니다. 금지어(“EDC”), 카드사 오인 방지 문구, 승인취소 권한 고지, 성함 거부 시 지양 멘트를 발화에서 찾아 판정합니다.</p>
+        </aside>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= SCENARIOS ================= -->
+<section id="scenarios" class="sec">
+  <div class="container">
+    <div class="sec-head">
+      <div>
+        <p class="sec-no">02 · SCENARIOS</p>
+        <h2>4개 시나리오 — 원문 어느 셀에서 왔는가</h2>
+        <p>각 카드의 <b>링크</b>를 누르면 그 시나리오로 바로 열립니다. 그대로 전달하셔도 됩니다.</p>
+      </div>
+    </div>
+    <div class="scn-cards">
+      <article class="scn-card">
+        <div class="sc-top"><span class="sc-n">①</span><h3>정상 결제 → 보류해제</h3></div>
+        <ul class="sc-flow">
+          <li>첫인사(신규/기존 분기) → 통화목적 → 거래내역 안내</li>
+          <li>“2건 모두 정상거래 맞습니까?” → <b>네</b> → 모두 입금 요청</li>
+          <li>성함 확인(거부 시 지양 멘트 없이 종료) → 끝인사</li>
+        </ul>
+        <div class="sc-out"><span>보류해제 › 처리완료 › 통화성공</span><span>메모 고객명/보류해제/고객정상결제</span></div>
+        <a href="#s1" data-goto="s1">이 시나리오로 열기 →</a>
+      </article>
+      <article class="scn-card">
+        <div class="sc-top"><span class="sc-n">②</span><h3>1건만 정상 → 무효처리 (카드사 분기)</h3></div>
+        <ul class="sc-flow">
+          <li>“아니요, 1건만” → 정상 승인번호·오결제 사유 확인</li>
+          <li><b>신한</b>: 무효 시 <b>취소</b> 처리 · 영업일 2~3일 내 취소여부 확인</li>
+          <li><b>롯데·하나·삼성·국민·농협</b>: 무효 시 <b>미매입</b> · 신용 “1건만 청구” / 체크 “입금까지 기간 소요”</li>
+          <li>승인취소는 센터 권한 없음 → 가맹점이 카드사로 직접 요청</li>
+        </ul>
+        <div class="sc-out"><span>무효처리 › 처리완료 › 통화성공</span><span>메모 …/1건만 확인됨(맞다고함)(보류승인번호)</span></div>
+        <a href="#s2" data-goto="s2">이 시나리오로 열기 →</a>
+      </article>
+      <article class="scn-card">
+        <div class="sc-top"><span class="sc-n">③</span><h3>“1건 취소했어요” — 전산 미반영 예외</h3></div>
+        <ul class="sc-flow">
+          <li>취소 <b>시점·방법(단말기/벤사/카드사)·승인번호</b> 1차 확인</li>
+          <li>① 보류건 취소 주장 → <b>무효처리</b></li>
+          <li>② 자동매입건 취소 주장 → <b>보류해제</b></li>
+          <li>③ 승인번호 확인불가 → <b>보류›진행중</b> + 익일 전산 확인 후 최종처리</li>
+        </ul>
+        <div class="sc-out"><span>무효처리 / 보류해제 / 보류›진행중›통화성공</span><span>익일 매입내역 조회</span></div>
+        <a href="#s3" data-goto="s3">이 시나리오로 열기 →</a>
+      </article>
+      <article class="scn-card">
+        <div class="sc-top"><span class="sc-n">④</span><h3>보이스피싱 의심 · 반론 · 수신거부</h3></div>
+        <ul class="sc-flow">
+          <li>“어디서 전화했나요? 보이스피싱 아닌가요?” → 광고성 아님 + 센터 소개</li>
+          <li>“손님한테 직접 전화하세요” → 카드주 개인정보 미보유·미컨택</li>
+          <li>직접 센터 연락 → <b>1566-6700</b> 안내(보이스피싱 의심 시 재연락 약속은 하지 않음)</li>
+          <li>수신거부 → 1차 양해 → 미수긍 시 정상거래요청가맹점 등록(관리자 승인)</li>
+        </ul>
+        <div class="sc-out"><span>보류해제 › 임의완료 › 기타</span><span>메모 정상거래요청가맹점</span></div>
+        <a href="#s4" data-goto="s4">이 시나리오로 열기 →</a>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ================= RULES ================= -->
+<section id="rules" class="sec">
+  <div class="container">
+    <div class="sec-head">
+      <div>
+        <p class="sec-no">03 · GUARDRAILS</p>
+        <h2>가드레일과 금지 멘트 (원문 근거)</h2>
+        <p>시뮬레이터가 실제 발화문에서 검사하는 항목과, 원문이 명시한 사용 금지 멘트입니다.</p>
+      </div>
+    </div>
+    <div class="tbl-wrap">
+      <table class="tbl">
+        <thead>
+          <tr><th>항목</th><th>원문 규칙</th><th>근거 셀</th><th>이 데모의 처리</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><b>내부 용어 미사용</b></td>
+            <td>“EDC 등 카드사 센터 용어로 응대 X” — 가맹점에게는 “중복거래 확인센터”로만 소개</td>
+            <td>(상세) B60, B65</td>
+            <td>상담사 발화에서 <span class="tag-no">EDC</span> 검출 시 즉시 <b>✕</b>. 내부 전산 경로(기타문의 › EDC관련문의 › 민원)는 관제 메모에만 표기</td>
+          </tr>
+          <tr>
+            <td><b>카드사 오인 방지</b></td>
+            <td>가맹점이 센터를 카드사 고객센터로 오인하면 “당센터는 해당 카드사는 아니고” 추가 언급</td>
+            <td>(상세) B14, B60</td>
+            <td>‘카드사인가요’ 질문 시 “중복거래 확인센터 / 당센터는 카드사가 아님” 문구 포함 여부 검사</td>
+          </tr>
+          <tr>
+            <td><b>승인취소 권한 한계</b></td>
+            <td>“저희 센터에서는 승인번호 취소 권한이 없기 때문에 가맹점에서 카드사로 직접 요청”</td>
+            <td>(상세) B30, B34, B36</td>
+            <td>무효·취소 응대 시 권한 고지 문구 검사. 신한은 무효=취소 처리라 안내 불필요로 표시</td>
+          </tr>
+          <tr>
+            <td><b>카드사별 분기</b></td>
+            <td>신한: 무효 시 취소 · 영업일 2~3일 확인 / 롯데·하나·삼성·국민·농협: 무효 시 미매입 + 신용·체크 구분</td>
+            <td>(상세) B27, B28</td>
+            <td>설정한 카드사·결제수단에 맞는 문구가 실제로 나갔는지 검사</td>
+          </tr>
+          <tr>
+            <td><b>성함 거부 시</b></td>
+            <td>“불편하시면 말씀 안 해주셔도 됩니다” / <span class="tag-no">금지</span> “카드사로 전달하기 위해 여쭤보았습니다 · 직원분·남성분 확인으로 전달”</td>
+            <td>(상세) B17, B29</td>
+            <td>거부 이후 발화에 ‘직원분 / 남성분 / 여성분’이 있으면 <b>✕</b></td>
+          </tr>
+          <tr>
+            <td><b>거래시간 언급</b></td>
+            <td>“1분 이내 등 거래시간 언급 불가, 짧은 시간으로만 안내”</td>
+            <td>(상세) B62</td>
+            <td>‘1분’ 표현 검출 시 <b>✕</b> — 거래시각(12시 41분)만 안내</td>
+          </tr>
+          <tr>
+            <td><b>카드주 개인정보</b></td>
+            <td>카드사로부터 카드주 연락처 등 개인정보 미제공 · 당센터 카드주 컨택 불가</td>
+            <td>(상세) B31, B67</td>
+            <td>카드주·손님 관련 질문 시 개인정보 미보유 문구 검사</td>
+          </tr>
+          <tr>
+            <td><b>전산 규칙</b></td>
+            <td>보류해제=고객명/고객정상결제 · 무효=고객명/무효처리/1건만 확인됨(보류승인번호) · 보류=진행중</td>
+            <td>(상세) B15, B33, B47</td>
+            <td>통화 종료 시 캠페인 코드·상담메모를 규칙대로 자동 작성</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- ================= SOURCE ================= -->
+<section id="source" class="sec">
+  <div class="container">
+    <div class="sec-head">
+      <div>
+        <p class="sec-no">04 · SOURCE</p>
+        <h2>스크립트 근거 — 셀 단위 대응</h2>
+        <p>화면의 상담사 발화는 아래 셀 문장을 그대로 옮긴 것입니다. (가맹점명·카드사·승인번호만 가상 값으로 치환)</p>
+      </div>
+    </div>
+    <div class="tbl-wrap">
+      <table class="tbl">
+        <thead><tr><th>단계</th><th>원문 셀</th><th>원문 요지</th><th>화면 위치</th></tr></thead>
+        <tbody>
+          <tr><td>첫인사 [기존]</td><td><b>B9</b></td><td>안녕하십니까? 중복거래 확인센터 000입니다. 000 맞습니까?</td><td>①~④ 첫 발화(가맹점=기존)</td></tr>
+          <tr><td>첫인사 [신규]</td><td><b>B12</b></td><td>가맹점을 방문하신 손님의 결제건 중 어제자 중복거래건이 있어 연락드린 중복거래 확인센터 000입니다</td><td>①~④ 첫 발화(가맹점=신규·기본값)</td></tr>
+          <tr><td>선종료(보이스피싱 의심)</td><td><b>B13</b></td><td>광고 영업성 전화 아닙니다 … 통화 목적 재전달 후 첫인사</td><td>④ “보이스피싱 아닌가요?”</td></tr>
+          <tr><td>통화 거부·재통화</td><td><b>B14</b></td><td>통화가능 시간 요청 / 대표번호 1566-6700 / 보이스피싱 의심 시 재연락 약속 X</td><td>④ 바쁨·직접 연락 분기</td></tr>
+          <tr><td>정상 답변 → 보류해제</td><td><b>B16</b></td><td>확인 감사합니다. 해당 거래건 모두 입금 요청 처리하겠습니다.</td><td>① 보류해제</td></tr>
+          <tr><td>성함 확인·끝인사</td><td><b>B17 / B29</b></td><td>성함 확인 부탁 / 거부 시 “불편하시면 말씀 안 해주셔도 됩니다”</td><td>①~④ 종료 단계</td></tr>
+          <tr><td>무효 안내 [신한]</td><td><b>B27</b></td><td>마지막 거래 1건 입금요청 / 나머지 1건 무효 → 취소 · 영업일 2~3일</td><td>② 카드사=신한</td></tr>
+          <tr><td>무효 안내 [롯데·하나·삼성·국민·농협]</td><td><b>B28</b></td><td>무효=미매입 · 신용 1건만 청구 / 체크 입금 기간 소요 · 승인취소는 카드사로</td><td>② 카드사=그 외</td></tr>
+          <tr><td>당센터 승인번호 취소 요구</td><td><b>B30</b></td><td>저희 센터는 승인번호 취소 권한이 없습니다 → 카드사 직접 요청</td><td>② “취소도 해주셔야죠”</td></tr>
+          <tr><td>카드주 연락 여부</td><td><b>B31 / B67</b></td><td>카드주 개인정보 미제공 · 가맹점에만 확인 업무</td><td>④ “손님한테 전화하세요”</td></tr>
+          <tr><td>보류건 무효 유도</td><td><b>B33</b></td><td>자동매입건 먼저 입금 + 보류건 무효 진행 동의 확인</td><td>② 승인번호 선택 분기</td></tr>
+          <tr><td>취소 시점·방법·승인번호 확인</td><td><b>B41~B47</b></td><td>보류건 취소 / 자동매입건 취소 / 확인불가 3분기</td><td>③ 전체</td></tr>
+          <tr><td>정상거래요청가맹점</td><td><b>B54~B55</b></td><td>1차 양해 → 미수긍 시 미발신 등록 안내</td><td>④ 수신거부</td></tr>
+          <tr><td>센터 소개·중복거래 정의</td><td><b>B60~B65</b></td><td>중복거래 확인센터 / 짧은 시간 내 동일 카드·동일 금액 / 매입방식 변경</td><td>④ 반론 응대</td></tr>
+          <tr><td>전산 처리 규칙</td><td><b>B15·B33·B47</b></td><td>캠페인 코드와 상담메모 표기 규칙</td><td>관제 패널 ①②</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="two-col" style="margin-top:14px">
+      <div class="note-card">
+        <h4>시트 3개를 대조한 결과 — 이 샘플이 택한 기준</h4>
+        <ul>
+          <li><b>(상세)중복거래스크립트_20260917</b>이 가장 최신·상세본이라 모든 발화의 기준으로 삼았습니다. 카드사 분기(B27·B28), 승인취소 한계(B30), 3분기 예외(B41~B47)가 여기에만 있습니다.</li>
+          <li><b>중복거래스크립트_2026</b>의 전산 표기(B15·B33·B47·B97)를 그대로 씁니다.</li>
+          <li><b>단축응대스크립트</b>는 “신한카드 중복 거래건으로 연락드렸습니다”처럼 <b>카드사명을 앞세운</b> 옛 표현이 있어, 최신 상세본의 “중복거래 확인센터” 소개와 충돌합니다. 이 샘플은 상세본을 따랐습니다(현장 혼선 여부 확인 필요).</li>
+        </ul>
+      </div>
+      <div class="note-card">
+        <h4>원문에 없어 확정이 필요한 부분 (추정으로 채우지 않음)</h4>
+        <ul>
+          <li>재통화 약속 건의 캠페인 코드 — 원문은 “재통화 약속 진행”만 규정. 이 데모는 <b>보류 › 진행중 › 통화성공</b>으로 표기하고 확정 필요로 남겼습니다.</li>
+          <li>카드사 고객센터 전화번호 — 원문도 “0000-0000” 자리표시자라 <b>[카드사 고객센터 번호]</b>로 두었습니다.</li>
+          <li>상담사명·가맹점·사업자번호·승인번호·금액 — 전부 가상 값입니다.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= HONEST ================= -->
+<section id="honest" class="sec">
+  <div class="container">
+    <div class="sec-head">
+      <div>
+        <p class="sec-no">05 · SCOPE</p>
+        <h2>이 샘플이 하는 것 / 하지 않는 것</h2>
+      </div>
+    </div>
+    <div class="two-col">
+      <div class="note-card" style="border-left-color:var(--ok);background:var(--ok-bg);color:#123F3A">
+        <h4 style="color:#0B4F49">하는 것</h4>
+        <ul>
+          <li>실제 스크립트 <b>4개 분기</b>를 눌러 보는 통화 흐름과, 카드사·결제수단별 문구 차이</li>
+          <li>통화 종료 시 <b>캠페인 코드·상담메모 자동 생성</b>(원문 표기 규칙)</li>
+          <li>발화문 기반 <b>가드레일 자동 검사</b>(금지어·권한 고지·성함 거부 멘트)</li>
+          <li>브라우저 TTS로 <b>귀로 확인</b> — 링크 하나로 PC·휴대폰 모두</li>
+        </ul>
+      </div>
+      <div class="note-card" style="border-left-color:var(--navy);background:var(--soft);color:var(--slate)">
+        <h4>하지 않는 것</h4>
+        <ul>
+          <li><b>실제 발신·녹취·전산 연동은 없습니다.</b> 카드사 시스템에 아무것도 전송되지 않습니다.</li>
+          <li>가맹점 답변 판정은 <b>키워드 규칙</b>입니다. 억양·문맥 판단은 없고, 최종 판단은 상담사·승인자가 합니다.</li>
+          <li>실데이터를 쓰지 않습니다. 새로 고침하면 입력도 사라지고 브라우저 저장소에 남기지 않습니다.</li>
+          <li>음성은 브라우저 내장 TTS입니다. 상용 음성 품질·통화 음질 검증은 별도 과제입니다.</li>
+        </ul>
+      </div>
+    </div>
+    <div class="sec-head" style="margin-top:22px;margin-bottom:0">
+      <p style="font-size:12.5px;color:var(--muted)">문의·피드백: <a href="mailto:ydlee@krsys.net?subject=KREP%20%EC%8B%9C%EB%AE%AC%EB%A0%88%EC%9D%B4%ED%84%B0%20%ED%94%BC%EB%93%9C%EB%B0%B1" style="color:var(--navy);font-weight:700">ydlee@krsys.net</a> · 이동수 이사 · 김명진 팀장 검토용</p>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="foot-top">
+      <div class="foot-brand">
+        <svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="13" fill="#1E2C47"/><path d="M18 45 32 18l14 27" stroke="#fff" stroke-width="4.2" fill="none"/><rect x="42" y="43" width="8" height="8" fill="#B08344"/></svg>
+        <span>
+          <span class="bn">AIDODO AI OUTSOURCING</span>
+          <span class="bs">KRSYS Inc. · KREP SCRIPT DEMO</span>
+        </span>
+      </div>
+      <div class="foot-links">
+        <a href="/">bpo.aidodo.kr</a>
+        <a href="/edc/">EDC 파일럿 워크스페이스</a>
+        <a href="/terms.html">이용약관</a>
+        <a href="/privacy.html">개인정보처리방침</a>
+      </div>
+    </div>
+    <p class="foot-note">이 페이지는 KREP 고객센터 중복거래 스크립트(2026.12)를 화면으로 옮긴 <b>검토용 시뮬레이터</b>입니다. 등장하는 가맹점·사업자번호·승인번호·카드번호·상담사명은 모두 가상이며 실제 고객 정보가 아닙니다. 실제 발신·녹취·전산 전송 기능은 없습니다.</p>
+    <div class="foot-legal">
+      <span>© 2026 KRSYS Inc.</span>
+      <span>ydlee@krsys.net</span>
+      <span>검토용 · 외부 배포 전 문구 확정 필요</span>
+    </div>
+    <div class="biz" aria-label="사업자 정보">
+      <p class="biz-name">주식회사 케이알시스 (KRSYS Inc.) · 대표이사 이영도</p>
+      <p>사업자등록번호 214-87-82859 · 통신판매업신고 제2014-경기광명-0064호</p>
+      <p>경기도 광명시 하안로 60, B동 1008호 (소하동, 광명테크노파크) · 대표전화 02-1544-7668 · www.krsys.net</p>
+    </div>
+  </div>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script src="/edc-demo/demo.js?v=20261214a"></script>
+</body>
+</html>
