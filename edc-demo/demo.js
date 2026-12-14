@@ -72,8 +72,19 @@
         var done = false;
         var fin = function () { if (!done) { done = true; resolve(); } };
         u.onend = fin; u.onerror = fin;
+        var started = false;
+        u.onstart = function () { started = true; };
         try { window.speechSynthesis.speak(u); } catch (e) { fin(); return; }
-        setTimeout(fin, Math.min(26000, 1200 + clean.length * 105));
+        /* 음성이 아예 없는 환경(헤드리스·정책 차단)에서 통화가 멈추지 않도록 */
+        setTimeout(function () {
+          if (started || done) return;
+          var vs = (TTS.supported && window.speechSynthesis.getVoices()) || [];
+          if (vs.length === 0) {
+            fin();
+            if (!TTS.warned) { TTS.warned = true; toast('이 브라우저에서 음성을 찾지 못해 텍스트로 진행합니다.'); }
+          }
+        }, 1600);
+        setTimeout(fin, Math.min(30000, 1400 + clean.length * 110));
       });
     },
     cancel: function () { if (TTS.supported) { try { window.speechSynthesis.cancel(); } catch (e) {} } }
