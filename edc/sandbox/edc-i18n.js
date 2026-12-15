@@ -12,6 +12,7 @@ window.EDC_EN = {
   edcNavQ: "Approval queue",
   edcNavSec: "Security · status",
   edcBack: "AI outsourcing",
+  edcNavLive: "Live console",
 
   edcKicker: "EDC pilot workspace · duplicate-transaction hold check",
   edcH1: "Duplicate-transaction holds,<br><em>run the check yourself</em>",

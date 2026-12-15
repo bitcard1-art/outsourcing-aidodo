@@ -30,6 +30,7 @@ window.CONSULT_EN = {
   cfHs6: "Submit — it goes up for owner approval",
   cfHsFoot: "Nothing leaves this page before you submit.",
   cfJump1: "① Work",
+  cfJump2: "② Scope",
   cfJump3: "② Materials",
   cfJump4: "③ Viability",
   cfJump5: "④ Order terms",
