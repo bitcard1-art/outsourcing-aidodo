@@ -753,7 +753,7 @@
     var txt = L("안녕하세요. " + svcName(s) + " 업무 위탁 검토를 위해 아래 자료를 요청드립니다.\n\n", "Hello,\n\nTo review delegating " + svcName(s) + ", we would like the following:\n\n") +
       miss.join("\n") +
       L("\n\n형식은 평소 쓰시는 파일 그대로 주시면 됩니다. 받는 대로 범위와 가견적을 확정하겠습니다.", "\n\nYour existing files are fine. Once received we will fix the scope and the estimate.") +
-      "\n\n— KRSYS Inc. · AIDODO AI BPO · ydlee@krsys.net";
+      "\n\n— KRSYS Inc. · AIDODO AI BPO · godori@aidodo.kr";
     copyText(txt, L("요청 문구를 복사했습니다.", "Request text copied."));
   });
 
@@ -826,17 +826,17 @@
         if (r.status === 201 || r.status === 200) {
           showDone(r.body && r.body.id ? r.body.id : "", payload);
         } else if (r.status === 429) {
-          err(L("접수가 많아 잠시 제한되었습니다. 잠시 후 다시 시도하시거나 ydlee@krsys.net 으로 보내 주십시오.", "Too many submissions. Retry shortly or email ydlee@krsys.net."));
+          err(L("접수가 많아 잠시 제한되었습니다. 잠시 후 다시 시도하시거나 godori@aidodo.kr 으로 보내 주십시오.", "Too many submissions. Retry shortly or email godori@aidodo.kr."));
         } else if (r.status === 400) {
           var f = (r.body && r.body.fields) || {};
-          err(f.email ? L("이메일 주소를 확인해 주십시오.", "Check the email address.") : f.company ? L("회사명을 입력해 주십시오.", "Enter the company name.") : L("접수에 실패했습니다. 잠시 후 다시 시도하시거나 ydlee@krsys.net 으로 보내 주십시오.", "Submission failed. Retry or email ydlee@krsys.net."));
+          err(f.email ? L("이메일 주소를 확인해 주십시오.", "Check the email address.") : f.company ? L("회사명을 입력해 주십시오.", "Enter the company name.") : L("접수에 실패했습니다. 잠시 후 다시 시도하시거나 godori@aidodo.kr 으로 보내 주십시오.", "Submission failed. Retry or email godori@aidodo.kr."));
         } else {
-          err(L("접수에 실패했습니다. 잠시 후 다시 시도하시거나 ydlee@krsys.net 으로 보내 주십시오.", "Submission failed. Retry or email ydlee@krsys.net."));
+          err(L("접수에 실패했습니다. 잠시 후 다시 시도하시거나 godori@aidodo.kr 으로 보내 주십시오.", "Submission failed. Retry or email godori@aidodo.kr."));
         }
       }).catch(function () {
         btn.disabled = false;
         btn.textContent = old;
-        err(L("네트워크 응답이 없습니다. 다시 시도하시거나 ydlee@krsys.net 으로 보내 주십시오.", "No network response. Retry or email ydlee@krsys.net."));
+        err(L("네트워크 응답이 없습니다. 다시 시도하시거나 godori@aidodo.kr 으로 보내 주십시오.", "No network response. Retry or email godori@aidodo.kr."));
       });
     });
   }

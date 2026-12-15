@@ -5,8 +5,8 @@
 
 - canonical: https://bpo.aidodo.kr/
 - languages: ko(기본) · en — `?lang=ko|en` 또는 상단 언어 선택
-- 운영 주체: 주식회사 케이알시스(KRSYS Inc.) · 창업자이자 의장 이영도 · https://www.krsys.net
-- 문의: https://bpo.aidodo.kr/#inquiry · 판크 명함 https://panc.krsys.net/c/cmvv6c7eb009jnbb2hehlkf2u (24시간 AI 접수) · ydlee@krsys.net · 02-1544-7668
+- 운영 주체: 주식회사 케이알시스(KRSYS Inc.) · AI 아웃소싱·콜센터 본부 (고도희 본부장) · https://www.krsys.net
+- 문의: https://bpo.aidodo.kr/#inquiry · 고도희 본부장 판크 명함 https://panc.krsys.net/c/cmxodpv39001cds6zdq51phbe (24시간 AI 접수) · godori@aidodo.kr · 02-1544-7668
 - 출원특허: 10-2026-0142305 · 10-2026-0142332
 - last-updated: 2026-12-15
 
@@ -120,4 +120,4 @@ BPO의 요금 구조는 **월 위탁 운영료 + 2주 파일럿**이다. Cloud�
 
 ## 15. English summary
 
-AIDODO AI Outsourcing (AI BPO) by KRSYS Inc. takes repetitive work off SMEs — scripted outbound calls, 24/7 tier-1 support, global sales and buyer discovery, trade documents and freight comparison, finance reconciliation support, and research/briefings — with AI agents running on the AX Cloud engine and only exceptions and approvals returning to the client's staff. Start with a **two-week shadow-run pilot, paid at KRW 990k–1.5M (VAT excluded), fully credited against a monthly contract if you continue** — it is not a free trial. Monthly outsourcing fees: CS KRW 990k–1.5M, global sales KRW 990k–1.59M, trade documents KRW 990k–1.59M, research KRW 990k–1.59M, finance and settlement KRW 850k–2.5M; scripted OB KRW 900–1,300 per call. Payments, transfers, contract signing, statutory filing and final pricing stay with the client. Contact: https://bpo.aidodo.kr/#inquiry · ydlee@krsys.net · 02-1544-7668.
+AIDODO AI Outsourcing (AI BPO) by KRSYS Inc. takes repetitive work off SMEs — scripted outbound calls, 24/7 tier-1 support, global sales and buyer discovery, trade documents and freight comparison, finance reconciliation support, and research/briefings — with AI agents running on the AX Cloud engine and only exceptions and approvals returning to the client's staff. Start with a **two-week shadow-run pilot, paid at KRW 990k–1.5M (VAT excluded), fully credited against a monthly contract if you continue** — it is not a free trial. Monthly outsourcing fees: CS KRW 990k–1.5M, global sales KRW 990k–1.59M, trade documents KRW 990k–1.59M, research KRW 990k–1.59M, finance and settlement KRW 850k–2.5M; scripted OB KRW 900–1,300 per call. Payments, transfers, contract signing, statutory filing and final pricing stay with the client. Contact: https://bpo.aidodo.kr/#inquiry · godori@aidodo.kr · 02-1544-7668.
