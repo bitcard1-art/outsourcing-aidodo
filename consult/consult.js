@@ -38,7 +38,7 @@
   function parseISO(s) { if (!s) return null; var p = String(s).split("-"); if (p.length !== 3) return null; var d = new Date(+p[0], +p[1] - 1, +p[2]); return isNaN(d.getTime()) ? null : d; }
   function daysFromNow(s) { var d = parseISO(s); if (!d) return null; var t = new Date(); t.setHours(0, 0, 0, 0); return Math.round((d - t) / 86400000); }
 
-  /* ---------------- 데이터 : 시장 · 6대 업무 ---------------- */
+  /* ---------------- 데이터 : 시장 · 7대 업무 ---------------- */
   var MARKETS = [
     { v: "KR", ko: "대한민국", en: "Korea" },
     { v: "VN", ko: "베트남", en: "Vietnam" },
@@ -143,8 +143,21 @@
       ]
     },
     {
-      id: "ETC", no: "07", ko: "기타 · 사내 AI 구축", en: "Other · in-house AI build",
-      subko: "6대 업무에 딱 맞지 않는 업무·구축", suben: "Work that does not fit the six, or a build",
+      id: "SALES", no: "07", ko: "AI 영업 대행 (B2B·공공)", en: "AI sales outsourcing (B2B · public)",
+      subko: "영업기획 · 나라장터 요건 대조 · 견적·사업계획서 한글(.hwpx) · 유지보수", suben: "Sales planning · tender matching · Korean .hwpx quotes and plans · renewals",
+      feeko: "범위 확정 후 견적", feeen: "Quoted after scoping", unit: ["건", "cases"],
+      materials: [
+        M("표준 단가표·원가표 (STEP 1~6)", "Standard rate and cost table (STEP 1–6)", "견적 초안의 근거가 됩니다.", "The basis of every draft quote."),
+        M("견적서·사업계획서 양식", "Quote and project-plan templates", "법인 양식 그대로 한글 파일로 만듭니다.", "Produces Korean files in your own format."),
+        M("유지보수 계약 원장", "Maintenance contract ledger", "재계약·업셀 대상과 시기를 찾아냅니다.", "Finds renewal and upsell targets."),
+        M("전결 기준·승인선", "Delegation and approval limits", "어디까지 초안하고 어디서 사람이 멈출지 정합니다.", "Sets where drafting ends and a person takes over."),
+        M("입찰 참여 이력·실주 사유", "Tender history and loss reasons", "Bid/No-Bid 판단의 기준을 잡습니다.", "Sets the Bid/No-Bid baseline."),
+        M("공고·입찰 공개 채널", "Public tender channels", "나라장터 등 공개 공고만 수집합니다.", "Collects public notices only.")
+      ]
+    },
+    {
+      id: "ETC", no: "08", ko: "기타 · 사내 AI 구축", en: "Other · in-house AI build",
+      subko: "7대 업무에 딱 맞지 않는 업무·구축", suben: "Work that does not fit the seven, or a build",
       feeko: "범위 확정 후 견적", feeen: "Quoted after scoping", unit: ["식", "project"],
       materials: [
         M("업무 프로세스와 예외 처리", "Process and exception handling", "무엇을 자동화할지 경계를 긋습니다.", "Draws the automation boundary."),

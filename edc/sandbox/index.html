@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>EDC 파일럿 워크스페이스 — 중복거래 보류 확인 체험 | AIDODO AI 아웃소싱</title>
+<meta name="description" content="EDC 중복거래 보류 확인 업무를 직접 돌려 보는 파일럿 워크스페이스. CSV 업로드·비식별화 마스킹 미리보기, 가맹점 사장님 역할 모의 상담(6단계 OB·TRACE 판정 근거), 사람 승인 큐까지. 업로드 원문은 외부로 전송되지 않는 프런트엔드 샌드박스입니다.">
+<meta name="author" content="KRSYS Inc. · 고도희 (Head of AI Outsourcing &amp; Contact Center)">
+<meta name="robots" content="noindex,follow">
+<meta name="theme-color" content="#0F172A">
+<link rel="canonical" href="https://bpo.aidodo.kr/edc/sandbox/">
+<link rel="alternate" hreflang="ko" href="https://bpo.aidodo.kr/edc/sandbox/">
+<link rel="alternate" hreflang="en" href="https://bpo.aidodo.kr/edc/sandbox/?lang=en">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='13' fill='%230F172A'/%3E%3Cpath d='M18 45 32 18l14 27' stroke='%23fff' stroke-width='4.2' fill='none' stroke-linecap='square'/%3E%3Crect x='42' y='43' width='8' height='8' fill='%23B08344'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="/assets/oss.css?v=20261214edc">
+<link rel="stylesheet" href="/edc/sandbox/edc.css?v=20261214f">
+</head>
+<body class="edc-body">
+
+<header class="site-header">
+  <div class="nav-inner">
+    <a class="brand" href="/" aria-label="AIDODO AI 아웃소싱 — 홈">
+      <svg class="brand-mark" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="13" fill="#0F172A"/><path d="M18 45 32 18l14 27" stroke="#fff" stroke-width="4.2" fill="none"/><rect x="42" y="43" width="8" height="8" fill="#B08344"/></svg>
+      <span class="brand-txt">
+        <span class="brand-name"><span class="bn-full">AIDODO AI OUTSOURCING</span><span class="bn-short">AIDODO BPO</span></span>
+        <span class="brand-sub">KRSYS Inc. · EDC PILOT</span>
+      </span>
+    </a>
+    <nav class="nav-links" aria-label="워크스페이스 메뉴">
+      <a href="#criteria" data-i18n="edcNavCrit">프로세스 기준</a>
+      <a href="#upload" data-i18n="edcNavUp">업로드·마스킹</a>
+      <a href="#sim" data-i18n="edcNavSim">모의 상담</a>
+      <a href="#queue" data-i18n="edcNavQ">승인 큐</a>
+      <a href="#security" data-i18n="edcNavSec">보안·상태</a>
+    </nav>
+    <label class="lang-dd" title="언어 선택 · Language">
+      <svg class="lang-dd-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="8.2"/><path d="M3.8 12h16.4M12 3.8c2.2 2.3 3.3 5.1 3.3 8.2s-1.1 5.9-3.3 8.2c-2.2-2.3-3.3-5.1-3.3-8.2s1.1-5.9 3.3-8.2Z"/></svg>
+      <span class="lang-dd-code" data-lang-code>KO</span>
+      <svg class="lang-dd-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M7 10l5 5 5-5"/></svg>
+      <select class="lang-dd-sel" data-lang-select aria-label="언어 선택 · Language">
+        <option value="ko" selected>한국어 (KO)</option>
+        <option value="en">English (EN)</option>
+      </select>
+    </label>
+    <a class="btn btn-outline btn-sm nav-cta edc-back" href="/" data-i18n="edcBack">AI 아웃소싱</a>
+  </div>
+</header>
+
+<main id="top">
+
+<!-- ======================= HERO ======================= -->
+<section class="edc-hero">
+  <div class="container">
+    <p class="edc-eyebrow"><span class="dot"></span><span data-i18n="edcKicker">EDC 파일럿 워크스페이스 · 중복거래 보류 확인</span></p>
+    <div class="edc-hero-grid">
+      <div>
+        <h1 class="edc-h1" data-i18n="edcH1">중복거래 보류 확인,<br><em>직접 돌려 보십시오</em></h1>
+        <p class="edc-lead" data-i18n="edcLead">2026-12-11 「중복거래 보류 처리 프로세스」 3쪽을 화면 규칙으로 그대로 옮겼습니다. CSV를 올려 마스킹본을 확인하고, 가맹점 사장님 자리에서 확인 전화를 받아 보고, 무효·모호 건이 사람 승인 앞에서 멈추는지까지 눌러 볼 수 있습니다.</p>
+        <p class="edc-state"><span class="edc-state-dot" aria-hidden="true"></span><span data-i18n="edcStatePill">프런트엔드 샌드박스 · 업로드 원문 외부 전송 없음 · 통신사 CID 회선 연결 전 단계</span></p>
+        <ul class="edc-badges">
+          <li data-i18n="edcBg1">공통 1분 · 1만 원 초과</li>
+          <li data-i18n="edcBg2">국민카드 30초 · 2만 원 초과</li>
+          <li data-i18n="edcBg3">3건 이상 순차 비교</li>
+          <li data-i18n="edcBg4">최대 3영업일 · 총 6회</li>
+          <li data-i18n="edcBg5">무효는 사람 승인 후 D+1</li>
+        </ul>
+      </div>
+      <aside class="hero-steps" aria-label="체험 순서">
+        <p class="hs-title" data-i18n="edcHsTitle">이 화면에서 하는 일 · 약 3분</p>
+        <ol>
+          <li><b>①</b><span data-i18n="edcHs1">샘플 5건을 불러오거나 CSV를 올립니다</span></li>
+          <li><b>②</b><span data-i18n="edcHs2">외부 AI에 넘길 마스킹본을 확인합니다</span></li>
+          <li><b>③</b><span data-i18n="edcHs3">가맹점 사장님 역할로 확인 전화를 받아 봅니다</span></li>
+          <li><b>④</b><span data-i18n="edcHs4">무효 건이 승인 앞에서 멈추는지 봅니다</span></li>
+        </ol>
+        <p class="hs-foot" data-i18n="edcHsFoot">입력한 것은 이 브라우저 안에만 있습니다.</p>
+      </aside>
+    </div>
+    <nav class="edc-jump" aria-label="구역 바로가기">
+      <a href="#criteria" data-i18n="edcNavCrit">프로세스 기준</a>
+      <a href="#upload" data-i18n="edcNavUp">업로드·마스킹</a>
+      <a href="#sim" data-i18n="edcNavSim">모의 상담</a>
+      <a href="#queue" data-i18n="edcNavQ">승인 큐</a>
+      <a href="#security" data-i18n="edcNavSec">보안·상태</a>
+    </nav>
+  </div>
+</section>
+
+<!-- ======================= 원문 기준 ======================= -->
+<section class="sec" id="criteria">
+  <div class="container">
+    <div class="sec-head">
+      <span class="kicker" data-i18n="edcCriKicker">반영한 프로세스</span>
+      <h2 class="sec-h" data-i18n="edcCriH">원문 3쪽의 기준을,<br>화면에서 판정되는 규칙으로</h2>
+      <p class="sec-lead" data-i18n="edcCriLead">선정 기준·처리 흐름·발신 가드·실패 룰·필수 문항·미동의 번호 처리를 나눠 두었습니다. 판정 키워드와 우선순위는 <b>edc-duplicate-hold.ko v1.0.0</b> 스크립트를 그대로 씁니다.</p>
+    </div>
+    <div class="crit-grid">
+      <article class="crit-card">
+        <span class="crit-no">01</span>
+        <h3 data-i18n="edcC1h">보류 대상 선정 기준</h3>
+        <ul>
+          <li data-i18n="edcC1a">동일 가맹점번호 · 동일 카드번호 · 동일 금액</li>
+          <li data-i18n="edcC1b">거래 간격 1분 이내 — 국민카드는 30초 이내</li>
+          <li data-i18n="edcC1c">승인금액 1만 원 초과 — 국민카드는 2만 원 초과</li>
+          <li data-i18n="edcC1d">3건 이상이면 인접 거래끼리 순차 비교(1↔2, 2↔3)</li>
+        </ul>
+      </article>
+      <article class="crit-card">
+        <span class="crit-no">02</span>
+        <h3 data-i18n="edcC2h">처리 흐름 (D = 승인일)</h3>
+        <ul>
+          <li data-i18n="edcC2a">D+1 새벽 2시 배치로 전일 거래의 중복 여부 확인</li>
+          <li data-i18n="edcC2b">영업일 D+1 배분 — 주말·공휴일 발생분은 다음 영업일 일괄</li>
+          <li data-i18n="edcC2c">2일치 이상인 날은 일괄 보류해제 대상부터 처리, 나머지 배분</li>
+          <li data-i18n="edcC2d">결과 확정 뒤 D+1 매입전송 또는 무효전문 송신</li>
+        </ul>
+      </article>
+      <article class="crit-card">
+        <span class="crit-no">03</span>
+        <h3 data-i18n="edcC3h">업종별 발신 시간대 가드</h3>
+        <ul>
+          <li data-i18n="edcC3a">음식점·카페: 오전 또는 15시 이후 — 11~15시 혼잡 회피</li>
+          <li data-i18n="edcC3b">주점·노래방: 16시 이후</li>
+          <li data-i18n="edcC3c">그 외 업종: 09~20시</li>
+          <li data-i18n="edcC3d">야간 21~08시는 발신하지 않음</li>
+        </ul>
+      </article>
+      <article class="crit-card">
+        <span class="crit-no">04</span>
+        <h3 data-i18n="edcC4h">실패 · 부재중 처리</h3>
+        <ul>
+          <li data-i18n="edcC4a">결번·팩스·번호오류: 당일 보류해제 후 매입전송</li>
+          <li data-i18n="edcC4b">부재중: 최대 3영업일, 하루 2회씩 총 6회 OB</li>
+          <li data-i18n="edcC4c">6회 모두 연결되지 않으면 보류해제 후 매입전송</li>
+          <li data-i18n="edcC4d">모든 보류건은 3영업일 안에 종결 — 미처리 상태 없음</li>
+        </ul>
+      </article>
+      <article class="crit-card is-key">
+        <span class="crit-no">05</span>
+        <h3 data-i18n="edcC5h">무효 응답 필수 3문항 + 통화자 확인</h3>
+        <ul>
+          <li data-i18n="edcC5a">① O건 중 1건만 정상거래가 맞는지</li>
+          <li data-i18n="edcC5b">② 결제가 잘못된 사유가 무엇인지</li>
+          <li data-i18n="edcC5c">③ 마지막 1건은 입금요청, 나머지는 무효거래 안내</li>
+          <li data-i18n="edcC5d">④ 통화자 성함 확인 후 끝인사 — 성함 없이는 종료 불가</li>
+        </ul>
+      </article>
+      <article class="crit-card">
+        <span class="crit-no">06</span>
+        <h3 data-i18n="edcC6h">번호 · 결과 처리</h3>
+        <ul>
+          <li data-i18n="edcC6a">카드사가 제공한 가맹점 대표·담당 번호로만 발신</li>
+          <li data-i18n="edcC6b">통화 중 다른 번호를 안내받으면 수정해 진행</li>
+          <li data-i18n="edcC6c">정보수집 미동의 번호는 해당 건 확인에 1회 사용 후 미저장</li>
+          <li data-i18n="edcC6d">정상거래 응답은 보류해제 → D+1 매입전송</li>
+        </ul>
+      </article>
+    </div>
+    <div class="callout edc-crit-note">
+      <b data-i18n="edcCriNoteB">파일럿이 채우려는 구간.</b>
+      <span data-i18n="edcCriNote">하루 평균 중복보류 약 1,200건을 상담사 8명이 확인합니다. 월요일·연휴 다음 영업일에는 2일치 이상이 몰려, 승인금액 5만 원 이하를 중심으로 전체의 약 30%(하루 360건 규모)를 가맹점 확인 없이 일괄 보류해제하고 있습니다. 이 화면은 그 구간을 전수 확인으로 바꿀 때의 절차를 담았습니다.</span>
+    </div>
+    <p class="edc-source" data-i18n="edcSource">출처: 중복거래 보류 처리 프로세스(2026-12-11, EDC연구팀 전혜윤 차장) · edc-duplicate-hold.ko.json v1.0.0 · 공유용 요약 2026-12-11</p>
+  </div>
+</section>
+
+<!-- ======================= ① 업로드 ======================= -->
+<section class="sec soft" id="upload">
+  <div class="container">
+    <div class="sec-head">
+      <span class="kicker" data-i18n="edcUpKicker">① 업로드 · 마스킹</span>
+      <h2 class="sec-h" data-i18n="edcUpH">CSV를 올리면,<br>밖으로 나갈 모습을 먼저 보여 줍니다</h2>
+      <p class="sec-lead" data-i18n="edcUpLead">엑셀에서 <b>CSV(쉼표로 분리)</b> 또는 <b>텍스트(탭으로 분리)</b>로 저장한 파일을 그대로 올리십시오. 파일은 브라우저 안에서만 읽고 서버·외부 AI로 보내지 않습니다. 아래에서 원문과 외부 AI 전송용 마스킹본을 나란히 확인할 수 있습니다.</p>
+    </div>
+
+    <div class="up-top">
+      <div class="dropzone" id="dropZone" role="button" tabindex="0" aria-label="CSV 또는 TXT 파일 올리기">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M12 16V4m0 0L7.5 8.5M12 4l4.5 4.5"/><path d="M4 15v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3"/></svg>
+        <b data-i18n="edcDropT">파일을 여기에 끌어 놓거나 클릭하십시오</b>
+        <span data-i18n="edcDropS">CSV · TXT(탭 구분) · UTF-8 · 최대 200행 / 5MB</span>
+        <input type="file" id="fileInput" accept=".csv,.txt,.tsv,text/csv,text/plain" hidden>
+      </div>
+      <div class="up-side">
+        <button class="btn btn-primary btn-sm" id="sampleBtn" type="button" data-i18n="edcSampleBtn">샘플 5건 불러오기</button>
+        <button class="btn btn-outline btn-sm" id="clearBtn" type="button" data-i18n="edcClearBtn">비우기</button>
+        <label class="edc-check">
+          <input type="checkbox" id="cardRule" checked>
+          <span data-i18n="edcCardRule">국민카드 별도 기준 적용 (30초 · 2만 원 초과)</span>
+        </label>
+        <p class="up-hint" data-i18n="edcUpHint">샘플은 실제 가맹점이 아닌 예시입니다 — 숯불갈비 2건(공통 기준 대상), 편의점 국민카드 2건(금액 미달), 포차 1건(중복 없음).</p>
+      </div>
+    </div>
+
+    <div class="up-map" id="mapOut" aria-live="polite"></div>
+    <p class="up-err" id="upErr" role="alert"></p>
+
+    <div id="upResult" class="up-result" hidden>
+      <div class="up-stats" id="upStats"></div>
+      <h3 class="up-sub" data-i18n="edcVerdictT">1) 선정 기준 판정 — 왜 이 건이 보류 대상인가</h3>
+      <div class="tbl-wrap">
+        <table class="tbl edc-tbl" id="verdictTbl" data-stack></table>
+      </div>
+      <h3 class="up-sub" data-i18n="edcMaskT2">2) 마스킹 비교 — 원문과 외부 AI 전송용을 나란히</h3>
+      <div class="cmp2" id="maskGrid"></div>
+      <div class="rule-note">
+        <b data-i18n="edcRuleB">마스킹 규칙</b>
+        <span data-i18n="edcRuleT">가맹점명·가맹점번호·거래ID는 순번으로 치환, 연락처는 앞자리와 뒤 4자리만, 카드번호는 뒤 4자리만 남깁니다. 금액·업종·승인일시는 판정에 필요해 유지합니다.</span>
+      </div>
+      <details class="payload">
+        <summary data-i18n="edcPayloadSum">외부 AI 전송용 마스킹 페이로드 보기 (JSON)</summary>
+        <div class="payload-body">
+          <button class="btn btn-outline btn-sm" id="copyPayload" type="button" data-i18n="edcCopy">복사</button>
+          <pre id="payloadPre"></pre>
+        </div>
+      </details>
+      <p class="up-decl" data-i18n="edcDecl">이 화면은 전송하지 않습니다. 위 JSON은 '무엇이 나가고 무엇이 남는지' 보여 주는 견본이며, 실제 연동 시에는 서버가 마스킹 키를 보관하고 외부 AI에는 마스킹본만 전달하는 구조로 설계합니다.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ======================= ② 모의 상담 ======================= -->
+<section class="sec" id="sim">
+  <div class="container">
+    <div class="sec-head">
+      <span class="kicker" data-i18n="edcSimKicker">② 모의 상담</span>
+      <h2 class="sec-h" data-i18n="edcSimH">가맹점 사장님 자리에서,<br>확인 전화를 받아 봅니다</h2>
+      <p class="sec-lead" data-i18n="edcSimLead">시나리오를 고르고 [발신]을 누르면 6단계 OB가 진행됩니다. 응답은 버튼을 누르거나 직접 입력하십시오. 입력한 문장은 키워드 우선순위로 판정되고, TRACE에 판정 근거가 한 줄씩 남습니다.</p>
+    </div>
+
+    <div class="case-grid" id="caseGrid" role="group" aria-label="시나리오 선택"></div>
+
+    <div class="sim-grid">
+      <div class="phone">
+        <div class="call-head">
+          <div class="call-who">
+            <span class="call-label" data-i18n="edcCallLabel">발신 대상</span>
+            <b id="callName">—</b>
+            <span id="callMeta" class="call-meta"></span>
+          </div>
+          <div class="call-clock">
+            <label for="callAt" data-i18n="edcCallAt">발신 시각 (KST)</label>
+            <input type="time" id="callAt" value="19:50">
+            <button class="mini" id="nowBtn" type="button" data-i18n="edcNow">지금</button>
+          </div>
+        </div>
+
+        <ol class="steps-track" id="stepsTrack"></ol>
+
+        <div class="log-wrap">
+          <div class="call-log" id="callLog" aria-live="polite"></div>
+        </div>
+
+        <div class="reply-box" id="replyBox" hidden>
+          <div class="quick" id="quickRow"></div>
+          <div class="reply-input">
+            <input type="text" id="sayInput" data-i18n-ph="edcSayPh" placeholder="사장님 말투로 직접 입력 (예: 1건만 정상입니다)">
+            <button class="btn btn-primary btn-sm" id="sayBtn" type="button" data-i18n="edcSend">전송</button>
+          </div>
+        </div>
+
+        <div class="call-actions">
+          <button class="btn btn-primary btn-sm" id="startBtn" type="button" data-i18n="edcStart">발신 시작</button>
+          <button class="btn btn-outline btn-sm" id="resetCallBtn" type="button" data-i18n="edcReset">다시 시작</button>
+        </div>
+      </div>
+
+      <aside class="trace-pane">
+        <div class="trace-head">
+          <b>TRACE</b>
+          <span data-i18n="edcTraceSub">판정 근거 로그</span>
+          <button class="mini" id="copyTrace" type="button" data-i18n="edcTraceCopy">복사</button>
+        </div>
+        <div class="verdict-card" id="verdictCard" hidden></div>
+        <ol class="trace" id="traceList"></ol>
+        <p class="trace-empty" id="traceEmpty" data-i18n="edcTraceEmpty">아직 기록이 없습니다. 시나리오를 고르고 [발신 시작]을 누르십시오.</p>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<!-- ======================= ②-B 클라우드 웹 음성 상담 (실서버 연동) ======================= -->
+<section class="sec" id="cloud-voice" style="border-top:1px solid var(--line,#e2e8f0)">
+  <div class="container">
+    <div class="sec-head">
+      <span class="kicker">LIVE CLOUD VOICE</span>
+      <h2 class="sec-h">070 회선 없이 바로 테스트하는<br>클라우드 웹 음성 상담</h2>
+      <p class="sec-lead">브라우저 마이크(또는 텍스트)로 말하면 <code>api.aidodo.kr/v1/bpo/voice/session</code> 실서버가 개인정보를 즉시 마스킹한 뒤 AI 응답과 판크(PANC) 상담원 전환 여부를 판정합니다.</p>
+    </div>
+    <div style="background:#fff;border:1px solid #e2e8f0;border-radius:14px;padding:20px;display:grid;gap:14px">
+      <div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;font-size:13px">
+        <label style="display:flex;align-items:center;gap:6px;color:#475569">음성
+          <select id="cvVoiceEngine" style="padding:7px 9px;border:1px solid #cbd5e1;border-radius:8px;font:inherit;font-size:13px">
+            <option value="browser" selected>실시간 · 최적 한국어 음성</option>
+            <option value="natural">AI 자연음성 (Gemini · 준비 후 재생)</option>
+          </select>
+        </label>
+        <label style="display:flex;align-items:center;gap:6px;color:#475569">성우
+          <select id="cvVoice" style="padding:7px 9px;border:1px solid #cbd5e1;border-radius:8px;font:inherit;font-size:13px">
+            <option value="Kore">코레 · 차분한 여성(권장)</option>
+          </select>
+        </label>
+        <button class="btn btn-outline btn-sm" id="cvPreview" type="button">▶ 음성 미리듣기</button>
+        <a class="btn btn-outline btn-sm" href="/callcenter/" style="text-decoration:none">운영 콘솔(큐·DNC) →</a>
+      </div>
+      <div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center">
+        <button class="btn btn-primary btn-sm" id="cvMicBtn" type="button">🎙️ 마이크로 말하기</button>
+        <input type="text" id="cvTextInput" placeholder="예: 운영시간이 어떻게 되나요? 제 번호는 010-1234-5678입니다 / 또는: 환불해 주세요" style="flex:1;min-width:220px;padding:9px 12px;border:1px solid #cbd5e1;border-radius:8px;font:inherit;font-size:14px">
+        <button class="btn btn-outline btn-sm" id="cvSendBtn" type="button">전송 · 음성 응답</button>
+      </div>
+      <div id="cvStatus" style="font-size:13px;color:#475569">대기 중 · 마이크 또는 문장 입력 후 전송을 누르세요.</div>
+      <div id="cvResult" hidden style="background:#f8fafc;border:1px solid #e2e8f0;border-radius:10px;padding:14px;font-size:13.5px;line-height:1.65"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ======================= ③ 승인 큐 ======================= -->
+<section class="sec soft" id="queue">
+  <div class="container">
+    <div class="sec-head">
+      <span class="kicker" data-i18n="edcQKicker">③ 승인 큐</span>
+      <h2 class="sec-h" data-i18n="edcQH">무효·모호는<br>자동으로 나가지 않습니다</h2>
+      <p class="sec-lead" data-i18n="edcQLead">시뮬레이션에서 무효·모호·거절 판정이 나오면 이 큐에 멈춥니다. 승인자 이름을 적고 [승인]을 눌러야 D+1 무효전문이 예약되고, [반려]하면 재확인으로 돌아갑니다. 승인 기록에는 누가·언제 확정했는지가 남습니다.</p>
+    </div>
+
+    <div class="q-bar">
+      <label class="q-approver">
+        <span data-i18n="edcQApprover">승인자 (필수)</span>
+        <input type="text" id="approver" data-i18n-ph="edcQApproverPh" placeholder="예: 김명진">
+      </label>
+      <button class="btn btn-outline btn-sm" id="seedBtn" type="button" data-i18n="edcQSeed">예시 1건 채우기</button>
+      <button class="btn btn-outline btn-sm" id="clearQueue" type="button" data-i18n="edcQClear">큐 비우기</button>
+    </div>
+    <p class="q-err" id="qErr" role="alert"></p>
+
+    <div class="tbl-wrap">
+      <table class="tbl edc-q-tbl" id="queueTbl" data-stack></table>
+    </div>
+    <p class="q-note" data-i18n="edcQNote">샌드박스이므로 실제 무효전문·매입 전송은 일어나지 않습니다. 표시되는 전송 예정일은 오늘(KST) 기준 다음 영업일로 계산합니다.</p>
+  </div>
+</section>
+
+<!-- ======================= ④ 보안 · 상태 ======================= -->
+<section class="sec dark" id="security">
+  <div class="container">
+    <div class="sec-head">
+      <span class="kicker" data-i18n="edcSecKicker">④ 보안 통제 · 현재 상태</span>
+      <h2 class="sec-h" data-i18n="edcSecH">다섯 가지 통제와,<br>지금 할 수 없는 것</h2>
+      <p class="sec-lead" data-i18n="edcSecLead">담당자가 데이터 유출을 걱정하지 않으려면, 나가는 것과 나가지 않는 것이 화면에서 구분되어야 합니다. 아래 다섯 가지가 이 워크스페이스에 적용된 통제이고, 그 아래가 아직 되지 않는 부분입니다.</p>
+    </div>
+    <div class="ctrl-grid">
+      <article class="ctrl"><span class="ctrl-no">01</span><h3 data-i18n="edcS1h">원문 외부 미전송</h3><p data-i18n="edcS1p">업로드 파일은 브라우저 메모리에서만 파싱합니다. 이 페이지는 업로드·시뮬레이션 조작 중 서버나 외부 AI로 데이터를 보내는 요청을 만들지 않습니다.</p></article>
+      <article class="ctrl"><span class="ctrl-no">02</span><h3 data-i18n="edcS2h">비식별화 마스킹</h3><p data-i18n="edcS2p">가맹점·가맹점번호·거래ID는 순번으로, 연락처는 앞자리와 뒤 4자리만, 카드번호는 뒤 4자리만 남깁니다. 마스킹본을 먼저 보고 나서 전송 여부를 정합니다.</p></article>
+      <article class="ctrl"><span class="ctrl-no">03</span><h3 data-i18n="edcS3h">무효·모호 자동 전송 차단</h3><p data-i18n="edcS3p">무효 판정과 불확실 발화는 승인 대기 큐에 멈춥니다. 사람이 승인한 뒤에만 D+1 무효전문으로 이어지고, 반려하면 재확인으로 돌아갑니다.</p></article>
+      <article class="ctrl"><span class="ctrl-no">04</span><h3 data-i18n="edcS4h">미동의 번호 미저장</h3><p data-i18n="edcS4p">카드사 제공 가맹점 번호로만 발신합니다. 통화 중 안내받은 다른 번호는 진행에만 쓰고, 정보수집에 동의하지 않은 번호는 해당 건 확인 1회 사용 후 저장하지 않습니다.</p></article>
+      <article class="ctrl"><span class="ctrl-no">05</span><h3 data-i18n="edcS5h">녹취 · 판정 근거 기록</h3><p data-i18n="edcS5p">통화마다 단계·발화·필수 문항 충족·판정 키워드·통화자 확인을 TRACE에 남깁니다. 나중에 "왜 무효로 판정했는지"를 로그 한 줄로 설명할 수 있어야 합니다.</p></article>
+    </div>
+
+    <div class="honest">
+      <h3 data-i18n="edcHonestH">지금 이 화면에서 되지 않는 것</h3>
+      <ul>
+        <li data-i18n="edcHonest1"><b>실제 발신·녹취 없음</b> — 통신사 CID 회선과 연결되기 전 단계입니다. 전화는 걸리지 않고, 녹취도 남지 않습니다.</li>
+        <li data-i18n="edcHonest2"><b>실제 전문·매입 전송 없음</b> — 승인·반려는 화면 안의 상태만 바꿉니다. 카드사 전문, 매입전송, 보류해제는 일어나지 않습니다.</li>
+        <li data-i18n="edcHonest3"><b>실데이터 미보관</b> — 올린 파일은 새로 고침하면 사라집니다. 브라우저 저장소에도 남기지 않습니다.</li>
+        <li data-i18n="edcHonest4"><b>판정은 데모 규칙</b> — 키워드 우선순위로 판정합니다. 억양·문맥 판단은 없고, 최종 판단은 상담사와 승인자가 합니다.</li>
+      </ul>
+      <p class="honest-how" data-i18n="edcHonestHow">확인 방법: 브라우저 개발자 도구의 Network 탭을 열고 파일을 올리거나 시뮬레이션을 조작해 보십시오. 데이터를 담은 요청이 발생하지 않습니다(페이지 로딩 시 이미 받은 스크립트·폰트 제외).</p>
+    </div>
+
+    <div class="sec-links">
+      <a class="btn btn-light btn-sm" href="/" data-i18n="edcLinkHome">bpo.aidodo.kr 메인으로</a>
+      <a class="btn btn-ghost-light btn-sm" href="/#proof" data-i18n="edcLinkProof">실증·표기 원칙</a>
+      <a class="btn btn-ghost-light btn-sm" href="mailto:godori@aidodo.kr?subject=EDC%20%ED%8C%8C%EC%9D%BC%EB%9F%BF%20%EB%AC%B8%EC%9D%98">godori@aidodo.kr</a>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="foot-top">
+      <div class="foot-brand">
+        <svg class="fm" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="13" fill="#1E2C47"/><path d="M18 45 32 18l14 27" stroke="#fff" stroke-width="4.2" fill="none"/><rect x="42" y="43" width="8" height="8" fill="#B08344"/></svg>
+        <span>
+          <span class="bn">AIDODO AI OUTSOURCING</span>
+          <span class="bs">KRSYS Inc. · EDC PILOT</span>
+        </span>
+      </div>
+      <div class="foot-links">
+        <a href="/" data-i18n="edcLinkHome">bpo.aidodo.kr 메인으로</a>
+        <a href="/#svc" data-i18n="edcFootSvc">6대 업무</a>
+        <a href="/#proof" data-i18n="edcFootProof">실증·표기</a>
+        <a href="/terms.html" data-i18n="edcFootTerms">이용약관</a>
+        <a href="/privacy.html" data-i18n="edcFootPrivacy">개인정보처리방침</a>
+      </div>
+    </div>
+    <p class="foot-note" data-i18n="edcFootNote">이 페이지는 케이알시스 EDC 중복거래 확인 파일럿의 프런트엔드 샌드박스입니다. 예시 가맹점·카드번호·연락처는 모두 가상이며 실제 고객 정보가 아닙니다. 업로드한 파일은 외부로 전송되지 않습니다.</p>
+    <div class="foot-legal">
+      <span>© 2026 KRSYS Inc.</span>
+      <span>godori@aidodo.kr</span>
+      <span data-i18n="edcFootLegal">파일럿 검토용 · 외부 배포 전 문구 확정 필요</span>
+    </div>
+    <div class="biz" id="biz-info" aria-label="사업자 정보">
+      <p class="biz-name" data-i18n="edcBizName">주식회사 케이알시스 (KRSYS Inc.) · 대표이사 이영도</p>
+      <p class="biz-line" data-i18n="edcBizReg">사업자등록번호 214-87-82859 · 통신판매업신고 제2014-경기광명-0064호</p>
+      <p class="biz-line" data-i18n="edcBizAddr">경기도 광명시 하안로 60, B동 1008호 (소하동, 광명테크노파크)</p>
+      <p class="biz-line"><span data-i18n="edcBizTel">대표전화 02-1544-7668 · 이메일 godori@aidodo.kr</span> · <a href="https://www.krsys.net" target="_blank" rel="noopener">www.krsys.net</a></p>
+    </div>
+  </div>
+</footer>
+
+<script src="/edc/sandbox/edc-i18n.js?v=20261214b"></script>
+<script src="/edc/sandbox/edc.js?v=20261214c"></script>
+<!-- AIDODO AI 고객센터 — 전 사이트 공통 임베드 챗봇 (cs.aidodo.kr) -->
+<script src="https://cs.aidodo.kr/widget.js" data-site="bpo" defer></script>
+</body>
+</html>

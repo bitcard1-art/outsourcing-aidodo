@@ -4,10 +4,12 @@
 window.AX_EN = {
 
   pbTag: "NEW",
-  pbT: "EDC pilot workspace",
-  pbS: " — run the duplicate-hold check yourself",
+  pbT: "EDC AI contact center console",
+  pbS: " — six AI agents in parallel · 1,200-case batch · PANC PPR desk",
   pbGo: "bpo.aidodo.kr/edc →",
-  footEdc: "EDC pilot",
+  footEdc: "EDC AI console",
+  footEdcSandbox: "EDC pilot sandbox",
+  footSales: "Sales AI console ↗",
   footConsult: "Engagement desk",
   btnConsult: "Scope, materials & quote",
   cslB: "Want the scope and materials fixed before you write to us?",
@@ -24,7 +26,7 @@ window.AX_EN = {
   metaTitle: "AIDODO AI Outsourcing — AI BPO for repetitive work, call center, CS and overseas sales | KRSYS Inc.",
   metaDesc: "Should you hire one more person? Let AI take the seat for two weeks, then decide. Hand over repetitive work, call center, CS and overseas sales — AI runs 24 hours on the AX Cloud engine and only exceptions and approvals come back to your team. The two-week pilot is paid: KRW 990k–1.5M, VAT excluded, fully credited against a monthly contract. AI business process outsourcing by KRSYS Inc.",
 
-  navSvc: "Six functions",
+  navSvc: "Seven functions",
   navCmp: "What you buy",
   navData: "Data",
 
@@ -93,9 +95,9 @@ window.AX_EN = {
   f4k: "Operating head",
   f4v: "Dohee Go<small>Head of AI Outsourcing &amp; Contact Center · Managing Director (25 yrs)</small>",
 
-  svKicker: "Six functions you can outsource",
+  svKicker: "Seven functions you can outsource",
   svH: "What you can hand over<br>is repetitive work with clear edges",
-  svLead: "For every function, the line between what AI does and what a person confirms is different. We draw that line in writing before the contract, and anything outside it is blocked at the approval line. We start with one or two of the six below.",
+  svLead: "For every function, the line between what AI does and what a person confirms is different. We draw that line in writing before the contract, and anything outside it is blocked at the approval line. We start with one or two of the seven below.",
 
   svAi: "AI does",
   svHuman: "People confirm",
@@ -149,6 +151,15 @@ window.AX_EN = {
   sv6out: "An execution-ready lead database (CSV) with sources and public contacts, daily or weekly tailored briefings",
   sv6gu: "No figure without a source, anything unverified is marked unconfirmed, public business contacts only",
   sv6pf: "<b>Basis</b> KRSYS daily briefing and the 108k Korean company / 32k overseas buyer databases in operation (in-house)",
+
+  sv7h: "AI sales outsourcing (B2B · public sector)",
+  sv7sub: "Sales planning · tender requirement matching (Nara Jangteo) · Korean .hwpx quotes and project plans · maintenance renewals",
+  sv7ai: "Collects tenders and leads and matches requirements, scores Bid/No-Bid on five criteria (100 points), drafts quotes from the cost model, generates quote and project-plan documents as Korean .hwpx files, and writes renewal notices",
+  sv7hu: "Final unit price, discounts and contract terms, the bid/no-bid decision, signing and sealing",
+  sv7out: "Quote version history (v1, v2) with the cost basis, .hwpx deliverables, pipeline KPIs and loss reasons",
+  sv7gu: "No unverified track record, price or MOQ, no quote leaves the approval line automatically — sending only after approval",
+  sv7pf: "<b>Basis</b> KRSYS maintenance ledger of 60 contracts across 43 institutions · Sejong City quote and project plan generated and verified as .hwpx",
+  sv7link: "Sales AI console live demo →",
 
   svCallout: "<b>We decide first what AI will not do.</b> Payments and transfers, contract signing, statutory filings and final price approval are not part of the scope. That line has to be clear before the rest can be handed over, and anything outside it stays with your team as it is today.",
 
@@ -212,7 +223,7 @@ window.AX_EN = {
   flH: "Order on bpo, process in KR OFFICE,<br>confirm in the client portal",
   flLead: "Outsourcing does not end on one screen — three places carry it in a line. The work is ordered on bpo.aidodo.kr, processed by KRSYS's internal KR OFFICE engine, and approved and checked by your team in cloud.aidodo.kr/portal/. The same approval line (PPR) and the same record (TRACE) stay with all three steps.",
   fl1t: "bpo.aidodo.kr · order and intake",
-  fl1d: "Choose one of the six functions and fix the scope in writing · inquiry form and PANC card open 24 hours",
+  fl1d: "Choose one of the seven functions and fix the scope in writing · inquiry form and PANC card open 24 hours",
   fl2t: "KR OFFICE · internal processing engine",
   fl2d: "Knowledge base and scripts registered → AI runs → only items over the approval line (PPR) go to a person → TRACE records it",
   fl3t: "cloud.aidodo.kr/portal/ · delivery and confirmation",

@@ -59,7 +59,7 @@
         <p class="cf-lead" data-i18n="cfLead">위탁 문의는 대개 “얼마인가요”로 시작하지만, 실제로 견적과 일정을 흔드는 것은 업무 범위와 <b>넘겨받지 못한 자료</b>입니다. 이 화면에서는 두 에이전트가 앞뒤로 맡습니다. <b>영업기획 에이전트</b>가 범위·물량·필요 자료를 수합해 가견적과 사업성 초안을 잡고, <b>수주·업무협의 에이전트</b>가 일정·보안·계약 조건을 조율해 대표 승인으로 올립니다.</p>
         <p class="cf-state"><span class="cf-state-dot" aria-hidden="true"></span><span data-i18n="cfStatePill">체험용 워크스페이스 · [접수]를 누를 때만 문의 원장(api.aidodo.kr)에 기록 · 가견적은 확정 견적이 아닙니다</span></p>
         <ul class="cf-badges">
-          <li data-i18n="cfBg1">6대 업무 표준 단가</li>
+          <li data-i18n="cfBg1">7대 업무 표준 단가</li>
           <li data-i18n="cfBg2">필요 자료 6~8종 체크</li>
           <li data-i18n="cfBg3">사업성 점수·리스크 3종</li>
           <li data-i18n="cfBg4">일정·보안·계약 3조건</li>
@@ -107,7 +107,7 @@
         <p class="ag-sub" data-i18n="cfAg1sub">업무 범위 · 물량 · 필요 자료 수합 → 가견적·사업성 초안</p>
         <dl class="ag-rows">
           <div><dt data-i18n="cfAgIn">받는 것</dt><dd data-i18n="cfAg1in">맡기려는 업무, 현재 처리 방식, 월 물량, 대상 국가, 희망 시작일</dd></div>
-          <div><dt data-i18n="cfAgDo">하는 일</dt><dd data-i18n="cfAg1do">업무를 6대 업무 중 어디에 붙일지 정하고, 필요 자료를 체크리스트로 만들어 빠진 것을 요청합니다. 표준 단가표로 가견적을 계산하고, 자료 수합률·물량 명확성·일정으로 사업성 점수를 냅니다.</dd></div>
+          <div><dt data-i18n="cfAgDo">하는 일</dt><dd data-i18n="cfAg1do">업무를 7대 업무 중 어디에 붙일지 정하고, 필요 자료를 체크리스트로 만들어 빠진 것을 요청합니다. 표준 단가표로 가견적을 계산하고, 자료 수합률·물량 명확성·일정으로 사업성 점수를 냅니다.</dd></div>
           <div><dt data-i18n="cfAgOut">넘기는 것</dt><dd data-i18n="cfAg1out">업무 정의서 1장 · 자료 수합률 · 가견적 초안 · 리스크 3종</dd></div>
         </dl>
         <p class="ag-guard" data-i18n="cfAg1guard"><b>멈추는 곳</b> 자료가 절반 미만이면 견적을 확정하지 않고 “자료 보완”으로 표시합니다.</p>
@@ -171,14 +171,14 @@
             <span class="ws-no">①</span>
             <div>
               <h3 data-i18n="cfS1h">어떤 업무를 맡기시겠습니까</h3>
-              <p class="ws-sub" data-i18n="cfS1sub">6대 업무 중 하나를 고르십시오. 두 개 이상이면 한 건씩 따로 접수하는 편이 견적이 정확합니다.</p>
+              <p class="ws-sub" data-i18n="cfS1sub">7대 업무 중 하나를 고르십시오. 두 개 이상이면 한 건씩 따로 접수하는 편이 견적이 정확합니다.</p>
             </div>
             <span class="ws-state" id="st1" data-i18n="cfStEmpty">미선택</span>
           </header>
           <div class="ws-body">
             <div class="svc-grid" id="svcGrid" role="radiogroup" aria-label="위탁 업무 선택"></div>
             <div class="ws-foot">
-              <span class="ws-hint" data-i18n="cfS1hint">업무가 애매하면 “기타”로 두고 세부 내용을 적으십시오. 영업기획이 6대 업무에 붙여 정리합니다.</span>
+              <span class="ws-hint" data-i18n="cfS1hint">업무가 애매하면 “기타”로 두고 세부 내용을 적으십시오. 영업기획이 7대 업무에 붙여 정리합니다.</span>
               <button class="btn btn-primary btn-sm" type="button" data-goto="s2" data-i18n="cfNext">다음 · 범위와 물량</button>
             </div>
           </div>
@@ -511,7 +511,7 @@
     </div>
     <div class="sec-links">
       <a class="btn btn-light btn-sm" href="/" data-i18n="cfLinkHome">bpo.aidodo.kr 메인으로</a>
-      <a class="btn btn-ghost-light btn-sm" href="/edc/" data-i18n="cfLinkEdc">EDC 파일럿 워크스페이스</a>
+      <a class="btn btn-ghost-light btn-sm" href="/edc/" data-i18n="cfLinkEdc">EDC AI 콘솔</a>
       <a class="btn btn-ghost-light btn-sm" href="mailto:godori@aidodo.kr?subject=BPO%20%EC%97%85%EB%AC%B4%20%ED%98%91%EC%9D%98%20%EB%AC%B8%EC%9D%98">godori@aidodo.kr</a>
     </div>
   </div>
@@ -531,9 +531,9 @@
       </div>
       <div class="foot-links">
         <a href="/" data-i18n="cfLinkHome">bpo.aidodo.kr 메인으로</a>
-        <a href="/#svc" data-i18n="cfFootSvc">6대 업무</a>
+        <a href="/#svc" data-i18n="cfFootSvc">7대 업무</a>
         <a href="/#price" data-i18n="cfFootPrice">요금 구조</a>
-        <a href="/edc/" data-i18n="cfLinkEdc">EDC 파일럿 워크스페이스</a>
+        <a href="/edc/" data-i18n="cfLinkEdc">EDC AI 콘솔</a>
         <a href="/terms.html" data-i18n="cfFootTerms">이용약관</a>
         <a href="/privacy.html" data-i18n="cfFootPrivacy">개인정보처리방침</a>
       </div>
