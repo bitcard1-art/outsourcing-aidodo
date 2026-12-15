@@ -346,6 +346,8 @@
   var OUTCOME_LABEL = {
     ASSIGNED: "배정",
     EMPTY_QUEUE: "담당 큐 비어 있음",
+    ALL_BLOCKED: "발신 가드로 전부 차단",
+    NO_QUEUE: "담당 큐 없음",
     PAUSED: "일시정지",
     DIAL_BLOCKED: "발신 가드 차단",
     ERROR: "오류",
@@ -380,7 +382,7 @@
         '<div class="el-report" style="grid-column:1/-1;background:#fffbeb;border-color:#fde68a;color:#92400e">' +
           "<b>대기 콜이 없습니다.</b> 시연 테넌트는 여러 방문자가 같은 큐를 쓰기 때문에 라운드가 쌓이면 각 담당 큐가 비워집니다. " +
           '<button class="btn btn-outline btn-sm" type="button" id="btnDemoRun" style="margin-top:8px">시연 시나리오 4건 실행</button>' +
-          " <span style=\"font-size:12px\">— 시나리오 A~D(정상·무효·모호·본인확인 예외)를 즉시 돌려 판정과 PPR 상신을 볼 수 있습니다.</span></div>"
+          ' <span style="font-size:12px">— 시나리오 A~D(정상·무효·모호·본인확인 예외)를 즉시 돌려 판정과 PPR 상신을 볼 수 있습니다. 담당 큐마다 업종 발신 시간대 가드가 걸려 있으면 그 시간대에는 배정되지 않습니다.</span></div>'
       );
     }
 
