@@ -1381,14 +1381,117 @@
   var cvStatus = $("cvStatus");
   var cvResult = $("cvResult");
 
-  function speakKo(text) {
+  /* 음성 품질 — ① Gemini 자연음성(24kHz, 서버 합성) ② 브라우저에서 가장 자연스러운 한국어 음성.
+     기본값은 자연음성이고, 서버 합성이 실패·지연되면 브라우저 음성으로 자동 폴백한다. */
+  var cvEngineSel = $("cvVoiceEngine");
+  var cvVoiceSel = $("cvVoice");
+  var cvPreviewBtn = $("cvPreview");
+  var cvAudio = null;
+  var cvTtsCache = {};
+  var cvTtsAvail = true;
+
+  function pickKoVoice() {
+    if (!window.speechSynthesis) return null;
+    var all = window.speechSynthesis.getVoices() || [];
+    var ko = all.filter(function (v) { return /^ko([-_]|$)/i.test(v.lang || "") || /korean/i.test(v.name || ""); });
+    var pool = ko.length ? ko : all;
+    function score(v) {
+      var n = (v.name || "").toLowerCase(), s = 0;
+      if (/google/.test(n)) s += 6;
+      if (/natural|neural|premium|enhanced|wavenet/.test(n)) s += 5;
+      if (/yuna|sora|heami|seoyeon|kyuri|jimin|sumi/.test(n)) s += 3;
+      if (v.localService === false) s += 2;
+      if (/espeak|compact|fallback/.test(n)) s -= 6;
+      return s;
+    }
+    return pool.sort(function (a, b) { return score(b) - score(a); })[0] || null;
+  }
+
+  function speakBrowser(text) {
     try {
       if (!window.speechSynthesis || !text) return;
       window.speechSynthesis.cancel();
       var u = new SpeechSynthesisUtterance(text);
-      u.lang = "ko-KR";
+      var v = pickKoVoice();
+      if (v) { u.voice = v; u.lang = v.lang || "ko-KR"; } else { u.lang = "ko-KR"; }
+      u.rate = 0.98; u.pitch = 1.02;
       window.speechSynthesis.speak(u);
     } catch (e) {}
+  }
+
+  function splitSent(text) {
+    var t = String(text || "").trim();
+    if (!t) return [];
+    var parts = t.match(/[^.!?。\n]+[.!?。]?/g) || [t];
+    return parts.map(function (p) { return p.trim(); }).filter(Boolean).slice(0, 6);
+  }
+
+  function ttsUrl(text, voice, done) {
+    var key = voice + "|" + text;
+    if (cvTtsCache[key]) { done(cvTtsCache[key]); return; }
+    fetch("https://api.aidodo.kr/v1/bpo/voice/tts", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ text: text, voice: voice })
+    })
+      .then(function (r) {
+        if (!r.ok || (r.headers.get("content-type") || "").indexOf("audio") < 0) throw new Error("tts_" + r.status);
+        return r.blob();
+      })
+      .then(function (b) { var u = URL.createObjectURL(b); cvTtsCache[key] = u; done(u); })
+      .catch(function () { done(null); });
+  }
+
+  function speakKo(text) {
+    var engine = cvEngineSel ? cvEngineSel.value : "natural";
+    var voice = cvVoiceSel ? cvVoiceSel.value : "Kore";
+    if (engine === "browser" || !cvTtsAvail) { speakBrowser(text); return; }
+    var sentences = splitSent(text);
+    if (!sentences.length) return;
+    if (cvStatus && cvStatus.textContent.indexOf("재생") < 0) cvStatus.textContent += " · AI 자연음성 합성 중…";
+    var urls = [];
+    var left = sentences.length;
+    sentences.forEach(function (s, i) {
+      ttsUrl(s, voice, function (u) {
+        urls[i] = u;
+        left -= 1;
+        if (left) return;
+        var ok = urls.filter(Boolean);
+        if (!ok.length) { speakBrowser(text); return; }
+        try { if (cvAudio) cvAudio.pause(); } catch (e) {}
+        var idx = 0;
+        function next() {
+          if (idx >= ok.length) return;
+          cvAudio = new Audio(ok[idx]);
+          cvAudio.onended = function () { idx += 1; next(); };
+          cvAudio.onerror = function () { idx += 1; next(); };
+          var p = cvAudio.play();
+          if (p && p.catch) p.catch(function () { idx += 1; next(); });
+        }
+        next();
+      });
+    });
+  }
+
+  // 성우 목록·자연음성 가용 여부는 서버가 알려 준다.
+  fetch("https://api.aidodo.kr/v1/bpo/voice/voices")
+    .then(function (r) { return r.json(); })
+    .then(function (j) {
+      cvTtsAvail = !!(j && j.available);
+      if (cvVoiceSel && j && j.voices && j.voices.length) {
+        cvVoiceSel.innerHTML = j.voices.map(function (v) {
+          return '<option value="' + v.id + '">' + v.label + "</option>";
+        }).join("");
+        cvVoiceSel.value = j.default_voice || "Kore";
+      }
+      if (!cvTtsAvail && cvEngineSel) cvEngineSel.value = "browser";
+    })
+    .catch(function () { cvTtsAvail = false; if (cvEngineSel) cvEngineSel.value = "browser"; });
+
+  if (cvPreviewBtn) {
+    cvPreviewBtn.addEventListener("click", function () {
+      speakKo("안녕하세요. AIDODO AI 콜센터입니다. 확인이 필요한 내용은 담당 상담원이 이어서 안내해 드립니다.");
+    });
   }
 
   function runCloudVoice(text) {

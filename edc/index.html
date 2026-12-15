@@ -289,6 +289,21 @@
       <p class="sec-lead">브라우저 마이크(또는 텍스트)로 말하면 <code>api.aidodo.kr/v1/bpo/voice/session</code> 실서버가 개인정보를 즉시 마스킹한 뒤 AI 응답과 판크(PANC) 상담원 전환 여부를 판정합니다.</p>
     </div>
     <div style="background:#fff;border:1px solid #e2e8f0;border-radius:14px;padding:20px;display:grid;gap:14px">
+      <div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;font-size:13px">
+        <label style="display:flex;align-items:center;gap:6px;color:#475569">음성
+          <select id="cvVoiceEngine" style="padding:7px 9px;border:1px solid #cbd5e1;border-radius:8px;font:inherit;font-size:13px">
+            <option value="natural" selected>AI 자연음성 (Gemini)</option>
+            <option value="browser">즉시 합성 (브라우저)</option>
+          </select>
+        </label>
+        <label style="display:flex;align-items:center;gap:6px;color:#475569">성우
+          <select id="cvVoice" style="padding:7px 9px;border:1px solid #cbd5e1;border-radius:8px;font:inherit;font-size:13px">
+            <option value="Kore">코레 · 차분한 여성(권장)</option>
+          </select>
+        </label>
+        <button class="btn btn-outline btn-sm" id="cvPreview" type="button">▶ 음성 미리듣기</button>
+        <a class="btn btn-outline btn-sm" href="/callcenter/" style="text-decoration:none">운영 콘솔(큐·DNC) →</a>
+      </div>
       <div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center">
         <button class="btn btn-primary btn-sm" id="cvMicBtn" type="button">🎙️ 마이크로 말하기</button>
         <input type="text" id="cvTextInput" placeholder="예: 운영시간이 어떻게 되나요? 제 번호는 010-1234-5678입니다 / 또는: 환불해 주세요" style="flex:1;min-width:220px;padding:9px 12px;border:1px solid #cbd5e1;border-radius:8px;font:inherit;font-size:14px">
