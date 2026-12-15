@@ -280,6 +280,26 @@
   </div>
 </section>
 
+<!-- ======================= ②-B 클라우드 웹 음성 상담 (실서버 연동) ======================= -->
+<section class="sec" id="cloud-voice" style="border-top:1px solid var(--line,#e2e8f0)">
+  <div class="container">
+    <div class="sec-head">
+      <span class="kicker">LIVE CLOUD VOICE</span>
+      <h2 class="sec-h">070 회선 없이 바로 테스트하는<br>클라우드 웹 음성 상담</h2>
+      <p class="sec-lead">브라우저 마이크(또는 텍스트)로 말하면 <code>api.aidodo.kr/v1/bpo/voice/session</code> 실서버가 개인정보를 즉시 마스킹한 뒤 AI 응답과 판크(PANC) 상담원 전환 여부를 판정합니다.</p>
+    </div>
+    <div style="background:#fff;border:1px solid #e2e8f0;border-radius:14px;padding:20px;display:grid;gap:14px">
+      <div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center">
+        <button class="btn btn-primary btn-sm" id="cvMicBtn" type="button">🎙️ 마이크로 말하기</button>
+        <input type="text" id="cvTextInput" placeholder="예: 운영시간이 어떻게 되나요? 제 번호는 010-1234-5678입니다 / 또는: 환불해 주세요" style="flex:1;min-width:220px;padding:9px 12px;border:1px solid #cbd5e1;border-radius:8px;font:inherit;font-size:14px">
+        <button class="btn btn-outline btn-sm" id="cvSendBtn" type="button">전송 · 음성 응답</button>
+      </div>
+      <div id="cvStatus" style="font-size:13px;color:#475569">대기 중 · 마이크 또는 문장 입력 후 전송을 누르세요.</div>
+      <div id="cvResult" hidden style="background:#f8fafc;border:1px solid #e2e8f0;border-radius:10px;padding:14px;font-size:13.5px;line-height:1.65"></div>
+    </div>
+  </div>
+</section>
+
 <!-- ======================= ③ 승인 큐 ======================= -->
 <section class="sec soft" id="queue">
   <div class="container">

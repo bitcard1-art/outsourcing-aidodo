@@ -1374,6 +1374,82 @@
   if (q === "en" || q === "ko") apply(q);
   else if (stored === "en") apply("en");
 
+  /* ================= 클라우드 웹 음성 상담 (api.aidodo.kr) ================= */
+  var cvMicBtn = $("cvMicBtn");
+  var cvTextInput = $("cvTextInput");
+  var cvSendBtn = $("cvSendBtn");
+  var cvStatus = $("cvStatus");
+  var cvResult = $("cvResult");
+
+  function speakKo(text) {
+    try {
+      if (!window.speechSynthesis || !text) return;
+      window.speechSynthesis.cancel();
+      var u = new SpeechSynthesisUtterance(text);
+      u.lang = "ko-KR";
+      window.speechSynthesis.speak(u);
+    } catch (e) {}
+  }
+
+  function runCloudVoice(text) {
+    var turn = String(text || "").trim();
+    if (!turn || !cvStatus || !cvResult) return;
+    cvStatus.textContent = "실서버(api.aidodo.kr)에 비식별 마스킹 · 판단 요청 중…";
+    fetch("https://api.aidodo.kr/v1/bpo/voice/session", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ tenant_slug: "krsys-edc", transcript_turn: turn, lang: "ko" })
+    })
+      .then(function (r) { return r.json(); })
+      .then(function (data) {
+        if (!data || !data.ok) {
+          cvStatus.textContent = "오류: " + ((data && data.error) || "응답 실패");
+          return;
+        }
+        cvStatus.textContent = data.escalate_to_human
+          ? "⚠️ 에스컬레이션(사람·PANC 상담원 배정) · 상태: " + data.status
+          : "✅ AI 1차 응대 완료 · 상태: " + data.status;
+        cvResult.hidden = false;
+        cvResult.innerHTML =
+          "<div><b>마스킹된 발화:</b> " + esc(data.masked_turn || "") + "</div>" +
+          "<div style='margin-top:6px'><b>AI 음성 응답:</b> " + esc(data.reply_text || "") + "</div>" +
+          "<div style='margin-top:6px;font-size:12px;color:#475569'><b>판정 사유:</b> " + esc(data.escalation_reason || "") +
+          (data.assigned_panc ? " · <b>배정 PANC:</b> " + esc(data.assigned_panc) : "") +
+          " · <b>작업 ID:</b> " + esc(data.job_id || "") + "</div>";
+        speakKo(data.reply_text);
+      })
+      .catch(function (err) {
+        cvStatus.textContent = "연결 오류: " + (err && err.message ? err.message : "network_error");
+      });
+  }
+
+  if (cvSendBtn && cvTextInput) {
+    cvSendBtn.addEventListener("click", function () { runCloudVoice(cvTextInput.value); });
+    cvTextInput.addEventListener("keydown", function (e) { if (e.key === "Enter") runCloudVoice(cvTextInput.value); });
+  }
+  if (cvMicBtn) {
+    cvMicBtn.addEventListener("click", function () {
+      var SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+      if (!SR) {
+        if (cvStatus) cvStatus.textContent = "이 브라우저는 음성 인식을 지원하지 않아 아래 입력창에 문장을 입력해 주세요.";
+        return;
+      }
+      var rec = new SR();
+      rec.lang = "ko-KR";
+      rec.interimResults = false;
+      if (cvStatus) cvStatus.textContent = "🎙️ 듣고 있습니다… 말씀해 주세요.";
+      rec.onresult = function (ev) {
+        var said = ev.results && ev.results[0] && ev.results[0][0] ? ev.results[0][0].transcript : "";
+        if (cvTextInput) cvTextInput.value = said;
+        runCloudVoice(said);
+      };
+      rec.onerror = function (ev) {
+        if (cvStatus) cvStatus.textContent = "마이크 인식 오류(" + (ev.error || "unknown") + ") — 텍스트로 입력해 주세요.";
+      };
+      rec.start();
+    });
+  }
+
   /* 시나리오 안내 문구가 비어 있는 업로드 건 보정 */
   document.documentElement.classList.add("edc-ready");
 })();
