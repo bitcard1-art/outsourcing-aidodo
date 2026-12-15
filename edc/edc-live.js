@@ -298,6 +298,8 @@
     var humans = board.items.filter(function (a) { return a.agentKind !== "ai_autonomous"; });
     grid.innerHTML = ais.map(function (a) {
       var stateCls = esc(a.workState || "IDLE");
+      var canAct = Boolean(a.currentCallId);
+      var off = canAct ? "" : ' disabled title="통화 중에만 쓸 수 있습니다 — 1라운드를 돌리면 통화가 배정됩니다"';
       var call = a.currentCallRef
         ? "<b>" + esc(a.currentCallRef) + "</b> · " + esc(a.currentCallMasked || "") + (a.currentJudgmentCode ? " · 판정 " + esc(a.currentJudgmentCode) : "")
         : (a.queuePending ? "담당 큐 대기 " + num(a.queuePending) + "건" : "대기 중 — 담을 콜 없음");
@@ -310,8 +312,8 @@
         '<p class="el-agent-q">' + esc(a.specialty || "—") + "<br><code>" + esc(a.assignedQueue || "QUEUE-?") + "</code> · 동시 " + num(a.activeCallsLimit) + "콜</p>" +
         '<p class="el-agent-call">' + call + "</p>" +
         '<div class="el-agent-btns">' +
-          '<button class="btn btn-outline" type="button" data-act="step" data-id="' + esc(a.id) + '">다음 단계</button>' +
-          '<button class="btn btn-outline" type="button" data-act="consult" data-id="' + esc(a.id) + '">팀장 협의</button>' +
+          '<button class="btn btn-outline" type="button" data-act="step" data-id="' + esc(a.id) + '"' + off + ">다음 단계</button>" +
+          '<button class="btn btn-outline" type="button" data-act="consult" data-id="' + esc(a.id) + '"' + off + ">팀장 협의</button>" +
         "</div></article>";
     }).join("") +
       (humans.length ? '<p class="el-note" style="grid-column:1/-1">사람 좌석(AI 보조) ' + humans.length + "명: " +
@@ -737,7 +739,10 @@
       if (b.getAttribute("data-act") === "step") {
         b.disabled = true;
         api("/agents/" + id + "/step", { method: "POST", body: {} })
-          .then(function () { return Promise.all([loadAgents(), loadDashboard(), loadConsultations()]); })
+          .then(function (res) {
+            setMsg($("tenantMsg"), "다음 단계 진행 — " + ((res && (res.stepLabel || res.phase)) || "완료"), "ok");
+            return Promise.all([loadAgents(), loadDashboard(), loadConsultations()]);
+          })
           .catch(function (err) { setMsg($("tenantMsg"), "단계 진행 실패: " + err.message, "bad"); })
           .then(function () { b.disabled = false; });
       } else {
