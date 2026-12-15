@@ -1429,47 +1429,73 @@
   function ttsUrl(text, voice, done) {
     var key = voice + "|" + text;
     if (cvTtsCache[key]) { done(cvTtsCache[key]); return; }
-    fetch("https://api.aidodo.kr/v1/bpo/voice/tts", {
+    fetch("https://api.aidodo.kr/v1/bpo/voice/tts/jobs", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ text: text, voice: voice })
     })
-      .then(function (r) {
-        if (!r.ok || (r.headers.get("content-type") || "").indexOf("audio") < 0) throw new Error("tts_" + r.status);
-        return r.blob();
+      .then(function (r) { return r.json(); })
+      .then(function (job) {
+        if (!job || !job.job_id) throw new Error("tts_job_failed");
+        var started = Date.now();
+        function poll() {
+          if (Date.now() - started > 120000) { done(null); return; }
+          fetch("https://api.aidodo.kr/v1/bpo/voice/tts/jobs/" + encodeURIComponent(job.job_id))
+            .then(function (r) { return r.json(); })
+            .then(function (st) {
+              if (st.status === "ready") {
+                fetch("https://api.aidodo.kr" + st.audio_url)
+                  .then(function (r) { return r.blob(); })
+                  .then(function (b) { var u = URL.createObjectURL(b); cvTtsCache[key] = u; done(u); })
+                  .catch(function () { done(null); });
+              } else if (st.status === "failed") { done(null); }
+              else setTimeout(poll, 2000);
+            })
+            .catch(function () { setTimeout(poll, 3000); });
+        }
+        if (job.status === "ready") {
+          fetch("https://api.aidodo.kr" + job.audio_url).then(function (r) { return r.blob(); })
+            .then(function (b) { var u = URL.createObjectURL(b); cvTtsCache[key] = u; done(u); })
+            .catch(function () { done(null); });
+        } else poll();
       })
-      .then(function (b) { var u = URL.createObjectURL(b); cvTtsCache[key] = u; done(u); })
       .catch(function () { done(null); });
   }
 
   function speakKo(text) {
-    var engine = cvEngineSel ? cvEngineSel.value : "natural";
+    var engine = cvEngineSel ? cvEngineSel.value : "browser";
     var voice = cvVoiceSel ? cvVoiceSel.value : "Kore";
-    if (engine === "browser" || !cvTtsAvail) { speakBrowser(text); return; }
-    var sentences = splitSent(text);
-    if (!sentences.length) return;
-    if (cvStatus && cvStatus.textContent.indexOf("재생") < 0) cvStatus.textContent += " · AI 자연음성 합성 중…";
-    var urls = [];
-    var left = sentences.length;
-    sentences.forEach(function (s, i) {
-      ttsUrl(s, voice, function (u) {
-        urls[i] = u;
-        left -= 1;
-        if (left) return;
-        var ok = urls.filter(Boolean);
-        if (!ok.length) { speakBrowser(text); return; }
-        try { if (cvAudio) cvAudio.pause(); } catch (e) {}
-        var idx = 0;
-        function next() {
-          if (idx >= ok.length) return;
-          cvAudio = new Audio(ok[idx]);
-          cvAudio.onended = function () { idx += 1; next(); };
-          cvAudio.onerror = function () { idx += 1; next(); };
-          var p = cvAudio.play();
-          if (p && p.catch) p.catch(function () { idx += 1; next(); });
+    if (engine !== "natural" || !cvTtsAvail) { speakBrowser(text); return; }
+    var said = String(text || "").trim();
+    if (said.length > 90) {
+      var m = said.match(/^[\s\S]{0,90}?[.!?。]/);
+      said = (m ? m[0] : said.slice(0, 90)).trim();
+    }
+    if (!said) return;
+    var fellBack = false;
+    var timer = setTimeout(function () {
+      fellBack = true;
+      speakBrowser(said);
+      if (cvStatus) cvStatus.textContent += " · 고품질 음성 준비가 늦어 우선 읽었습니다(준비되면 ▶ 버튼).";
+    }, 15000);
+    ttsUrl(said, voice, function (u) {
+      clearTimeout(timer);
+      if (!u) { if (!fellBack) speakBrowser(said); return; }
+      if (fellBack) {
+        if (cvResult && cvResult.innerHTML.indexOf("자연음성") < 0) {
+          var b = document.createElement("button");
+          b.className = "btn btn-outline btn-sm";
+          b.type = "button";
+          b.style.marginTop = "8px";
+          b.textContent = "▶ 자연음성으로 다시 듣기";
+          b.onclick = function () { try { if (cvAudio) cvAudio.pause(); } catch (e) {} cvAudio = new Audio(u); cvAudio.play(); };
+          cvResult.appendChild(b);
         }
-        next();
-      });
+        return;
+      }
+      try { if (cvAudio) cvAudio.pause(); } catch (e) {}
+      cvAudio = new Audio(u);
+      cvAudio.play().catch(function () { speakBrowser(said); });
     });
   }
 

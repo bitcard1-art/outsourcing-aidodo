@@ -246,10 +246,10 @@
       }).join("");
       sel.value = j.default_voice || "Kore";
       if (!ttsAvailable) {
-        $("vEngine").value = "browser";
+        $("vEngine").value = "instant";
         pill($("pillVoice"), "음성", "브라우저 합성(서버 TTS 미설정)", "warn");
       }
-    }).catch(function () { ttsAvailable = false; $("vEngine").value = "browser"; });
+    }).catch(function () { ttsAvailable = false; $("vEngine").value = "instant"; });
   }
 
   // 브라우저 음성 중 가장 자연스러운 한국어 음성을 고른다(기계음 기본값 회피).
@@ -338,37 +338,153 @@
     });
   }
 
-  // 문장별로 병렬 합성 → 준비된 순서대로 이어서 재생(첫 소리까지의 대기를 줄인다).
-  function speakNatural(text, voice, statusEl) {
-    var sentences = splitSentences(text);
-    if (!sentences.length) return Promise.resolve(false);
-    var jobs = sentences.map(function (s) { return ttsBlobUrl(s, voice).then(function (u) { return { ok: true, url: u }; }).catch(function () { return { ok: false }; }); });
-    if (statusEl) { statusEl.className = "cc-voice-status"; statusEl.textContent = "AI 자연음성 합성 중… (" + sentences.length + "문장, 첫 소리까지 3~8초)"; }
-    return Promise.all(jobs).then(function (results) {
-      var playable = results.filter(function (r) { return r.ok; });
-      if (!playable.length) return false;
-      if (statusEl) { statusEl.className = "cc-voice-status on"; statusEl.textContent = "🔊 AI 자연음성 재생 중…"; }
-      return playable.reduce(function (chain, r) {
-        return chain.then(function () { return playUrl(r.url); });
-      }, Promise.resolve()).then(function () { return true; });
+  // 고품질 자연음성은 Gemini TTS 가 문장 길이에 따라 10~60초 걸린다.
+  //  → 서버에 비동기 합성(job)을 걸고, 준비되면 재생한다. 같은 문장은 캐시로 즉시 재생.
+  var naturalJobs = {};   // text|voice → {url}
+  var naturalPending = {};
+
+  function ttsStatus(text, cls) {
+    var el = $("ttsStatus");
+    if (!el) return;
+    el.className = "cc-voice-status" + (cls ? " " + cls : "");
+    el.innerHTML = text || "";
+  }
+
+  function playUrl(url) {
+    return new Promise(function (resolve) {
+      try {
+        if (currentAudio) { currentAudio.pause(); currentAudio = null; }
+        var a = new Audio(url);
+        currentAudio = a;
+        a.onended = resolve;
+        a.onerror = resolve;
+        var p = a.play();
+        if (p && p.catch) p.catch(function () { resolve(); });
+      } catch (e) { resolve(); }
+    });
+  }
+
+  function addReplayChip(btnText, onClick) {
+    var turns = document.querySelectorAll("#talkLog .turn.ai");
+    var last = turns[turns.length - 1];
+    if (!last) return;
+    var old = last.querySelector(".replay");
+    if (old) old.remove();
+    var b = document.createElement("button");
+    b.type = "button";
+    b.className = "chip replay";
+    b.style.marginTop = "6px";
+    b.textContent = btnText;
+    b.addEventListener("click", onClick);
+    last.appendChild(b);
+  }
+
+  // 비동기 합성 → 준비되면 blob URL 반환
+  function requestNatural(text, voice, onProgress) {
+    var key = voice + "|" + text;
+    if (naturalJobs[key]) return Promise.resolve(naturalJobs[key]);
+    if (naturalPending[key]) return naturalPending[key];
+    var started = Date.now();
+    naturalPending[key] = new Promise(function (resolve, reject) {
+      fetch(API + "/v1/bpo/voice/tts/jobs", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ text: text, voice: voice })
+      }).then(function (r) {
+        return r.json().then(function (j) {
+          if (!r.ok) throw new Error(j.error || ("job_" + r.status));
+          return j;
+        });
+      }).then(function (job) {
+        if (job.status === "ready") return job;
+        var tick = setInterval(function () {
+          var sec = Math.round((Date.now() - started) / 1000);
+          if (onProgress) onProgress(sec);
+        }, 1000);
+        return new Promise(function (res2, rej2) {
+          var tries = 0;
+          var poll = setInterval(function () {
+            tries += 1;
+            if (tries > 90) { clearInterval(poll); clearInterval(tick); rej2(new Error("tts_timeout")); return; }
+            fetch(API + "/v1/bpo/voice/tts/jobs/" + encodeURIComponent(job.job_id))
+              .then(function (x) { return x.json(); })
+              .then(function (st) {
+                if (st.status === "ready") { clearInterval(poll); clearInterval(tick); res2(st); }
+                else if (st.status === "failed") { clearInterval(poll); clearInterval(tick); rej2(new Error(st.error || "tts_failed")); }
+              })
+              .catch(function () {});
+          }, 2000);
+        });
+      }).then(function (st) {
+        return fetch(API + (st.audio_url || "")).then(function (r) {
+          if (!r.ok) throw new Error("audio_" + r.status);
+          return r.blob();
+        });
+      }).then(function (blob) {
+        var url = URL.createObjectURL(blob);
+        naturalJobs[key] = url;
+        delete naturalPending[key];
+        resolve(url);
+      }).catch(function (err) {
+        delete naturalPending[key];
+        reject(err);
+      });
+    });
+    return naturalPending[key];
+  }
+
+  // 문장이 길면 첫 문장 위주로 잘라 합성 시간을 줄인다(전체는 화면에 그대로).
+  function spokenText(text) {
+    var t = String(text || "").trim();
+    if (t.length <= 90) return t;
+    var m = t.match(/^[\s\S]{0,90}?[.!?。]/);
+    return (m ? m[0] : t.slice(0, 90)).trim();
+  }
+
+  function speakNatural(text, voice, fallbackAtMs) {
+    var say = spokenText(text);
+    if (!say) return Promise.resolve(false);
+    var key = voice + "|" + say;
+    if (naturalJobs[key]) {
+      ttsStatus("🔊 고품질 AI 음성 재생 중…", "on");
+      return playUrl(naturalJobs[key]).then(function () { return true; });
+    }
+    var fellBack = false;
+    var timer = setTimeout(function () {
+      fellBack = true;
+      speakBrowser(say);
+      ttsStatus("고품질 음성 준비가 늦어 우선 브라우저 음성으로 읽었습니다 — 준비되면 아래 ▶ 버튼으로 다시 들을 수 있습니다.", "");
+    }, fallbackAtMs || 15000);
+    return requestNatural(say, voice, function (sec) {
+      if (!fellBack) ttsStatus("AI 자연음성 합성 중… " + sec + "초 (문장이 길수록 오래 걸립니다)", "");
+    }).then(function (url) {
+      clearTimeout(timer);
+      if (!fellBack) {
+        ttsStatus("🔊 AI 자연음성 재생 중…", "on");
+        return playUrl(url).then(function () { return true; });
+      }
+      addReplayChip("▶ 자연음성으로 다시 듣기", function () { playUrl(url); });
+      return true;
+    }).catch(function (err) {
+      clearTimeout(timer);
+      if (!fellBack) speakBrowser(say);
+      ttsStatus("자연음성 합성 실패(" + err.message + ") — 이 기기의 한국어 음성으로 읽었습니다.", "");
+      return false;
     });
   }
 
   function speak(text) {
     var engine = $("vEngine").value;
     var voice = $("vVoice").value || "Kore";
-    var statusEl = $("voiceStatus");
-    if (engine === "browser" || !ttsAvailable) {
-      speakBrowser(text);
-      return Promise.resolve(true);
+    var say = spokenText(text);
+    if (engine === "natural" && ttsAvailable) {
+      return speakNatural(text, voice, 15000);
     }
-    return speakNatural(text, voice, statusEl).then(function (ok) {
-      if (!ok) {
-        speakBrowser(text);
-        if (statusEl) { statusEl.className = "cc-voice-status"; statusEl.textContent = "서버 합성이 지연되어 브라우저 음성으로 읽었습니다(" + (pickBrowserVoice() ? pickBrowserVoice().name : "기본") + ")."; }
-      }
-      return ok;
-    });
+    speakBrowser(say);
+    if (ttsAvailable) {
+      ttsStatus("실시간 재생 — " + ((pickBrowserVoice() && pickBrowserVoice().name) || "기본 음성") + " · 고품질 AI 음성은 위 엔진을 바꿔 들을 수 있습니다.", "");
+    }
+    return Promise.resolve(true);
   }
 
   /* ───────── 웹 음성 세션 ───────── */
@@ -502,8 +618,8 @@
       var st = $("voiceStatus");
       st.className = "cc-voice-status";
       st.textContent = $("vEngine").value === "natural"
-        ? "AI 자연음성 — Gemini TTS(24kHz). 첫 소리까지 3~8초 걸리지만 기계음이 아닌 자연스러운 한국어로 읽습니다."
-        : "즉시 합성 — 이 브라우저에서 가장 자연스러운 한국어 음성을 골라 바로 읽습니다.";
+        ? "AI 자연음성 — Gemini TTS(24kHz). 준비되면 자동 재생되고, 15초를 넘기면 브라우저 음성으로 먼저 읽은 뒤 ▶ 버튼을 남깁니다."
+        : "실시간 재생 — 이 기기에서 가장 자연스러운 한국어 음성을 골라 즉시 읽습니다.";
     });
 
     $("dncForm").addEventListener("submit", function (e) {

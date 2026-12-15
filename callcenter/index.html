@@ -150,8 +150,8 @@
       <div class="cc-voice-opts">
         <label class="fld"><span>음성 엔진</span>
           <select id="vEngine">
-            <option value="natural" selected>AI 자연음성 (Gemini)</option>
-            <option value="browser">즉시 합성 (브라우저)</option>
+            <option value="instant" selected>실시간 · 최적 한국어 음성</option>
+            <option value="natural">AI 자연음성 (Gemini · 준비 후 재생)</option>
           </select>
         </label>
         <label class="fld"><span>성우</span>
@@ -172,6 +172,7 @@
           <button class="btn btn-outline" id="sendBtn" type="button">보내기 · 음성 답변</button>
         </div>
         <p class="cc-voice-status" id="voiceStatus">대기 중 · 마이크 또는 문장 입력 후 보내기를 누르면 <code>api.aidodo.kr/v1/bpo/voice/session</code> 실서버가 판정합니다.</p>
+        <p class="cc-voice-status" id="ttsStatus" aria-live="polite"></p>
         <div class="cc-samples">
           <button type="button" class="chip" data-say="운영시간이 어떻게 되나요?">운영시간 문의</button>
           <button type="button" class="chip" data-say="결제가 두 번 됐어요. 환불해 주세요.">환불 요청(승인 대기)</button>
