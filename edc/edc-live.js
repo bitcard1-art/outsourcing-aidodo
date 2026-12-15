@@ -212,7 +212,7 @@
         esc(picked.retentionDays || picked.retention_days || 30) + "일. 다른 기업 테넌트를 골라 같은 화면을 그대로 분양할 수 있습니다.";
     }
   }
-  function switchTenant(slug) {
+  function switchTenant(slug, msg) {
     var prev = state.tenant;
     state.tenant = slug;
     store.set("tenant", slug);
@@ -221,7 +221,7 @@
     state.batchId = null;
     return signIn()
       .then(function () {
-        setMsg($("tenantMsg"), "테넌트 전환 — " + slug, "ok");
+        setMsg($("tenantMsg"), msg || "테넌트 전환 — " + slug, "ok");
         return refreshAll();
       })
       .catch(function (err) {
@@ -242,7 +242,9 @@
       .then(function (data) {        var created = (data && (data.tenant || data)) || {};
         var slug = created.slug || created.code || created.id || code;
         setMsg($("tenantMsg"), "테넌트 복제 완료 — " + (created.name || name || slug) + " (" + slug + ") 로 전환합니다.", "ok");
-        return loadTenants().then(function () { return switchTenant(slug); });
+        return loadTenants().then(function () {
+          return switchTenant(slug, "새 기업 테넌트 복제 완료 — " + (created.name || name || slug) + " (" + slug + ") · AI 상담원 6석·큐·계정 시드까지 복제했습니다.");
+        });
       })
       .catch(function (err) {
         setMsg($("tenantMsg"), "테넌트 복제 실패: " + err.message, "bad");

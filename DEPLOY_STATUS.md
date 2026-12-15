@@ -164,3 +164,42 @@ EDC팀(전혜윤 차장·김명진 팀장·이동수 이사)이 직접 데이터
 - `index.html` 끝에 한 줄: `<script src="https://cs.aidodo.kr/widget.js" data-site="bpo" defer></script>` — 우측 하단 「AI 상담」 → BPO 상담 AI(05) 인사 → 상담 접수·전체 화면(`https://cs.aidodo.kr/?site=bpo`).
 - 라이브 검증(Playwright 1440×900 · 390×844): 위젯 노출·전담 에이전트 인사말·콘솔 에러 0·페이지 오류 0·가로 넘침 0px(`scrollWidth == innerWidth`).
 - 스크린샷: `work/cs-aidodo/.qa/embed8/bpo-*.png`
+
+## 2026-12-16 — EDC AI 콜센터 라이브 콘솔(`/edc/`) + 「AI 영업 대행 아웃소싱」 7번째 카드
+
+**커밋**: `d8bfa76` → `60fd14a` → `aa30f29` (main) · GitHub Pages 자동 배포
+
+### `/edc/` — api.aidodo.kr/v1/edc 실연동 콘솔 (기존 파일럿 페이지는 `/edc/sandbox/` 로 보존)
+
+| 화면 | 실서버 연결 |
+|---|---|
+| 상태 배지 | `GET /v1/edc/health` → service `aidodo-edc-suite` v3.0.0 · DB `sqlite` · 테넌트 `krsys-edc` |
+| 세션 | `POST /v1/edc/api/v1/auth/demo-login {tenant}` (페이지 로드 시 자동, 비밀번호 없음) · 401 시 자동 재발급 |
+| 기업 테넌트 | `GET /v1/edc/api/v1/tenants` 전환 바 + `POST /tenants` 신규 기업 복제(상담원 6석·큐·계정 시드 복제). 테넌트는 `?tenant=<slug>` 로 전달 |
+| AI 상담원 6명 병렬 | `GET /edc/agents` · 카드별 `POST /agents/:id/step`, `/consult-leader` · **`POST /agents/parallel-dispatch`** 1라운드 |
+| 라운드 취합 CSV | dispatch 응답의 `report.id` → `GET /reports/:id/file` (Content-Disposition 노출 확인) |
+| 1,200건 배치 | `POST /edc/batches/import`(샘플 1,200건 생성 또는 CSV 업로드) → `POST /batches/:id/finalize` → `POST /batches/:id/aggregate-report` → `GET /batches/:id/return-file`, `GET /export.csv` |
+| 판크 PPR 팀장 협의함 | `GET /consultations?status=OPEN` · `POST /consultations/:id/decision` (승인/재확인/전자결재 이관, 사유 필수) · `GET /ppr-approvals` |
+| 16분기 스크립트 | `GET /meta` → `scriptBranches` 16개(원본 출처 표기) |
+| 보안 4통제 | `GET /security/status` → 테넌트 격리·마스킹 v1.2·RBAC·감사로그 PASS, 점검 건수 |
+
+### 메인(bpo.aidodo.kr)
+
+- **「AI 영업 대행 아웃소싱 (B2B·공공)」 카드(07)** 추가 — 영업기획·나라장터 요건 대조·견적/사업계획서 `.hwpx`·유지보수 재계약, 실증 링크 `https://cloud.aidodo.kr/sales/`.
+- 6대→7대 업무: 히어로 파일럿 바·내비·섹션 kicker/lead·JSON-LD OfferCatalog·og:description·llms.txt/llms-full.txt·404·협의 데스크 업무 선택(07 추가, 기타 08) 전부 정합.
+- EN 사전(`assets/oss-en.js`) 신규 키 10개 추가, HTML `data-i18n` 키 누락 0.
+- `/edc/` 링크 문구를 「EDC AI 콘솔」로 갱신(홈·콜센터·협의·시뮬레이터), 푸터에 샌드박스·영업 AI 콘솔 링크 추가.
+
+### 라이브 검증 (Playwright, 2026-12-16 00:0x ICT)
+
+| 항목 | 결과 |
+|---|---|
+| 콘솔 오류 / 페이지 오류 | **0 / 0** (데스크톱 1440·모바일 390, 메인 포함) |
+| 가로 넘침 | 1440 `scrollWidth=1440`, 390 `scrollWidth=390` — **0px** (표는 컨테이너 내 스크롤) |
+| AI 6명 병렬 | 5라운드 `배정 4/6 · 완료 4 · PPR 상신 2` → 취합 CSV `EDC_카드사결과_2026-12-16_*.csv` 내려받기 확인 |
+| 1,200건 배치 | 인입 `1,200행·수용 1,200·예외 360·288ms` → 최종처리 `FINALIZED·파기 71건·전자결재 KROFF-RPT-…` → 취합 `해제 509·예외 216·부재중 404·파기 71` → 반환 CSV `EDC_return_2026-12-16_*.csv` |
+| PPR 결정 | 협의 승인 `APPROVE → DECIDED` (감사로그 기록) |
+| 테넌트 | `aidodo-ops` 전환·데이터 분리 확인 / `sample-client-c` 복제 생성 후 6석·큐 시드 복제 확인 |
+| 스크린샷 | `downloads/bpo-edc-1440.png`, `downloads/bpo-sales-card-390.png` |
+
+**남은 일**: 시연 테넌트의 AI 콜 큐는 방문자가 라운드를 돌릴수록 소진된다(시드 32건). 비어 있으면 화면이 안내와 함께 「시연 시나리오 4건 실행」(`POST /demo/simulate`)을 제공한다. 상시 시연을 위해 백엔드에 시연 큐 재충전(예: boot 시드 또는 `/edc/demo/seed` )을 두는 것이 다음 단계다.
