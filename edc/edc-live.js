@@ -417,8 +417,6 @@
   }
 
   function runImport(payload, label) {
-    if (state.busy) return;
-    state.busy = true;
     $("btnSample1200").disabled = true;
     setMsg($("batchMsg"), label + " 인입 중… (마스킹·발신 가드·수신거부 태깅)", "");
     var t0 = Date.now();
@@ -440,7 +438,6 @@
         setMsg($("batchMsg"), "인입 실패: " + err.message, "bad");
       })
       .then(function () {
-        state.busy = false;
         $("btnSample1200").disabled = false;
       });
   }
@@ -481,8 +478,7 @@
   }
 
   function finalizeBatch() {
-    if (!state.batchId || state.busy) return;
-    state.busy = true;
+    if (!state.batchId) return;
     $("btnFinalize").disabled = true;
     setMsg($("batchMsg"), "최종처리 중… (5분류·파기·PPR 상신)", "");
     api("/batches/" + state.batchId + "/finalize", { method: "POST", body: {} })
@@ -493,13 +489,14 @@
         $("btnReturnCsv").disabled = false;
         return Promise.all([loadBatches(), loadPpr(), loadDashboard()]);
       })
-      .catch(function (err) { setMsg($("batchMsg"), "최종처리 실패: " + err.message, "bad"); })
-      .then(function () { state.busy = false; });
+      .catch(function (err) {
+        setMsg($("batchMsg"), "최종처리 실패: " + err.message, "bad");
+        $("btnFinalize").disabled = false;
+      });
   }
 
   function aggregateBatch() {
-    if (!state.batchId || state.busy) return;
-    state.busy = true;
+    if (!state.batchId) return;
     $("btnAggregate").disabled = true;
     setMsg($("batchMsg"), "카드사 반환 보고서를 취합하는 중…", "");
     api("/batches/" + state.batchId + "/aggregate-report", { method: "POST", body: {} })
@@ -515,7 +512,7 @@
         return loadBatches();
       })
       .catch(function (err) { setMsg($("batchMsg"), "취합 실패: " + err.message, "bad"); })
-      .then(function () { state.busy = false; $("btnAggregate").disabled = false; });
+      .then(function () { $("btnAggregate").disabled = false; });
   }
 
   /* ───────── PPR ───────── */
