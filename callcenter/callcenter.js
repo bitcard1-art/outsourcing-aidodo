@@ -149,13 +149,18 @@
   }
 
   /* ───────── 상세 · 승인/반려 ───────── */
+  var detailSeq = 0;
   function selectCall(id) {
     selectedId = id;
     renderCalls();
     // 목록 필터(예: 승인 대기)에서 빠진 콜도 상세는 열려야 하므로 단건 API 로 읽는다.
+    // 늦게 도착한 이전 요청이 최신 상세를 덮어쓰지 않도록 순번으로 막는다.
+    var seq = ++detailSeq;
     api("/v1/bpo/calls/" + encodeURIComponent(id)).then(function (j) {
+      if (seq !== detailSeq || selectedId !== id) return;
       renderDetail(j.call, j.events || []);
     }).catch(function (err) {
+      if (seq !== detailSeq) return;
       $("detailEmpty").hidden = false;
       var box = $("detailBody");
       box.hidden = false;
