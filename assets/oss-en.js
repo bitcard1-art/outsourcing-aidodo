@@ -22,7 +22,7 @@ window.AX_EN = {
   replyNote: "We reply within one business day (24 hours on business days) from ydlee@krsys.net, and the reference number lets you follow the progress.",
   bizAcct: "Account & privacy requests",
   metaTitle: "AIDODO AI Outsourcing — AI BPO for repetitive work, call center, CS and overseas sales | KRSYS Inc.",
-  metaDesc: "Should you hire one more person? Let AI take the seat for two weeks, then decide. Hand over repetitive work, call center, CS and overseas sales — AI runs 24 hours on the AX Cloud engine and only exceptions and approvals come back to your team. AI business process outsourcing by KRSYS Inc.",
+  metaDesc: "Should you hire one more person? Let AI take the seat for two weeks, then decide. Hand over repetitive work, call center, CS and overseas sales — AI runs 24 hours on the AX Cloud engine and only exceptions and approvals come back to your team. The two-week pilot is paid: KRW 990k–1.5M, VAT excluded, fully credited against a monthly contract. AI business process outsourcing by KRSYS Inc.",
 
   navSvc: "Six functions",
   navCmp: "What you buy",
@@ -87,7 +87,7 @@ window.AX_EN = {
   f1k: "Functions",
   f1v: "Six<small>call center · CS · overseas sales · trade docs · finance · research</small>",
   f2k: "Starting point",
-  f2v: "2-week pilot<small>one or two functions · knowledge base + agents</small>",
+  f2v: "2-week pilot<small>paid KRW 990k–1.5M · fully credited on conversion</small>",
   f3k: "Patents filed",
   f3v: "Two<small>10-2026-0142305 · 10-2026-0142332</small>",
   f4k: "Founder · Chairman",
@@ -177,7 +177,7 @@ window.AX_EN = {
   cp2who: "AI agents (operated by KRSYS)",
   cp2ours: "Provide the rules, handle exceptions and approvals, read the monthly report",
   cp2hands: "Exceptions and approvals only",
-  cp2fee: "Monthly BPO after a 2-week pilot, or per case / outcome",
+  cp2fee: "2-week pilot (paid, KRW 990k–1.5M) → monthly retainer / per case",
   cp2fit: "Repetitive work is tying up your people",
   cp2cta: "The page you are on",
 
@@ -200,7 +200,7 @@ window.AX_EN = {
   pc1t: "Diagnosis · scope in writing",
   pc1d: "What we take, what stays — written down · 1 week",
   pc2t: "2-week Shadow Run pilot",
-  pc2d: "One or two functions run side by side with the current way · fully reversible",
+  pc2d: "One or two functions run side by side with the current way · pilot is paid KRW 990k–1.5M, fully credited on a monthly contract",
   pc3t: "Move to monthly BPO",
   pc3d: "Volume and exception rate from the pilot set the monthly contract",
   pc4t: "Steady operation · improvement",
@@ -242,7 +242,7 @@ window.AX_EN = {
 
   pkKicker: "Pricing",
   pkH: "Set beside what it costs<br>to give the work to people",
-  pkLead: "A monthly retainer for one full-time person on weekdays, a per-call rate, a monthly retainer for trade BPO — these are the current Korean market rates for handing the same work to people (surveyed December 2026). AIDODO AI BPO adds nights, weekends and records on top, and is proposed in the ranges below. Korean and global SMEs start from the same ranges, shown in KRW with approximate USD.",
+  pkLead: "A monthly retainer for one full-time person on weekdays, a per-call rate, a monthly retainer for trade BPO — these are the current Korean market rates for handing the same work to people (surveyed December 2026). AIDODO AI BPO adds nights, weekends and records on top, and is proposed in the ranges below. The starting unit, a two-week pilot, is paid at KRW 990k–1.5M and its full amount is credited if you move to a monthly contract. Korean and global SMEs start from the same ranges, shown in KRW with approximate USD.",
 
   pkFoot: "<b>*</b> Per-case and outcome pricing applies only after measurable metrics — cases handled, response time, conversion — are agreed in writing. We do not sign outcome-based contracts where the measurement is not agreed. All amounts exclude VAT, and no final amount is promised before scope and volume are confirmed. Payments, refunds and contract confirmations are never executed by AI alone; they pass through the client approval line.",
 
@@ -297,7 +297,7 @@ window.AX_EN = {
 
   fqKicker: "FAQ",
   fqH: "Frequently asked",
-  fqSub: "The questions we actually get most about headcount, keeping your standards, records, where to start, and overseas collaboration.",
+  fqSub: "The questions we actually get most about headcount, keeping your standards, records, where to start, pilot cost, and overseas collaboration.",
 
   q1: "Is this a service for cutting staff?",
   a1: "No. Repetitive work moves to AI, and people focus on exceptions, judgement and approval. The scope is written function by function, and everything outside it stays with your team as it is today.",
@@ -357,7 +357,7 @@ window.AX_EN = {
   ct4s: "AX SaaS for internal operation",
   ct5k: "Overseas trade",
   ct5s: "Unmanned B2B sourcing desk",
-  ctCallout: "<b>Start with a two-week pilot.</b> Pick one or two functions, run them with a knowledge base and agents, read the volume and exception report, then decide on the monthly contract.",
+  ctCallout: "<b>Start with a two-week pilot.</b> Pick one or two functions, run them with a knowledge base and agents, read the volume and exception report, then decide on the monthly contract. The pilot is paid at KRW 990k–1.5M (VAT excluded) and fully credited if you continue.",
 
   mkTh1: "Function",
   mkTh2: "Existing staffing / BPO rate",
@@ -369,7 +369,7 @@ window.AX_EN = {
   mk1d: "A lower monthly fee than one hire, covering 24 hours",
   mk2a: "Call center scripted OB",
   mk2b: "KRW 900–1,500 per call<small>Cost grows with volume</small>",
-  mk2c: "2-week pilot, then per case · volume by agreement<small>Full call recording + TRACE decision log included<br>approx. USD 0.7 – 1.1 per case</small>",
+  mk2c: "KRW 900–1,300 per call (by volume band)<small>Volume fixed after the 2-week pilot · full call recording + TRACE decision log included<br>approx. USD 0.7 – 1.1 per case</small>",
   mk2d: "The pilot sets the rate and the volume, and leaves the basis for each decision",
   mk3a: "Trade · import-export",
   mk3b: "KRW 0.7–1.59M a month<small>Depends on document and contact scope</small>",
@@ -377,7 +377,7 @@ window.AX_EN = {
   mk3d: "Same range, now including document checks and freight comparison",
   mk4a: "Finance · settlement · combined",
   mk4b: "Quoted per case or per person<small>No defined scope, no defined rate</small>",
-  mk4c: "Scope and integrations quoted separately<small>Reconciliation, drafts and closing prep (no transfers or payments)</small>",
+  mk4c: "KRW 850k–2.5M/month*<small>Reconciliation, drafts and closing prep (no transfers or payments)<br>Exact point in the band fixed by scope and integrations · approx. USD 650 – 1,900+ /month</small>",
   mk4d: "AI does the reconciliation and drafts; anything that moves money stays with people",
   mkGlobal: "<b>Korean and global SMEs can both outsource.</b> Intake in English and Korean is open 24 hours regardless of country, covering CS, overseas sales, trade documents and research on the same basis. Korean customers are settled by tax invoice with VAT excluded; overseas customers are invoiced in <b>USD</b>. USD figures are approximate conversions. Payment and settlement routes for overseas invoices are handled by <a href=\"https://pay.aidodo.kr/\" target=\"_blank\" rel=\"noopener\">AIDODO Pay · pay.aidodo.kr</a>.",
   mkNote: "<b>Basis of the rates.</b> The figures on the left are Korean staffing and BPO market rates surveyed in December 2026 and vary by region, industry, contract length and scope. Our proposed amounts are <b>pre-scope proposals</b>, and all amounts exclude VAT. Korean customers are settled by tax invoice with VAT excluded; overseas customers are invoiced in USD, and USD figures are approximate conversions.",
@@ -400,7 +400,7 @@ window.AX_EN = {
   pg2l2: "Full call recording + TRACE decision log",
   pg2l3: "Designed on the EDC call-center model (not a live record)",
   pg2l4: "Per-call rate fixed after the pilot measures it",
-  pg2p: "2-week pilot, or per case · volume by agreement<small>Per-call rate and volume quoted after the pilot · VAT excluded<br>approx. USD 0.7 – 1.1 per case</small>",
+  pg2p: "2-week pilot (KRW 990k–1.5M) or KRW 900–1,300 per call<small>Volume fixed after the pilot · VAT excluded<br>approx. USD 0.7 – 1.1 per case</small>",
   pg3k: "03 · Trade",
   pg3n: "Trade · import-export BPO",
   pg3sub: "Shipping document checks · freight comparison",
@@ -411,12 +411,12 @@ window.AX_EN = {
   pg3p: "KRW 0.99M – 1.59M a month*<small>Depends on document and contact scope · VAT excluded<br>approx. USD 750 – 1,200+ a month</small>",
   pg4k: "04 · Combined",
   pg4n: "Finance · settlement · combined BPO",
-  pg4sub: "Scope and integrations quoted separately",
+  pg4sub: "Fixed within the band by scope and integration count",
   pg4l1: "Invoice and tax invoice drafts",
   pg4l2: "Deposit reconciliation · receivables list",
   pg4l3: "Monthly closing prep · settlement reconciliation",
   pg4l4: "No transfers or payments (approved by a person)",
-  pg4p: "By agreement<small>Quoted after scope and integration count are confirmed · VAT excluded</small>",
+  pg4p: "KRW 850k–2.5M/month*<small>Fixed within the band after scope and integrations are confirmed · VAT excluded<br>approx. USD 650 – 1,900+ /month</small>",
 
   fmKicker: "Contract forms",
   fmH: "Choose one of three forms",
@@ -451,7 +451,7 @@ window.AX_EN = {
   q6: "How far does your responsibility go?",
   a6: "For results AI produces inside the approval line and within the outsourced scope, the operating responsibility is KRSYS. Decisions the client makes outside that line, the accuracy of material the client provides, and statutory filing duties are the client's. Both boundaries and the incident procedure are written as contract clauses.",
   q7: "What is the Shadow Run pilot?",
-  a7: "It runs the current way and the AI way side by side for two weeks and compares results on the same cases. Volume, accuracy and exception rate are reviewed, and only the parts where the difference is confirmed are handed over. If the standard is not met, the work goes back as it was, and nothing is handed over in bulk.",
+  a7: "It runs the current way and the AI way side by side for two weeks and compares results on the same cases. Volume, accuracy and exception rate are reviewed, and only the parts where the difference is confirmed are handed over. The pilot is paid at KRW 990k–1.5M (VAT excluded) and fully credited if you move to a monthly contract. If the standard is not met, the work goes back as it was, and nothing is handed over in bulk.",
 
   footNote: "AIDODO AI Outsourcing is an AI business process outsourcing (AI BPO) service operated directly by KRSYS Inc. on the AX Cloud engine. AI executes; people handle exceptions and approvals. Function scope and status are labelled to separate running in-house systems from designed models, and unverified client results or figures are not published. Payments, refunds and contract confirmations cannot be executed by AI alone, and per-client tenant isolation plus the scope and limits of liability are stated in the contract.",
   footLegal: "No use of information beyond answering inquiries",
@@ -564,4 +564,18 @@ window.AX_EN = {
   bizTerms: "Terms of Service",
   bizPrivacy: "Privacy Policy",
   bizInfo: "Business information",
+
+  ppB: "The two-week pilot is paid, not a free trial — KRW 990k–1.5M (VAT excluded).",
+  ppS: " One or two functions run side by side with your current way for two weeks, measuring volume, accuracy and exception rate, with a result report on the closing day. If you move to a monthly contract, the full pilot fee is deducted from the monthly outsourcing fee, so continuing costs you nothing extra.",
+  mk5a: "Global sales · buyer discovery",
+  mk5b: "One full-time person, weekdays, KRW 1.9–2.3M/month<small>Trade and sales combined · weekday hours</small>",
+  mk5c: "KRW 990k–1.59M/month*<small>Multilingual outbound and reply handling included<br>approx. USD 750 – 1,200+ /month</small>",
+  mk5d: "We shortlist from the 32,379 buyers and 40,230 import enquiries we hold and run the outreach to first reply",
+  mk6a: "Research · database · briefings",
+  mk6b: "Per-project outsourcing quote<small>Varies with industry, region and sample size</small>",
+  mk6c: "KRW 990k–1.59M/month*<small>Lead database and recurring briefings included<br>approx. USD 750 – 1,200+ /month</small>",
+  mk6d: "Built on our own databases — 108k Korean companies and 32k overseas — delivered from week one",
+  q8: "How much is the two-week pilot?",
+  a8: "The two-week pilot is paid: KRW 990k–1.5M (VAT excluded). It includes the knowledge base and agents for one or two functions and a measured result report on the closing day, and the full pilot fee is credited against the monthly fee if you move to a contract. It is not a free trial and does not guarantee results; after the pilot only the parts that beat the current way are handed over.",
+
 };

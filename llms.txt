@@ -1,5 +1,6 @@
 # AIDODO AI 아웃소싱 (AI BPO) — bpo.aidodo.kr
 
+> 요약본입니다. 전체 안내는 https://bpo.aidodo.kr/llms-full.txt 를 보세요.
 > 반복 업무·콜센터·CS·해외영업을 통째로 위탁하는 케이알시스(KRSYS Inc.)의 AI 업무 아웃소싱(AI BPO) 서비스. 국내·해외 중소기업(Global & Korean SMEs)을 대상으로 한다. AX Cloud 엔진 위에서 AI가 24시간 실행하고, 예외·승인만 고객사 담당자에게 넘긴다.
 
 - 운영 주체: KRSYS Inc. (케이알시스) · 창업자 겸 의장 이영도 · https://www.krsys.net
@@ -43,7 +44,7 @@
 | 사이트 | 사는 것 | 실행 주체 | 요금 형태 |
 |---|---|---|---|
 | https://cloud.aidodo.kr | AI 도구(SaaS)를 사서 사내에서 직접 운영 | 고객사 담당자 + AI | 세팅비 + 월 구독 |
-| https://bpo.aidodo.kr | 반복 업무를 통째로 위탁(AI BPO) | 케이알시스가 운영하는 AI 에이전트 | 2주 파일럿 후 월정액 / 건당·성과형 |
+| https://bpo.aidodo.kr | 반복 업무를 통째로 위탁(AI BPO) | 케이알시스가 운영하는 AI 에이전트 | 2주 파일럿(유료 99만~150만 원, 전환 시 전액 차감) 후 월정액 / 건당 |
 | https://b2b.aidodo.kr | 해외 거래 응대·무역 데스크만 위탁 | AI 데스크 | 건당·협의 |
 | https://pay.aidodo.kr | 청구·결제·정산 경로(비수탁) | 인허가 결제·정산 파트너, AIDODO는 라우팅·기록 | 파트너 요율 기반 |
 
@@ -57,12 +58,17 @@
 
 ## 요금 (범위 확정 전 제안 금액, 부가세 별도 · 해외 고객사 USD 인보이스)
 
+**시작 단위는 2주 파일럿이며 유료 99만~150만 원이다. 무료 체험이 아니다.** 업무 1~2개의 지식베이스·에이전트 구축과 종료일 실측 리포트가 포함되고, 본계약으로 전환하면 파일럿 비용 전액을 월 위탁 운영료에서 차감한다. 요금 구조는 '월 위탁 운영료 + 2주 파일럿'이며, Cloud의 세팅비·월 구독과 다른 상품이다.
+
 시장 시세(2026년 12월 국내 조사): 전담 인력 1명 주간 월 190~230만 원, 콜센터 OB 콜당 900~1,500원, 무역 BPO 월 70~159만 원.
 
+- 2주 파일럿(유료): 99만~150만 원 — 업무 1~2개를 기존 방식과 병행 실측 + 종료 리포트, 본계약 전환 시 전액 차감
 - CS · 1차 응대 BPO: 월 99만 원대 ~ 150만 원대 (24시간 응대, 야간·주말 포함) — USD 근사치 월 $750~$1,150+
-- 콜센터 정형 OB BPO: 2주 파일럿 또는 건당·볼륨 협의 (전수 녹취 + TRACE 판정 로그) — USD 근사치 건당 $0.7~$1.1
+- 콜센터 정형 OB BPO: 콜당 900~1,300원 (월 3,000콜 이하 1,300원 / 3,000~10,000콜 1,100원 / 10,000콜 이상 900원) — 2주 파일럿 후 볼륨 확정, 전수 녹취 + TRACE 판정 로그 — USD 근사치 건당 $0.7~$1.1
+- 해외 영업 · 바이어 발굴 BPO: 월 99만 원대 ~ 159만 원대 (다국어 아웃바운드·회신 응대) — USD 근사치 월 $750~$1,200+
 - 무역 · 수출입 BPO: 월 99만 원대 ~ 159만 원대 (선적 서류 검증·포워딩 비교) — USD 근사치 월 $750~$1,200+
-- 재무 · 정산 · 통합 BPO: 범위·연동 건수에 따라 별도 협의
+- 재무 · 정산 · 통합 BPO: 월 85만 원대 ~ 250만 원대 (범위·연동 건수에 따라 구간 안에서 확정, 이체·결제 실행 제외) — USD 근사치 월 $650~$1,900+
+- 리서치 · DB · 정기 브리핑 BPO: 월 99만 원대 ~ 159만 원대 — USD 근사치 월 $750~$1,200+
 
 모든 금액은 범위 확정 전 제안치이며 최종 금액은 업무 범위·건수 확인 후 결정된다. 표시한 USD는 원화 기준 환산 근사치다.
 
@@ -91,7 +97,7 @@
 
 ## 진행 절차
 
-1) 업무 진단·범위 확정(1주) → 2) 2주 Shadow Run 파일럿(업무 1~2개, 기존 방식과 병행 비교) → 3) 월정액 BPO 전환 → 4) 정기 운영·개선(월간 리포트).
+1) 업무 진단·범위 확정(1주) → 2) 2주 Shadow Run 파일럿(업무 1~2개, 기존 방식과 병행 비교 · 유료 99만~150만 원, 본계약 전환 시 전액 차감) → 3) 월정액 BPO 전환 → 4) 정기 운영·개선(월간 리포트).
 
 ## 실증 표기 원칙
 
@@ -110,10 +116,10 @@
 - 도구:
   - `aidodo_get_requirements` (`target: "bpo"`) — 위탁 문의 항목(업무·채널·월 볼륨·운영시간·언어·승인자), 준비 서류(업무 매뉴얼·스크립트·CS 기준·개인정보 처리 위탁 계약·녹취 고지 문구), 체크리스트
   - `aidodo_submit_request` (`platform: "bpo"`) — 접수번호 반환
-  - `aidodo_list_services` (`platform: "bpo"`) — 6대 업무와 요금(CS 월 99만 원대~, 무역·수출입 월 99만 원대~)
+  - `aidodo_list_services` (`platform: "bpo"`) — 6대 업무와 요금(CS 월 99만 원대~, 무역·수출입·해외영업·리서치 월 99만 원대~, 재무·정산 월 85만~250만 원, 2주 파일럿 유료 99만~150만 원)
   - `aidodo_check_status` — 확인 채널과 SLA 안내(고객사 원장 비노출)
 - 위탁 범위에서 빠지는 것: 결제·이체 실행, 계약 서명, 법정 신고 제출, 최종 가격 확정 — 이 실행은 고객사 담당자가 합니다.
-- 진행: 업무 진단·범위 확정(1주) → 2주 Shadow Run 파일럿(기존 방식과 병행 비교) → 월정액 BPO → 월간 리포트. 요금은 범위 확정 전 제안치이며 부가세 별도, 해외 고객사는 USD 인보이스입니다.
+- 진행: 업무 진단·범위 확정(1주) → 2주 Shadow Run 파일럿(기존 방식과 병행 비교 · 유료 99만~150만 원, 본계약 전환 시 전액 차감) → 월정액 BPO → 월간 리포트. 요금은 범위 확정 전 제안치이며 부가세 별도, 해외 고객사는 USD 인보이스입니다.
 - English: AIDODO AI Outsourcing (AI BPO) exposes an MCP server at https://b2b-aidodo-api.onrender.com/mcp. An assistant can read the six outsourced tasks and indicative monthly pricing, fetch the intake fields and documents (`aidodo_get_requirements` with `target: "bpo"`), and submit an outsourcing inquiry (`aidodo_submit_request`, `platform: "bpo"`) with a case id. Payments, transfers, contract signing, statutory filing and final pricing stay with the customer's staff. A two-week shadow run precedes any monthly BPO contract.
 
 ## 문의

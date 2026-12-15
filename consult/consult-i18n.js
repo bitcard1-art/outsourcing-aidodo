@@ -105,6 +105,7 @@ window.CONSULT_EN = {
   cfSla3: "24/7/365",
   cfSla4: "Daily batch",
   cfS2note: "If you do not know the volume, leave it empty. The draft will plan to measure it in the first pilot week.",
+  cfPilotNote: "<b>The two-week pilot is paid: KRW 990k–1.5M (VAT excluded)</b>. If you move to a monthly contract, the full pilot fee is credited against the monthly outsourcing fee. The estimate above covers the monthly fee only.",
   cfPrev: "Back",
   cfNext2: "Next · materials",
 
