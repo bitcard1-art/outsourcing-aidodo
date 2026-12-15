@@ -128,6 +128,7 @@
         state.token = token;
         store.set("token", token);
         if (data.user) state.me = { user: data.user, permissions: data.permissions };
+        renderSession();
         return data;
       });
   }
@@ -338,6 +339,15 @@
       });
   }
 
+  var OUTCOME_LABEL = {
+    ASSIGNED: "배정",
+    EMPTY_QUEUE: "담당 큐 비어 있음",
+    PAUSED: "일시정지",
+    DIAL_BLOCKED: "발신 가드 차단",
+    ERROR: "오류",
+    SKIPPED: "건너뜀"
+  };
+
   function renderRound(res) {
     var r = res.round || {};
     var t = res.totals || {};
@@ -346,8 +356,9 @@
       " · 시작 " + esc(fmtTime(r.startedAt)) + (res.clock ? " (" + esc(res.clock.mode === "SIMULATED" ? "시연 시계 " + res.clock.hhmm : "실제 시각") + ")" : "");
     var results = res.results || [];
     $("roundResults").innerHTML = results.map(function (x) {
-      var cat = x.ppr ? "EXCEPTION" : (x.resultCode === "CALLBACK" ? "CALLBACK" : (x.outcome === "ERROR" ? "ERROR" : "RELEASE"));
-      var chipText = x.outcome !== "ASSIGNED" ? (x.outcome || "미배정") : (x.judgmentLabel || "판정 –");
+      var assigned = x.outcome === "ASSIGNED";
+      var cat = !assigned ? "MUTED" : (x.ppr ? "EXCEPTION" : (x.resultCode === "CALLBACK" ? "CALLBACK" : "RELEASE"));
+      var chipText = !assigned ? (OUTCOME_LABEL[x.outcome] || x.outcome || "미배정") : (x.judgmentLabel || "판정 –");
       var timeline = (x.timeline || []).map(function (s) {
         return "<li><b>" + esc(s.label) + "</b>" + (s.judgmentCode ? " · " + esc(s.judgmentCode) : "") +
           (s.text ? ' <span>' + esc(String(s.text).slice(0, 120)) + (String(s.text).length > 120 ? "…" : "") + "</span>" : "") + "</li>";
@@ -357,7 +368,17 @@
         '<p class="el-res-foot">' + esc(x.assignedQueue || "–") + (x.callRef ? " · " + esc(x.callRef) + " · " + esc(x.contactMasked || "") : "") +
         (x.resultCode ? " · " + esc(x.resultCode) : "") + (x.message ? " · " + esc(x.message) : "") + "</p>" +
         (timeline ? "<ol>" + timeline + "</ol>" : "") + panc + "</article>";
-    }).join("") || '<p class="el-empty">배정된 콜이 없습니다 — 큐가 비었거나 상담원이 일시정지 상태입니다.</p>';
+    }).join("") || '<p class="el-empty">배정된 콜이 없습니다 — 위 [1라운드 실행]을 눌러 보십시오.</p>';
+
+    if (!Number(t.dispatched)) {
+      $("roundResults").insertAdjacentHTML(
+        "afterbegin",
+        '<div class="el-report" style="grid-column:1/-1;background:#fffbeb;border-color:#fde68a;color:#92400e">' +
+          "<b>대기 콜이 없습니다.</b> 시연 테넌트는 여러 방문자가 같은 큐를 쓰기 때문에 라운드가 쌓이면 각 담당 큐가 비워집니다. " +
+          '<button class="btn btn-outline btn-sm" type="button" id="btnDemoRun" style="margin-top:8px">시연 시나리오 4건 실행</button>' +
+          " <span style=\"font-size:12px\">— 시나리오 A~D(정상·무효·모호·본인확인 예외)를 즉시 돌려 판정과 PPR 상신을 볼 수 있습니다.</span></div>"
+      );
+    }
 
     var report = res.report || {};
     state.roundReportId = report.id || null;
@@ -730,6 +751,19 @@
       if (!b) return;
       b.disabled = true;
       decide(b.getAttribute("data-cons"), b.getAttribute("data-decision"));
+    });
+    $("roundResults").addEventListener("click", function (ev) {
+      var b = ev.target.closest("#btnDemoRun");
+      if (!b) return;
+      b.disabled = true;
+      b.textContent = "시연 시나리오 실행 중…";
+      api("/demo/simulate", { method: "POST", body: {} })
+        .then(function () {
+          setMsg($("tenantMsg"), "시연 시나리오 4건을 돌렸습니다 — 판정·PPR 상신 결과를 새로고침했습니다.", "ok");
+          return Promise.all([loadAgents(), loadConsultations(), loadPpr(), loadDashboard(), loadAnalytics()]);
+        })
+        .catch(function (err) { setMsg($("tenantMsg"), "시연 시나리오 실행 실패: " + err.message, "bad"); })
+        .then(function () { b.disabled = false; b.textContent = "시연 시나리오 4건 실행"; });
     });
   }
 
