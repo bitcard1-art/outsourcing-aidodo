@@ -152,7 +152,18 @@
   function selectCall(id) {
     selectedId = id;
     renderCalls();
-    var c = calls.filter(function (x) { return x.id === id; })[0];
+    // 목록 필터(예: 승인 대기)에서 빠진 콜도 상세는 열려야 하므로 단건 API 로 읽는다.
+    api("/v1/bpo/calls/" + encodeURIComponent(id)).then(function (j) {
+      renderDetail(j.call, j.events || []);
+    }).catch(function (err) {
+      $("detailEmpty").hidden = false;
+      var box = $("detailBody");
+      box.hidden = false;
+      box.innerHTML = '<p class="d-msg err">콜 상세를 불러오지 못했습니다: ' + esc(err.message) + "</p>";
+    });
+  }
+
+  function renderDetail(c, events) {
     if (!c) return;
     $("detailEmpty").hidden = true;
     var box = $("detailBody");
@@ -192,13 +203,11 @@
     if ($("dApprove")) $("dApprove").addEventListener("click", function () { decide(c.id, "approved"); });
     if ($("dReject")) $("dReject").addEventListener("click", function () { decide(c.id, "rejected"); });
 
-    api("/v1/bpo/calls/" + encodeURIComponent(c.id)).then(function (j) {
-      var ev = (j.events || []).map(function (e) {
-        return "<li><b>" + esc(ACTION_LABEL[e.action] || e.action) + "</b> · " + esc(e.actor || "system") +
-          ' <time>' + esc(fmtTime(e.created_at)) + "</time>" + (e.basis ? "<br>" + esc(e.basis) : "") + "</li>";
-      }).join("");
-      $("dEvents").innerHTML = ev || "<li>기록 없음</li>";
-    }).catch(function () { $("dEvents").innerHTML = "<li>감사로그를 불러오지 못했습니다.</li>"; });
+    var ev = (events || []).map(function (e) {
+      return "<li><b>" + esc(ACTION_LABEL[e.action] || e.action) + "</b> · " + esc(e.actor || "system") +
+        ' <time>' + esc(fmtTime(e.created_at)) + "</time>" + (e.basis ? "<br>" + esc(e.basis) : "") + "</li>";
+    }).join("");
+    if ($("dEvents")) $("dEvents").innerHTML = ev || "<li>기록 없음</li>";
   }
 
   var ACTION_LABEL = {
