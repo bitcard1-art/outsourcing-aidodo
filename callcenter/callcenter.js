@@ -294,7 +294,13 @@
         p.split(/,|、/).forEach(function (q) { if (q.trim()) out.push(q.trim()); });
       } else out.push(p);
     });
-    return out.slice(0, 6);
+    // 너무 짧은 조각("네." 등)은 자연음성 합성이 실패하기 쉬워 앞뒤 문장과 합친다.
+    var merged = [];
+    out.forEach(function (p) {
+      if (merged.length && p.length < 12) merged[merged.length - 1] += " " + p;
+      else merged.push(p);
+    });
+    return merged.slice(0, 6);
   }
 
   function ttsBlobUrl(text, voice) {
