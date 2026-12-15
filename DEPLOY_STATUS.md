@@ -1,5 +1,19 @@
 # 배포 상태 — AIDODO AI 아웃소싱 (AI BPO) · bpo.aidodo.kr
 
+## 2026-12-15 (3) — 운영 담당·문의 창구를 고도희 본부장 + `godori@aidodo.kr` 로 전환
+
+브리프「BPO·B2B·KAMF·CS 4곳 본부장 표기 전환」에 따라, `이영도`/`ydlee@krsys.net` 로 표기돼 있던 **운영 담당·고객 문의 창구·판크 명함 연결·푸터 운영 책임**을 **고도희 본부장(AI 아웃소싱·콜센터 본부장·총괄 대표, 25년 차)** 과 `godori@aidodo.kr` 로 바꿨다. 커밋 `1949577` → `513a0dd`.
+
+- **판크 명함** — 메인 §운영 주체 카드·히어로 CTA·연락처: 옛 의장 명함(`cmvv6c7…`) → 고도희 본부장 공개 명함 `https://panc.krsys.net/c/cmxodpv39001cds6zdq51phbe`. 사진(`assets/godohui-panc.jpg`, 288×384 3:4 크롭)·이름·직함(`AIDODO · AI 아웃소싱·콜센터 본부장`) 교체, 카드 설명 「…대표에게」→「…본부장에게」.
+- **운영 표기** — 히어로 사실 카드·신뢰 띠의 `창업자 · 의장 / 이영도` 행을 `운영 본부장 / 고도희` 로, `www.krsys.net` 부제·연락처 회사 칸도 `케이알시스 · AI 아웃소싱·콜센터 본부` 로. 영문 사전(`assets/oss-en.js`) 동기화(`Dohee Go`·`Head of AI Outsourcing & Contact Center · Managing Director (25 yrs)`).
+- **문의 창구** — 15개 파일 69곳 `ydlee@krsys.net` → `godori@aidodo.kr`(폼 오류·회신 안내·`mailto`·llms 포함). `llms.txt`·`llms-full.txt` 판크·운영 주체 표기도 새 명함·본부로.
+- **`/callcenter/`** — 레이아웃·기능은 손대지 않고 **푸터 한 줄과 `meta author`만** 교체(브리프의 「최소 수정」 조건). 라이브 콘솔 1440·390 콘솔 에러 0, 큐·KPI·승인 흐름 그대로.
+- **법적 표기 유지** — `주식회사 케이알시스 (KRSYS Inc.) · 대표이사 이영도`·사업자등록번호·통신판매업신고·주소·개인정보 보호책임자는 그대로 두고 **문의 이메일만** `godori@aidodo.kr` 로 바꿨다(약관·개인정보처리방침의 법적 사업자 표기는 삭제하지 않는다는 브리프 조건).
+- **검증(라이브 Playwright, 2026-12-15)** — `/`·`/consult/`·`/edc/`·`/callcenter/`·`/404.html` × 1440×900·390×844: 콘솔·페이지 에러 **0**, 가로 넘침 **0px**, `고도희`·판크 URL·`godori@aidodo.kr` 노출, `ydlee@krsys.net` **0건**, EN 전환 시 `Dohee Go` 표기.
+- 캡처: `work/_headfix/live/`(bpo-panc·bpo-1440/390·callcenter-*)
+
+
+
 ## 2026-12-15 (2) — `bpo.aidodo.kr/callcenter/` AI 콜센터 운영 콘솔 신설 · 자연음성 웹 콜
 
 브리프「AI 콜센터 시스템(DB·큐·DNC·콘솔) 구현·배포」에 따라, 서버(`b2b-aidodo-api` 커밋 `2782234` → `82ebeba`)의 콜 큐·DNC·판크 상담원 라우팅·자연음성 TTS 위에 **운영 콘솔 한 장**을 얹었다. 프런트 커밋 `1833bbd` → `aab8d2b` → `01a35d9`.
