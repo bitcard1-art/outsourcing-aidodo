@@ -16,7 +16,7 @@ window.AX_EN = {
   sv1console: "📢 Open the outbound AI console →",
   sv2console: "📞 Open the inbound AI console →",
   sv3link: "🌏 Open the global sales desk →",
-  sv3tracks: "🤝 Contract tracks — retainer / 50:50 net margin →",
+  sv3tracks: "🤝 Contract tracks →",
 
   /* Global-sales BPO contract tracks (track A retainer / track B 50:50 net margin) */
   tkKicker: "Global-sales BPO contract tracks · product 3",
