@@ -243,6 +243,9 @@
 
   function collect() {
     var cat = document.getElementById("f_category");
+    var track = document.getElementById("f_track");
+    var trackTxt = track && track.selectedIndex > 0 ? track.options[track.selectedIndex].text : "";
+    var msg = document.getElementById("f_message").value.trim();
     return {
       company: document.getElementById("f_company").value.trim(),
       name: document.getElementById("f_name").value.trim(),
@@ -250,7 +253,8 @@
       market: document.getElementById("f_market").value.trim(),
       category: cat && cat.selectedIndex > 0 ? cat.options[cat.selectedIndex].text : "",
       quantity: document.getElementById("f_qty").value.trim(),
-      message: document.getElementById("f_message").value.trim(),
+      /* 계약 트랙 선택은 문의 본문 첫 줄로 함께 전달한다(접수 API 스키마 변경 없이 담당자가 바로 보도록). */
+      message: trackTxt ? ("[계약 트랙] " + trackTxt + "\n" + msg) : msg,
       trap: document.getElementById("f_hp").value.trim(),
       vertical: "AI Outsourcing (BPO)",
       role: "BPO",

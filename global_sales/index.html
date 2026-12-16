@@ -62,6 +62,24 @@
 #dmCard .kpi-grid{display:grid;gap:8px;grid-template-columns:repeat(3,minmax(0,1fr))}
 #dmCard .kpi .val{font-size:15px}
 @media(max-width:760px){#dmCard .tr-grid3,#dmCard .kpi-grid{grid-template-columns:1fr 1fr}}
+
+/* 🤝 계약 트랙(요금·정산 모델) 카드 — console.css 에 없는 그리드/수식 박스만 국소 보강 */
+#trackCard .trk{display:grid;gap:9px;grid-template-columns:1fr 1fr}
+#trackCard .trk-box{border:1px solid var(--line);border-radius:10px;background:#fff;padding:11px 12px;min-width:0}
+#trackCard .trk-box.pick{border-color:rgba(176,131,68,.55);background:#FCF8F1}
+#trackCard .trk-box h4{margin:0 0 2px;font-size:12px;font-weight:800;color:#0F172A;display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+#trackCard .trk-box .tag{font-size:10px;font-weight:800;letter-spacing:.06em;color:#8A6A2F;border:1px solid rgba(176,131,68,.45);border-radius:999px;padding:1px 7px}
+#trackCard .trk-box .tag.solid{background:#B08344;border-color:#B08344;color:#1B1408}
+#trackCard .trk-box .sub{font-size:11px;color:#5B6B82;margin:0 0 6px}
+#trackCard .trk-box ul{margin:0;padding-left:15px;font-size:11.5px;line-height:1.6;color:#334155}
+#trackCard .trk-box li{margin:0 0 4px}
+#trackCard .trk-box b{color:#0F172A}
+#trackCard .fx{margin-top:8px;border:1px solid rgba(176,131,68,.4);background:#FBF4E6;border-radius:9px;padding:9px 11px;font-size:11.5px;line-height:1.6;color:#4A3A22}
+#trackCard .fx code{display:block;font-family:inherit;font-size:11.5px;font-weight:800;color:#0F172A;margin-bottom:4px;word-break:break-word}
+#trackCard .chk{display:grid;gap:5px;margin-top:8px;font-size:11.5px;color:#334155}
+#trackCard .chk div{display:grid;grid-template-columns:15px 1fr;gap:7px;line-height:1.55}
+#trackCard .chk div::before{content:"☐";color:#B08344;font-size:11px}
+@media(max-width:760px){#trackCard .trk{grid-template-columns:1fr}}
 </style>
 </head>
 <body class="op">
@@ -317,6 +335,47 @@
           <span class="hint" id="dmMeta"></span>
         </div>
         <div id="dmOut" style="margin-top:8px"><p class="hint" style="margin:0">영업 대상 국가가 그 품목을 실제로 얼마나 사들이는지(최근 연도 수입액·전년 대비·상위 교역국)와 관세·FTA·필수 인증을 함께 확인하고 접근 순서를 정합니다.</p></div>
+      </div>
+    </section>
+
+    <section class="card" id="trackCard">
+      <div class="card-h"><h2>🤝 계약 트랙 · 요금 모델</h2><span class="sub">해외영업(3번) 견적 — 트랙 A 표준 월정액 / 트랙 B 순마진 50:50</span>
+        <div class="r"><span class="chip">트랙 B 추천</span></div>
+      </div>
+      <div class="card-b">
+        <div class="trk">
+          <div class="trk-box">
+            <h4><span class="tag">트랙 A</span>표준 월정액 BPO</h4>
+            <p class="sub">월 비용이 먼저 보이는 구조</p>
+            <ul>
+              <li>초기 세팅비 <b>200만~500만 원</b> (1회)</li>
+              <li>월 운영비 <b>150만~300만 원</b> (부가세 별도)</li>
+              <li>성사 수수료 <b>수출액 5~10%</b></li>
+            </ul>
+          </div>
+          <div class="trk-box pick">
+            <h4><span class="tag solid">트랙 B</span>순마진 50:50 공동사업형</h4>
+            <p class="sub">출고가만 고정, 판 뒤 순마진 배분</p>
+            <ul>
+              <li>제조사는 <b>합의된 공장 출고가(FOB/EXW)</b>만 제공</li>
+              <li>초기 고정비 최소화 — <b>0원 파일럿</b> 가능</li>
+              <li>성사 없으면 AIDODO 수익 0</li>
+            </ul>
+          </div>
+        </div>
+        <div class="fx">
+          <code>순마진 = 해외 판매가 − (합의 출고가 + 실비 물류·관세·결제수수료)</code>
+          → <b>제조사 50% : AIDODO 50%</b> 배분. 차감은 출고가와 실비로만 한정해 판관비 범위 분쟁을 막는다.
+        </div>
+        <p class="note" style="margin:9px 0 0"><b>트랙 B 제안 전에 받아야 할 3개 값</b> — 이 값이 없으면 견적을 내지 않습니다.</p>
+        <div class="chk">
+          <div><span>합의 공장 출고가(FOB/EXW) — 통화·인코텀즈 포함, 서면 확정</span></div>
+          <div><span>실비 산정 기준 — 운임·보험·관세·PG 수수료를 누가 어떤 증빙으로 내는지</span></div>
+          <div><span>순마진 배분율(기본 50:50)과 정산 시점(수령·환율 종료 후)</span></div>
+          <div><span>NCNDA · <b>소개 바이어 직거래(우회 거래) 금지 1~2년</b> 조항 서명</span></div>
+          <div><span>4단계 안전거래 원칙 적용 확인 — 30/40/30 · 선적 전 검품 · TRACE</span></div>
+        </div>
+        <p class="note" style="margin-top:9px"><b>책임 경계</b> — AIDODO는 매매 당사자·대금 수탁·품질 보증기관이 아니며, 최종 단가·출고 승인은 제조사(PPR)입니다. 표준 지급·검품·기록 조항은 <a href="https://b2b.aidodo.kr/safety/" target="_blank" rel="noopener">b2b.aidodo.kr/safety</a>, 고객 안내용 전문은 <a href="/#tracks" target="_blank" rel="noopener">bpo.aidodo.kr/#tracks</a>.</p>
       </div>
     </section>
 

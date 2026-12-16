@@ -103,6 +103,36 @@
 html[lang="en"] .nav-links { gap: 0; }
 html[lang="en"] .nav-links a { font-size: 12.4px; padding: 8px 7px; letter-spacing: -.01em; }
 @media (max-width: 1240px) { html[lang="en"] .nav-links a { font-size: 12px; padding: 8px 6px; } }
+
+/* 해외영업 BPO 계약 트랙 — 트랙 A 표준 월정액 / 트랙 B 순마진 50:50 */
+.tracks{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:24px;}
+.track{display:flex;flex-direction:column;gap:12px;border:1px solid var(--line);border-radius:var(--radius);background:#fff;box-shadow:var(--shadow-sm);padding:24px 24px 22px;}
+.track.is-pick{border-color:rgba(176,131,68,.55);box-shadow:0 14px 36px -24px rgba(176,131,68,.8);}
+.track .tk-top{display:flex;align-items:center;gap:8px;flex-wrap:wrap;}
+.track .tk-no{font-size:11px;font-weight:800;letter-spacing:.1em;color:var(--gold);border:1px solid rgba(176,131,68,.4);background:var(--gold-soft);border-radius:999px;padding:3px 10px;}
+.track .tk-pick{font-size:11px;font-weight:800;color:#1B1408;background:var(--gold);border-radius:999px;padding:3px 10px;}
+.track h4{margin:0;font-size:19px;letter-spacing:-.02em;color:var(--navy);line-height:1.35;}
+.track .tk-sub{margin:-4px 0 0;font-size:13px;color:var(--muted);}
+.track dl{margin:0;display:grid;gap:9px;}
+.track dl > div{display:grid;grid-template-columns:6.2em 1fr;gap:10px;font-size:13.5px;line-height:1.62;}
+.track dt{font-weight:750;color:var(--navy);font-size:12px;padding-top:2px;}
+.track dd{margin:0;color:#42506A;}
+.track ul{margin:0;padding-left:17px;font-size:13.5px;line-height:1.7;color:#42506A;}
+.track li{margin:0 0 7px;}
+.track .tk-fit{margin:auto 0 0;border-top:1px dashed var(--line);padding-top:12px;font-size:13px;line-height:1.65;color:var(--muted);}
+.track .tk-fit b{color:var(--navy);}
+.formula{margin:0;border:1px solid rgba(176,131,68,.4);background:var(--gold-soft);border-radius:10px;padding:13px 15px;font-size:13px;line-height:1.75;color:#4A3A22;}
+.formula code{display:block;font-family:inherit;font-size:13.5px;font-weight:750;color:#1F2A3D;margin-bottom:6px;word-break:break-word;}
+.formula b{color:#1F2A3D;}
+.two-col{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:18px;}
+.two-col > div{border:1px solid var(--line);border-radius:var(--radius);background:#fff;box-shadow:var(--shadow-sm);padding:20px 22px;}
+.two-col h4{margin:0 0 3px;font-size:15px;color:var(--navy);letter-spacing:-.01em;}
+.two-col .who{display:block;font-size:10.5px;font-weight:750;letter-spacing:.1em;text-transform:uppercase;color:var(--gold);margin-bottom:11px;}
+.two-col ul{margin:0;padding-left:17px;font-size:13.3px;line-height:1.68;color:#42506A;}
+.two-col li{margin:0 0 7px;}
+.two-col b{color:var(--navy);}
+@media(max-width:900px){.tracks,.two-col{grid-template-columns:1fr;}}
+@media(max-width:520px){.track{padding:20px 17px;} .track dl > div{grid-template-columns:1fr;gap:1px;}}
 </style>
 </head>
 <body>
@@ -286,7 +316,10 @@ html[lang="en"] .nav-links a { font-size: 12.4px; padding: 8px 7px; letter-spaci
           <div><dt data-i18n="svGuard">가드레일</dt><dd data-i18n="sv3gu">없는 실적·임의 단가·임의 MOQ 금지, 승인 범위 밖 견적 발송 차단</dd></div>
         </dl>
         <p class="use-proof" data-i18n="sv3pf"><b>근거</b> 캐미 21워커(매장 5·권역 16) 수집 · 보내미 1~5 발송 엔진 가동(api /v1/public/stats) · 해외 바이어 32,379개사 · 수입 인콰이어리 40,230건 DB</p>
-        <p class="use-proof" style="border-top:0;padding-top:8px"><a class="btn btn-sm" style="border:1px solid #CBD5E1" href="/global_sales/" data-i18n="sv3link">🌏 해외영업 운영실 열기 →</a></p>
+        <p class="use-proof" style="border-top:0;padding-top:8px;display:flex;gap:8px;flex-wrap:wrap">
+          <a class="btn btn-sm" style="border:1px solid #CBD5E1" href="/global_sales/" data-i18n="sv3link">🌏 해외영업 운영실 열기 →</a>
+          <a class="btn btn-sm" style="border:1px solid #CBD5E1" href="#tracks" data-i18n="sv3tracks">🤝 계약 트랙 — 월정액 / 순마진 50:50 →</a>
+        </p>
       </article>
       <article class="use">
         <div class="use-h">
@@ -694,6 +727,66 @@ html[lang="en"] .nav-links a { font-size: 12.4px; padding: 8px 7px; letter-spaci
     <div class="callout reveal" style="margin-top:16px" data-i18n="mkGlobal"><b>국내·해외 중소기업 모두 위탁할 수 있습니다.</b> 국가와 관계없이 영문·국문으로 24시간 접수하고, CS·해외영업·수출입 서류·리서치를 같은 기준으로 맡깁니다. 한국 고객사는 <b>세금계산서 발행 · VAT 별도</b>로 정산하고, 해외 고객사는 <b>USD 인보이스</b>로 청구합니다. USD 표기는 환산 근사치입니다. 해외 바이어 인보이스의 결제·정산 경로는 <a href="https://pay.aidodo.kr/" target="_blank" rel="noopener">AIDODO Pay · pay.aidodo.kr</a>가 맡습니다.</div>
     <div class="callout reveal" style="margin-top:16px" data-i18n="mkNote"><b>시세 기준.</b> 위 시세는 2026년 12월 국내 인력·BPO 외주 시세 조사 값이며, 지역·업종·계약 기간·업무 범위에 따라 달라집니다. 우리 제안 금액은 <b>범위 확정 전 제안치</b>이고, 모든 금액은 부가세 별도입니다. 한국 고객사는 세금계산서·VAT 별도, 해외 고객사는 USD 인보이스로 정산하며, 표시한 USD는 환산 근사치입니다.</div>
 
+    <!-- ======================= 해외영업 BPO 계약 트랙 (3번 상품) ======================= -->
+    <div class="sec-head reveal" style="margin-top:56px" id="tracks">
+      <span class="kicker" data-i18n="tkKicker">해외영업 BPO 계약 트랙 · 3번 상품</span>
+      <h3 class="sec-h sub-h" data-i18n="tkH">비용을 먼저 낼지, 팔린 것으로 나눌지 —<br>두 가지 중에서 고릅니다</h3>
+      <p class="sec-lead" data-i18n="tkLead">해외 영업·바이어 발굴은 제조사 사정에 따라 계약 구조를 달리합니다. 월정액으로 사람을 쓰는 것과 같은 구조(트랙 A)와, 공장 출고가만 고정하고 <b>팔린 뒤 순마진을 나누는 공동사업 구조(트랙 B)</b>입니다. 트랙 B는 초기 비용 없이 시작할 수 있는 대신 AIDODO의 몫이 성과에 묶이고, 트랙 A는 성사와 무관하게 발굴·발송·응대가 매달 돌아갑니다. 어느 쪽이든 표준 지급 일정(30/40/30)과 선적 전 검품, TRACE 기록 위에서 움직입니다.</p>
+    </div>
+    <div class="tracks reveal">
+      <article class="track">
+        <div class="tk-top"><span class="tk-no" data-i18n="tkANo">트랙 A</span></div>
+        <h4 data-i18n="tkAH">표준 월정액 BPO</h4>
+        <p class="tk-sub" data-i18n="tkASub">비용이 먼저 보이는 구조 — 예산을 월 단위로 확정합니다.</p>
+        <dl>
+          <div><dt data-i18n="tkAL1">초기 세팅비</dt><dd data-i18n="tkAV1">200만~500만 원 (1회) — 지식베이스·오퍼 템플릿·발송 채널·승인선 구축 범위에 따라</dd></div>
+          <div><dt data-i18n="tkAL2">월 운영비</dt><dd data-i18n="tkAV2">150만~300만 원 (월 · 부가세 별도) — 대상 국가·업종 수, 월 접촉 건수에 따라</dd></div>
+          <div><dt data-i18n="tkAL3">성사 수수료</dt><dd data-i18n="tkAV3">성사된 수출액의 5~10% — 거래 건별 계약으로 확정</dd></div>
+          <div><dt data-i18n="tkAL4">2주 파일럿</dt><dd data-i18n="tkAV4">99만~150만 원 (부가세 별도) — 본계약으로 전환하면 월 운영료에서 전액 차감</dd></div>
+        </dl>
+        <p class="tk-fit" data-i18n="tkAFit"><b>이런 경우</b> 이미 해외영업 예산이 잡혀 있고 월 비용을 고정해 두고 싶은 제조사. 성사 여부와 무관하게 발굴·발송·응대가 매달 돌아갑니다.</p>
+      </article>
+      <article class="track is-pick">
+        <div class="tk-top"><span class="tk-no" data-i18n="tkBNo">트랙 B</span><span class="tk-pick" data-i18n="tkPick">대표 추천</span></div>
+        <h4 data-i18n="tkBH">순마진 50:50 공동사업형</h4>
+        <p class="tk-sub" data-i18n="tkBSub">초기 고정비 없이, 팔린 것으로 나누는 구조.</p>
+        <ul>
+          <li data-i18n="tkB1">제조사는 <b>합의된 공장 출고가(FOB/EXW)</b>만 고정해 제공합니다. 협상에서도 이 가격 아래로 내려가지 않습니다.</li>
+          <li data-i18n="tkB2">초기 고정비 부담을 최소화합니다 — <b>0원 파일럿</b>으로 시작할 수 있습니다.</li>
+          <li data-i18n="tkB3">AIDODO는 바이어 발굴부터 관세·인증 확인, 에스크로 연결까지 실행하고 <b>성사되지 않으면 받는 것이 없습니다.</b></li>
+        </ul>
+        <div class="formula">
+          <code data-i18n="tkBf1">순마진 = 해외 판매가 − (합의된 공장 출고가 + 실비 물류·관세·결제수수료)</code>
+          <span data-i18n="tkBf2">이 순마진을 <b>제조사 50% : AIDODO 50%</b>로 배분합니다. 차감 항목을 출고가와 실비로만 한정해, 판관비(인건비·마케팅비)를 어디까지 넣을지를 두고 생기는 회계상 분쟁을 미리 막습니다.</span>
+        </div>
+        <p class="tk-fit" data-i18n="tkBFit"><b>이런 경우</b> 초기 비용을 쓰지 않고 해외 판로를 열고 싶은 제조사·브랜드. 마진이 남는 품목일수록 유리합니다.</p>
+      </article>
+    </div>
+    <div class="two-col reveal">
+      <div>
+        <h4 data-i18n="tkDoH">AIDODO가 하는 일 — 트랙 B 책임 범위</h4>
+        <span class="who" data-i18n="tkDoW">바이어 발굴부터 연결까지</span>
+        <ul>
+          <li data-i18n="tkDo1">글로벌 바이어 발굴 — 보유 DB(해외 바이어 3.2만 개사 · 수입 인콰이어리 4만 건)에서 국가·업종으로 후보 선별</li>
+          <li data-i18n="tkDo2">법인 실존(GLEIF) · 공장·건물(Overture) 검증, 도메인·등록 서류 대조</li>
+          <li data-i18n="tkDo3">목적국 관세·인증 요건 확인 — BPOM·할랄·FDA·CE 등 품목별 필수 인증</li>
+          <li data-i18n="tkDo4">영·일·중·베 다국어 오퍼 발송, AI 응대와 조건 협상</li>
+          <li data-i18n="tkDo5">소량 파일럿 오더 설계, 제3자 검품·에스크로·L/C 경로 연결</li>
+        </ul>
+      </div>
+      <div>
+        <h4 data-i18n="tkNoH">면책과 안전장치 — 계약서에 함께 적는 조항</h4>
+        <span class="who" data-i18n="tkNoW">선을 먼저 긋습니다</span>
+        <ul>
+          <li data-i18n="tkNo1">AIDODO는 <b>매매 당사자·대금 수탁기관·품질 보증기관이 아닙니다.</b> 최종 단가와 출고 승인은 제조사(PPR)가 합니다.</li>
+          <li data-i18n="tkNo2"><b>소개 바이어 직거래(우회 거래) 금지 조항</b> — AIDODO가 소개한 바이어와 1~2년(기본 24개월) 안에 직접 거래하지 않습니다. NCNDA로 먼저 명시합니다.</li>
+          <li data-i18n="tkNo3"><b>AIDODO 4단계 안전거래 원칙</b> — 계약금 30 / 선적 전 검품 후 40 / 수령 후 30, 선적 전 제3자 검품, TRACE 타임스탬프 기록을 그대로 적용합니다.</li>
+          <li data-i18n="tkNo4">계좌 변경은 서면과 유선으로 이중 확인하고, PI에 없는 조건은 합의되지 않은 것으로 봅니다.</li>
+        </ul>
+      </div>
+    </div>
+    <div class="callout reveal" style="margin-top:16px" data-i18n="tkNote"><b>금액은 제안 범위입니다.</b> 트랙 A의 세팅비·월 운영비·수수료율과 트랙 B의 배분 비율은 제조사 규모·품목·목표 국가 수에 따라 계약서로 확정합니다. 트랙 B의 순마진 정산은 선적·수령·환율이 끝난 뒤 실비 증빙(운임 인보이스·관세 납부증·PG 수수료 명세)으로 계산하고, 양측이 같은 원장을 봅니다. 4단계 안전거래 원칙 전문은 <a href="https://b2b.aidodo.kr/safety/" target="_blank" rel="noopener">b2b.aidodo.kr/safety</a>에 있습니다.</div>
+
     <div class="sec-head reveal" style="margin-top:52px">
       <span class="kicker" data-i18n="scKicker">요금제 포함 범위</span>
       <h3 class="sec-h sub-h" data-i18n="scH">무엇이 월정액에 들어가고, 어디부터 초과인가</h3>
@@ -1065,6 +1158,15 @@ html[lang="en"] .nav-links a { font-size: 12.4px; padding: 8px 7px; letter-spaci
               <input id="f_qty" name="quantity" type="text" data-i18n-ph="phQty" placeholder="예: 15명 · 월 1,200건">
             </div>
           </div>
+          <div class="field" style="margin-top:14px">
+            <label for="f_track" data-i18n="lTrack">계약 트랙 (해외영업 위탁 시)</label>
+            <select id="f_track" name="track">
+              <option value="" data-i18n="optTrack0">아직 미정 · 상담으로 정하겠습니다</option>
+              <option value="A" data-i18n="optTrackA">트랙 A · 표준 월정액 BPO (세팅비 + 월 운영비 + 성사 수수료)</option>
+              <option value="B" data-i18n="optTrackB">트랙 B · 순마진 50:50 공동사업형 (출고가 고정 · 순마진 배분)</option>
+            </select>
+            <div class="hint" data-i18n="trackHint">해외 영업 · 바이어 발굴(3번)을 맡길 때만 고르시면 됩니다. 다른 업무는 비워 두십시오.</div>
+          </div>
           <div class="field">
             <label for="f_message" data-i18n="lMessage">맡기고 싶은 업무 설명</label>
             <textarea id="f_message" name="message" data-i18n-ph="phMessage" placeholder="예: 주문 확인 아웃바운드, 배송 문의 1차 응대, 해외 바이어 영문 회신 등"></textarea>
@@ -1194,8 +1296,8 @@ html[lang="en"] .nav-links a { font-size: 12.4px; padding: 8px 7px; letter-spaci
   </div>
 </footer>
 
-<script src="assets/oss-en.js?v=20261215head"></script>
-<script src="assets/oss.js?v=20261215head"></script>
+<script src="assets/oss-en.js?v=20261217tracks"></script>
+<script src="assets/oss.js?v=20261217tracks"></script>
 <script src="https://cloud.aidodo.kr/assets/account-widget.js?v=20261212bw2" defer></script>
 
 <script>
