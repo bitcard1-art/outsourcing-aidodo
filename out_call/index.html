@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>아웃바운드 AI 콜센터 운영 콘솔 · AIDODO BPO</title>
+<meta name="description" content="AIDODO BPO 운영팀이 위탁 고객사(케이알시스·AIDODO·EDC)별 아웃바운드 캠페인 대기 목록·발신 가드·DNC·승인 대기를 직접 실행·관제하는 콘솔. api.aidodo.kr/v1/edc 실연동.">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#0F172A">
+<link rel="canonical" href="https://bpo.aidodo.kr/out_call/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='13' fill='%230F172A'/%3E%3Cpath d='M18 45 32 18l14 27' stroke='%23fff' stroke-width='4.2' fill='none'/%3E%3Crect x='42' y='43' width='8' height='8' fill='%23B08344'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="preconnect" href="https://api.aidodo.kr" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="/assets/console.css?v=20261216a">
+</head>
+<body class="op">
+
+<header class="op-top">
+  <a class="op-brand" href="/out_call/" aria-label="AIDODO BPO 아웃바운드 운영 콘솔">
+    <svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="13" fill="#1E2C47"/><path d="M18 45 32 18l14 27" stroke="#fff" stroke-width="4.2" fill="none"/><rect x="42" y="43" width="8" height="8" fill="#B08344"/></svg>
+    <span class="bt"><b>AIDODO BPO · 아웃바운드</b><em>out_call 운영 콘솔</em></span>
+  </a>
+  <div class="op-live" aria-live="polite">
+    <span class="op-pill" id="pill-api"><i></i><b>EDC</b><em id="apiVer">확인 중</em></span>
+    <span class="op-pill mid" id="pill-db"><i></i><b>DB</b><em id="dbVer">확인 중</em></span>
+    <span class="op-pill mid" id="pill-ai"><i></i><b>AI 상담원</b><em id="aiNum">–</em></span>
+    <span class="op-pill mid" id="pill-voice"><i></i><b>음성</b><em id="voiceMode">–</em></span>
+  </div>
+  <div class="op-right">
+    <label class="op-sel-wrap"><span>위탁사</span>
+      <select class="op-sel" id="tenantSel" aria-label="위탁 고객사 선택"></select>
+    </label>
+    <a class="op-lnk" href="/in_call/">인바운드 ↗</a>
+    <a class="op-lnk op-lnk-2" href="/callcenter/">콜센터 콘솔 ↗</a>
+    <a class="op-lnk op-lnk-gold op-lnk-2" href="/">아웃소싱 ↗</a>
+  </div>
+</header>
+
+<div class="op-bar">
+  <span class="dot" id="barDot"></span>
+  <span>위탁사 <b id="tCrumb">케이알시스</b></span>
+  <span class="sep hide-sm"></span>
+  <span class="hide-sm">EDC 테넌트 <b class="num" id="tEdc">krsys-edc</b></span>
+  <span class="sep hide-sm"></span>
+  <span>캠페인 <b id="campName">중복결제 확인</b> · 대기 <b class="num" id="barQueued">–</b></span>
+  <div class="bar-r">
+    <button class="btn btn-sm" type="button" id="btnFold">🔗 위젯 코드</button>
+    <button class="btn btn-sm" type="button" id="btnRefresh">↻ 새로고침</button>
+  </div>
+</div>
+
+<main class="op-main two">
+  <!-- ════════ 왼쪽: 캠페인 · 대기 목록 · 실행 ════════ -->
+  <div class="op-col">
+
+    <section class="card">
+      <div class="card-h"><h2>📢 캠페인 현황</h2><span class="sub">/v1/edc/dashboard/summary 실측</span>
+        <div class="r"><span class="chip" id="kpiStamp">–</span></div>
+      </div>
+      <div class="card-b tight">
+        <div class="kpi-grid four">
+          <article class="kpi"><p class="lab">대기 콜</p><p class="val" id="kQueued">–</p><p class="sub">발신 순서 대기</p></article>
+          <article class="kpi bad"><p class="lab">발신 차단</p><p class="val" id="kBlocked">–</p><p class="sub">DNC·야간·동의</p></article>
+          <article class="kpi"><p class="lab">통화 중</p><p class="val" id="kInCall">–</p><p class="sub">AI·상담원 연결</p></article>
+          <article class="kpi ok"><p class="lab">오늘 완료</p><p class="val" id="kDone">–</p><p class="sub">판정 기록</p></article>
+        </div>
+        <div id="queueList" style="margin-top:9px;display:flex;flex-direction:column;gap:6px"></div>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="card-h">
+        <h2>대기 목록</h2><span class="sub" id="listSub">마스킹 번호 · 가맹점</span>
+        <div class="r">
+          <select class="in" id="fStatus" style="height:28px;width:auto;font-size:11.5px;padding:0 6px" aria-label="상태 필터">
+            <option value="QUEUED">대기</option>
+            <option value="BLOCKED">발신 차단</option>
+            <option value="">전체</option>
+          </select>
+          <span class="chip" id="listCount">0</span>
+        </div>
+      </div>
+      <div class="tbl-wrap">
+        <table class="tbl">
+          <thead><tr><th>시각</th><th>가맹점</th><th class="hide-sm">번호</th><th class="ta-r">금액</th><th class="hide-sm">업종</th><th>상태</th><th class="ta-r">실행</th></tr></thead>
+          <tbody id="callTbody"><tr><td colspan="7"><div class="empty">불러오는 중…</div></td></tr></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="card" id="detailCard" hidden>
+      <div class="card-h">
+        <h2>선택 콜 상세</h2><span class="sub" id="dSub"></span>
+        <div class="r"><button class="btn btn-mini" type="button" id="btnDClose">닫기</button></div>
+      </div>
+      <div class="card-b">
+        <div class="summary" id="dBox"></div>
+        <div class="form-row" style="grid-template-columns:1fr 190px;margin-top:8px">
+          <label class="fld"><span>통화 메모 (필수 · 후처리 기록)</span><input class="in" id="dispMemo" type="text" placeholder="예: 가맹점 확인 — 정상 사용 확인" autocomplete="off"></label>
+          <label class="fld"><span>재통화 예정 (재통화 예약 시)</span><input class="in" id="dispAt" type="datetime-local"></label>
+        </div>
+        <div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:9px" id="dActions">
+          <button class="btn btn-primary btn-sm" type="button" data-act="attempt">☎ 발신 시도 (가드 확인)</button>
+          <button class="btn btn-sm" type="button" data-act="disp:CALLBACK">↻ 재통화 예약</button>
+          <button class="btn btn-sm" type="button" data-act="disp:NO_ANSWER">부재</button>
+          <button class="btn btn-sm" type="button" data-act="disp:COMPLETED">완료</button>
+          <button class="btn btn-sm" type="button" data-act="disp:REFUND_REQUEST">환불 요청</button>
+          <button class="btn btn-sm" type="button" data-act="disp:COMPLAINT">민원 상신</button>
+          <button class="btn btn-x btn-sm" type="button" data-act="disp:DNC">수신거부(DNC)</button>
+          <button class="btn btn-sm" type="button" data-act="judg:invalid_claimed">무효 주장</button>
+          <button class="btn btn-sm" type="button" data-act="judg:ambiguous">모호 응답</button>
+          <button class="btn btn-sm" type="button" data-act="judg:confirmed">정상 확인</button>
+        </div>
+        <div class="note" id="dOut" hidden style="margin-top:8px"></div>
+      </div>
+    </section>
+
+    <details class="op-fold" id="foldEmbed">
+      <summary>🔗 고객사에 붙이는 코드 (CS 위젯 · 인바운드)</summary>
+      <div class="fold-b">
+        <div class="code-row">
+          <div class="cl"><b>① CS 위젯 1줄</b><span>고객사 홈페이지에 붙이면 AI 상담창이 열립니다.</span></div>
+          <button class="btn btn-sm" type="button" data-copy="widget">복사</button>
+        </div>
+        <pre class="code" id="codeWidget"></pre>
+        <div class="code-row">
+          <div class="cl"><b>② 인바운드 AI 콘솔 링크</b><span>아웃바운드 확인 후 걸려오는 회신은 인바운드 콘솔이 받습니다.</span></div>
+          <button class="btn btn-sm" type="button" data-copy="link">복사</button>
+        </div>
+        <pre class="code" id="codeLink"></pre>
+        <p class="note" style="margin-top:8px">코드는 <b>위탁사 기준</b>으로 만들어집니다. 위탁사를 바꾸면 링크·data-site가 함께 바뀝니다.</p>
+      </div>
+    </details>
+  </div>
+
+  <!-- ════════ 오른쪽: DNC · 승인 · 가드 로그 ════════ -->
+  <div class="op-col">
+
+    <section class="card">
+      <div class="card-h"><h2>🚫 수신거부 (DNC)</h2><span class="sub" id="dncSub">발신 가드 1순위</span>
+        <div class="r"><span class="chip bad" id="dncCount">0</span></div>
+      </div>
+      <div class="card-b">
+        <div class="listbox" id="dncList" style="max-height:150px;border:1px solid var(--line);border-radius:8px"></div>
+        <div class="form-row" style="grid-template-columns:1fr 1fr;margin-top:8px">
+          <label class="fld"><span>전화번호</span><input class="in" id="dncPhone" type="tel" placeholder="010-0000-0000" autocomplete="off"></label>
+          <label class="fld"><span>가맹점 · 사유</span><input class="in" id="dncRef" type="text" placeholder="[가맹점-000] 고객 요청" autocomplete="off"></label>
+        </div>
+        <button class="btn btn-sm" type="button" id="btnDnc" style="margin-top:7px;width:100%">＋ 수신거부 등록</button>
+        <div class="note" id="dncOut" hidden style="margin-top:7px"></div>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="card-h"><h2>✅ 승인 대기 (PPR)</h2><span class="sub">무효·모호·거절 판정</span>
+        <div class="r"><span class="chip warn" id="pprCount">0</span></div>
+      </div>
+      <div class="listbox" id="pprList" style="max-height:170px"></div>
+    </section>
+
+    <section class="card">
+      <div class="card-h"><h2>발신 가드 로그</h2><span class="sub">이 브라우저 실행 기록</span>
+        <div class="r"><button class="btn btn-mini" type="button" id="btnGuardClear">지우기</button></div>
+      </div>
+      <div class="listbox" id="guardList" style="max-height:200px"></div>
+    </section>
+  </div>
+</main>
+
+<script src="/out_call/out_call.js?v=20261216a"></script>
+</body>
+</html>

@@ -117,6 +117,17 @@
   </span>
 </a>
 
+<!-- BPO 통합 운영실 — 위탁사별 in_call · out_call · CS 콘솔 -->
+<div class="bpo-ops-strip" style="background:#F8FAFC;border-bottom:1px solid #E3E8F0">
+  <div style="max-width:1180px;margin:0 auto;display:flex;gap:8px;padding:8px 20px;align-items:center;flex-wrap:wrap">
+    <span style="font-size:11.5px;font-weight:800;color:#0F172A;letter-spacing:.01em" data-i18n="opsStripT">🏢 BPO 통합 운영실</span>
+    <a class="btn btn-primary btn-sm" href="/in_call/" data-i18n="opsStripIb">📞 인바운드 콘솔 (in_call)</a>
+    <a class="btn btn-sm" href="/out_call/" style="border:1px solid #CBD5E1" data-i18n="opsStripOb">📢 아웃바운드 콘솔 (out_call)</a>
+    <a class="btn btn-sm" href="/callcenter/" style="border:1px solid #CBD5E1" data-i18n="opsStripCc">🎧 콜센터 콘솔 (큐·DNC)</a>
+    <span style="margin-left:auto;font-size:11.5px;color:#5B667A" data-i18n="opsStripN">위탁사 전환 · api.aidodo.kr 실서버</span>
+  </div>
+</div>
+
 <header class="site-header">
   <div class="nav-inner">
     <a class="brand" href="#top" aria-label="AIDODO AI Outsourcing">
@@ -136,6 +147,7 @@
       <a href="#risk" data-i18n="navRisk">리스크</a>
       <a href="#faq" data-i18n="navFaq">FAQ</a>
       <a href="/callcenter/">콜센터 콘솔</a>
+      <a href="/in_call/">인바운드 콘솔</a>
     </nav>
     <label class="lang-dd" title="언어 선택 · Language">
       <svg class="lang-dd-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="8.2"/><path d="M3.8 12h16.4M12 3.8c2.2 2.3 3.3 5.1 3.3 8.2s-1.1 5.9-3.3 8.2c-2.2-2.3-3.3-5.1-3.3-8.2s1.1-5.9 3.3-8.2Z"/></svg>
@@ -223,9 +235,10 @@
           <div>
             <h3 data-i18n="sv1h">아웃바운드 콜센터 (정형 OB)</h3>
             <p class="use-sub" data-i18n="sv1sub">확인 · 안내 · 예약 · 일괄해제 구간</p>
-            <p style="margin-top:6px"><span style="display:inline-block;padding:2px 8px;border-radius:999px;font-size:11.5px;font-weight:700;background:#ECFDF5;color:#047857;border:1px solid #A7F3D0">즉시 도입 가능 · 클라우드 웹·SIP 콜 어댑터 가동</span></p>
+            <p style="margin-top:6px"><span style="display:inline-block;padding:2px 8px;border-radius:999px;font-size:11.5px;font-weight:700;background:#ECFDF5;color:#047857;border:1px solid #A7F3D0">가동 중 · 자체 운영 — 아웃바운드 AI 콘솔</span></p>
           </div>
         </div>
+        <p style="margin:10px 0 0"><a class="btn btn-primary btn-sm" href="/out_call/?tenant=krsys" data-i18n="sv1console">📢 아웃바운드 AI 콘솔 열기 →</a></p>
         <dl class="use-rows">
           <div><dt data-i18n="svAi">AI가 하는 일</dt><dd data-i18n="sv1ai">정형 스크립트 안내, 확인 항목 수집, 통화 결과 분류, 미완료 건 재시도와 문자 안내</dd></div>
           <div><dt data-i18n="svHuman">사람이 확정</dt><dd data-i18n="sv1hu">예외 응대, 민감 케이스, 법정 고지의 최종 확인</dd></div>
@@ -240,9 +253,10 @@
           <div>
             <h3 data-i18n="sv2h">24시간 고객 CS · 1차 응대</h3>
             <p class="use-sub" data-i18n="sv2sub">문의 · 주문 · 배송 · 예약 접수와 에스컬레이션</p>
-            <p style="margin-top:6px"><span style="display:inline-block;padding:2px 8px;border-radius:999px;font-size:11.5px;font-weight:700;background:#ECFDF5;color:#047857;border:1px solid #A7F3D0">즉시 도입 가능 · 인입 웹훅 · 메일 자동 회신 가동</span></p>
+            <p style="margin-top:6px"><span style="display:inline-block;padding:2px 8px;border-radius:999px;font-size:11.5px;font-weight:700;background:#ECFDF5;color:#047857;border:1px solid #A7F3D0">가동 중 · 자체 운영 — 인바운드 AI 콘솔</span></p>
           </div>
         </div>
+        <p style="margin:10px 0 0"><a class="btn btn-sm" style="border:1px solid #CBD5E1" href="/in_call/?tenant=krsys" data-i18n="sv2console">📞 인바운드 AI 콘솔 열기 →</a></p>
         <dl class="use-rows">
           <div><dt data-i18n="svAi">AI가 하는 일</dt><dd data-i18n="sv2ai">24시간 1차 응대, FAQ·주문·배송 조회, 사람에게 넘길 케이스 분류, 다국어 응대</dd></div>
           <div><dt data-i18n="svHuman">사람이 확정</dt><dd data-i18n="sv2hu">환불 · 보상 · 예외 승인, 감정이 격한 케이스</dd></div>
@@ -257,7 +271,7 @@
           <div>
             <h3 data-i18n="sv3h">해외 영업 · 바이어 발굴</h3>
             <p class="use-sub" data-i18n="sv3sub">직접 영업 실행 대행 — 다국어 아웃바운드 · 회신 응대</p>
-            <p style="margin-top:6px"><span style="display:inline-block;padding:2px 8px;border-radius:999px;font-size:11.5px;font-weight:700;background:#FFFBEB;color:#B45309;border:1px solid #FDE68A">구축 중 · 초안 엔진 가동 · 외부 채널 연동 협의</span></p>
+            <p style="margin-top:6px"><span style="display:inline-block;padding:2px 8px;border-radius:999px;font-size:11.5px;font-weight:700;background:#ECFDF5;color:#047857;border:1px solid #A7F3D0">가동 중 · 자체 운영 — 캐미 21워커 수집 · 보내미 1~5 다국어 발송</span></p>
           </div>
         </div>
         <dl class="use-rows">
@@ -267,6 +281,7 @@
           <div><dt data-i18n="svGuard">가드레일</dt><dd data-i18n="sv3gu">없는 실적·임의 단가·임의 MOQ 금지, 승인 범위 밖 견적 발송 차단</dd></div>
         </dl>
         <p class="use-proof" data-i18n="sv3pf"><b>근거</b> 해외 바이어 32,379개사 · 수입 인콰이어리 40,230건 DB 연동 · 6번이 자료 납품이라면 3번은 접촉·회신까지 실행</p>
+        <p class="use-proof" style="border-top:0;padding-top:8px"><a class="btn btn-sm" style="border:1px solid #CBD5E1" href="/global_sales/" data-i18n="sv3link">🌏 해외영업 운영실 열기 →</a></p>
       </article>
       <article class="use">
         <div class="use-h">
@@ -274,7 +289,7 @@
           <div>
             <h3 data-i18n="sv4h">수출입 서류 · 물류 수배</h3>
             <p class="use-sub" data-i18n="sv4sub">인보이스·패킹리스트·원산지증명 · 포워딩 비교</p>
-            <p style="margin-top:6px"><span style="display:inline-block;padding:2px 8px;border-radius:999px;font-size:11.5px;font-weight:700;background:#FFFBEB;color:#B45309;border:1px solid #FDE68A">구축 중 · 서류 대조 엔진 가동 · 관세사 연동 협의</span></p>
+            <p style="margin-top:6px"><span style="display:inline-block;padding:2px 8px;border-radius:999px;font-size:11.5px;font-weight:700;background:#ECFDF5;color:#047857;border:1px solid #A7F3D0">가동 중 · 자체 운영 — CI·PL 대조 · 포워더 비교 엔진</span></p>
           </div>
         </div>
         <dl class="use-rows">
@@ -284,6 +299,7 @@
           <div><dt data-i18n="svGuard">가드레일</dt><dd data-i18n="sv4gu">정식 통관 신고는 관세사, 실제 운송은 포워더 몫 — 대체하지 않음. 확인되지 않은 코드·요율은 추정으로 표기</dd></div>
         </dl>
         <p class="use-proof" data-i18n="sv4pf"><b>협업</b> b2b.aidodo.kr 물류·수출입 데스크 · 관세사·포워더는 고객사가 지정</p>
+        <p class="use-proof" style="border-top:0;padding-top:8px"><a class="btn btn-sm" style="border:1px solid #CBD5E1" href="/trade/" data-i18n="sv4link">🚢 수출입·물류 운영실 열기 →</a></p>
       </article>
       <article class="use">
         <div class="use-h">
@@ -291,7 +307,7 @@
           <div>
             <h3 data-i18n="sv5h">재무 · 경리 · 정산 보조</h3>
             <p class="use-sub" data-i18n="sv5sub">청구 · 세금계산서 · 미수금 1차 대조</p>
-            <p style="margin-top:6px"><span style="display:inline-block;padding:2px 8px;border-radius:999px;font-size:11.5px;font-weight:700;background:#FFFBEB;color:#B45309;border:1px solid #FDE68A">구축 중 · 대조 엔진 가동 · ERP·홈택스 연동 협의</span></p>
+            <p style="margin-top:6px"><span style="display:inline-block;padding:2px 8px;border-radius:999px;font-size:11.5px;font-weight:700;background:#ECFDF5;color:#047857;border:1px solid #A7F3D0">가동 중 · 자체 운영 — 재무·정산 대조 엔진</span></p>
           </div>
         </div>
         <dl class="use-rows">
@@ -301,6 +317,7 @@
           <div><dt data-i18n="svGuard">가드레일</dt><dd data-i18n="sv5gu">이체·결제 실행은 하지 않음, 증빙 없는 금액은 대조 대상에서 제외하고 표시</dd></div>
         </dl>
         <p class="use-proof" data-i18n="sv5pf"><b>근거</b> 케이알시스 재무·경리 AX 운영 중 (자사)</p>
+        <p class="use-proof" style="border-top:0;padding-top:8px"><a class="btn btn-sm" style="border:1px solid #CBD5E1" href="/finance/" data-i18n="sv5link">🧾 재무·정산 운영실 열기 →</a></p>
       </article>
       <article class="use">
         <div class="use-h">
@@ -308,7 +325,7 @@
           <div>
             <h3 data-i18n="sv6h">리서치 · DB 구축 · 정기 브리핑</h3>
             <p class="use-sub" data-i18n="sv6sub">맞춤 잠재고객 DB · 경쟁사·입찰 아침 브리핑</p>
-            <p style="margin-top:6px"><span style="display:inline-block;padding:2px 8px;border-radius:999px;font-size:11.5px;font-weight:700;background:#FFFBEB;color:#B45309;border:1px solid #FDE68A">구축 중 · DB 추출 가동 · 정기 발송 연동 협의</span></p>
+            <p style="margin-top:6px"><span style="display:inline-block;padding:2px 8px;border-radius:999px;font-size:11.5px;font-weight:700;background:#ECFDF5;color:#047857;border:1px solid #A7F3D0">가동 중 · 자체 운영 — 실시간 DB · 정기 브리핑</span></p>
           </div>
         </div>
         <dl class="use-rows">
@@ -318,6 +335,7 @@
           <div><dt data-i18n="svGuard">가드레일</dt><dd data-i18n="sv6gu">출처 없는 수치 표기 금지, 확인되지 않은 내용은 '미확인'으로 분리, 공개된 업무 연락처만 사용</dd></div>
         </dl>
         <p class="use-proof" data-i18n="sv6pf"><b>근거</b> 케이알시스 일일 브리핑 · 국내 기업 10.8만 · 해외 바이어 3.2만 DB 운영 중 (자사)</p>
+        <p class="use-proof" style="border-top:0;padding-top:8px"><a class="btn btn-sm" style="border:1px solid #CBD5E1" href="/research/" data-i18n="sv6link">🔎 리서치·DB 운영실 열기 →</a></p>
       </article>
       <article class="use" style="grid-column:1/-1;border-color:rgba(176,131,68,.45);box-shadow:0 10px 30px -18px rgba(176,131,68,.55)">
         <div class="use-h">
@@ -325,7 +343,7 @@
           <div>
             <h3 data-i18n="sv7h">AI 영업 대행 아웃소싱 (B2B·공공)</h3>
             <p class="use-sub" data-i18n="sv7sub">영업기획 · 나라장터 공고 요건 대조 · 견적·사업계획서 한글(.hwpx) · 유지보수 재계약</p>
-            <p style="margin-top:6px"><span style="display:inline-block;padding:2px 8px;border-radius:999px;font-size:11.5px;font-weight:700;background:#ECFDF5;color:#047857;border:1px solid #A7F3D0">가동 중 · 영업 AI 콘솔 cloud.aidodo.kr/sales</span></p>
+            <p style="margin-top:6px"><span style="display:inline-block;padding:2px 8px;border-radius:999px;font-size:11.5px;font-weight:700;background:#ECFDF5;color:#047857;border:1px solid #A7F3D0">가동 중 · 자체 운영 — 영업 AI 콘솔</span></p>
           </div>
         </div>
         <dl class="use-rows">
@@ -335,7 +353,10 @@
           <div><dt data-i18n="svGuard">가드레일</dt><dd data-i18n="sv7gu">확인되지 않은 실적·단가·MOQ 표기 금지, 승인선을 넘는 견적 자동 발송 차단 — 발송은 승인 후에만</dd></div>
         </dl>
         <p class="use-proof" data-i18n="sv7pf"><b>근거</b> 케이알시스 유지보수 원장 60건·기관 43곳 · 세종시청 견적서·사업계획서 .hwpx 생성 실측</p>
-        <p class="use-proof" style="border-top:0;padding-top:0"><a href="https://cloud.aidodo.kr/sales/" target="_blank" rel="noopener" style="color:#B08344;font-weight:700;white-space:nowrap" data-i18n="sv7link">영업 AI 콘솔 실증 화면 →</a></p>
+        <p class="use-proof" style="border-top:0;padding-top:8px;display:flex;gap:8px;flex-wrap:wrap;align-items:center">
+          <a class="btn btn-primary btn-sm" href="/sales/" data-i18n="sv7console">💼 영업 운영실 열기 →</a>
+          <a href="https://cloud.aidodo.kr/sales/" target="_blank" rel="noopener" style="color:#B08344;font-weight:700;white-space:nowrap" data-i18n="sv7link">영업 AI 콘솔 실증 화면 →</a>
+        </p>
       </article>
     </div>
     <div class="callout reveal" style="margin-top:22px" data-i18n="svCallout"><b>AI가 하지 않는 일을 먼저 정합니다.</b> 결제·이체 실행, 계약 서명, 법정 신고 제출, 최종 가격 확정은 위탁 범위에 넣지 않습니다. 이 선이 분명해야 나머지를 맡길 수 있고, 그 선 밖의 일은 지금처럼 귀사 담당자가 합니다.</div>
@@ -410,12 +431,14 @@
 
     <div class="grid g4 reveal" style="margin-top:36px">
       <div class="card">
-        <h3 data-i18n="dt1v">108,358곳</h3>
+        <h3 data-i18n="dt1v" id="statKr">108,358곳</h3>
+        <p style="margin:0 0 4px;font-size:10.5px;font-weight:800;color:#047857;letter-spacing:.01em">● 실시간 <span id="stampKr">–</span></p>
         <p data-i18n="dt1p">국내 기업 DB. 나라장터 39,002 + 벤처확인 25,964 + 메인비즈 18,389 + 이노비즈 15,881 + KOTRA 해외진출 4,769 + 창업보육 4,029 + 고비즈 221 + 직접 검증 103. 이 가운데 유효 홈페이지 보유 26,303곳. 별도로 해외 중소기업 21개국 39,874개사(연락처 6,273·이메일 3,249)를 보유합니다.</p>
         <div class="who"><span data-i18n="dt1w">공공데이터 + 직접 검증</span><b data-i18n="dt1b">2026-12</b></div>
       </div>
       <div class="card">
-        <h3 data-i18n="dt2v">32,379개사</h3>
+        <h3 data-i18n="dt2v" id="statBuyers">32,379개사</h3>
+        <p style="margin:0 0 4px;font-size:10.5px;font-weight:800;color:#047857;letter-spacing:.01em">● 실시간 <span id="stampBuyers">–</span></p>
         <p data-i18n="dt2p">해외 바이어. KOTRA 바이어정보 원본 47,073행을 중복 제거·업종 분류한 자체 풀. 국가코드 기준 190개국, 국가 미상 23개사 별도.</p>
         <div class="who"><span data-i18n="dt2w">KOTRA 공공데이터 정제</span><b data-i18n="dt2b">190개국</b></div>
       </div>
@@ -425,7 +448,8 @@
         <div class="who"><span data-i18n="dt3w">KOTRA 공공데이터</span><b data-i18n="dt3b">121개국</b></div>
       </div>
       <div class="card">
-        <h3 data-i18n="dt4v">3,184,227곳</h3>
+        <h3 data-i18n="dt4v" id="statStores">3,184,227곳</h3>
+        <p style="margin:0 0 4px;font-size:10.5px;font-weight:800;color:#047857;letter-spacing:.01em">● 실시간 <span id="stampStores">–</span></p>
         <p data-i18n="dt4p">매장 DB. 국내 256개 지자체 2,753,778곳(247개 업종) + 해외 95개 도시 430,449곳을 합친 KAMF 디렉터리입니다. 2026-12-13 기준 적재를 마쳤고, 매장별 AI 응대는 사장님 동의 뒤에 열립니다.</p>
         <div class="who"><span data-i18n="dt4w">KAMF 연계</span><b data-i18n="dt4b">2026-12 적재 완료</b></div>
       </div>
@@ -447,6 +471,7 @@
     </div>
 
     <div class="callout reveal" style="margin-top:20px" data-i18n="dtNote"><b>공개 원칙.</b> 사이트에는 집계 수치와 국가·업종 분포만 올립니다. 개인 이름·전화번호·원본 이메일은 게재하지 않고, 데이터를 재판매하지 않습니다. 위탁 업무에서 다루는 연락처는 계약 범위 안에서만 쓰고 위탁이 끝나면 정리합니다.</div>
+    <p class="reveal" style="margin-top:12px;font-size:12.5px;color:#5B667A;line-height:1.6" data-i18n="dtLive">위 수치는 <b>api.aidodo.kr/v1/public/stats</b>에서 60초 주기로 내려가는 실시간 집계입니다. <b>KAMF</b> 매장·회원, <b>SHOWCASE</b> 일기·기초정보, <b>PRO</b> 전문가·의뢰 회원이 늘면 같은 카운터에 자동으로 합산되어 이 카드 숫자가 함께 올라갑니다.</p>
   </div>
 </section>
 
@@ -1141,6 +1166,8 @@
         <a href="/edc/sandbox/" data-i18n="footEdcSandbox">EDC 파일럿 샌드박스</a>
         <a href="https://cloud.aidodo.kr/sales/" target="_blank" rel="noopener" data-i18n="footSales">영업 AI 콘솔 ↗</a>
         <a href="/callcenter/">AI 콜센터 콘솔</a>
+        <a href="/in_call/">인바운드 AI 콘솔</a>
+        <a href="/out_call/">아웃바운드 AI 콘솔</a>
         <a href="/consult/" data-i18n="footConsult">업무 협의·견적 접수</a>
         <a href="https://www.krsys.net" target="_blank" rel="noopener">krsys.net ↗</a>
       </div>
@@ -1193,5 +1220,41 @@
 
 <!-- AIDODO AI 고객센터 — 전 사이트 공통 임베드 챗봇 (cs.aidodo.kr) -->
 <script src="https://cs.aidodo.kr/widget.js" data-site="bpo" defer></script>
+
+<!-- 실시간 DB 수치 — api.aidodo.kr/v1/public/stats (KAMF·SHOWCASE·PRO 회원 증가분 포함) -->
+<script>
+(function () {
+  var fmt = function (n) { try { return Number(n).toLocaleString('ko-KR'); } catch (e) { return '–'; } };
+  var stamp = function (iso) {
+    try {
+      var d = new Date(iso), p = function (x) { return String(x).padStart(2, '0'); };
+      return p(d.getMonth() + 1) + '-' + p(d.getDate()) + ' ' + p(d.getHours()) + ':' + p(d.getMinutes()) + ' 기준';
+    } catch (e) { return ''; }
+  };
+  function apply() {
+    fetch('https://api.aidodo.kr/v1/public/stats', { cache: 'no-store' })
+      .then(function (r) { return r.json(); })
+      .then(function (s) {
+        if (!s || s.ok === false) return;
+        var db = s.databases || {}, dir = s.directory || {};
+        var kr = document.getElementById('statKr'), by = document.getElementById('statBuyers'), st = document.getElementById('statStores');
+        if (kr && db.kr_companies) { kr.textContent = fmt(db.kr_companies) + '곳'; kr.setAttribute('data-live', '1'); }
+        if (by && db.buyers) { by.textContent = fmt(db.buyers) + '개사'; by.setAttribute('data-live', '1'); }
+        if (st && dir.total) { st.textContent = fmt(dir.total) + '곳'; st.setAttribute('data-live', '1'); }
+        var when = stamp(s.updated_at || new Date().toISOString());
+        ['stampKr', 'stampBuyers', 'stampStores'].forEach(function (id) {
+          var el = document.getElementById(id); if (el) el.textContent = when;
+        });
+        window.__BPO_STATS__ = s;
+      })
+      .catch(function () {});
+  }
+  apply();
+  setInterval(apply, 60000);
+  // 언어를 바꾸면 사전 텍스트로 되돌아가므로, 실시간 수치를 다시 덮어쓴다.
+  var sel = document.querySelector('[data-lang-select]');
+  if (sel) sel.addEventListener('change', function () { setTimeout(apply, 350); });
+})();
+</script>
 </body>
 </html>
