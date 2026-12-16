@@ -974,7 +974,7 @@
     if (EL.monCampaign) EL.monCampaign.innerHTML = '<p class="camp-empty">통화 진행 중 — 확정 전</p>';
     if (EL.monMemo) EL.monMemo.innerHTML = '<p class="camp-empty">성함 확인 후 자동 작성</p>';
     var lb = document.querySelector('.mon-head .live');
-    if (lb) { lb.innerHTML = '<i></i>LIVE'; lb.style.color = ''; lb.style.background = ''; }
+    if (lb) { lb.innerHTML = '<i></i>시범(Mock)'; lb.style.color = ''; lb.style.background = ''; }
     document.querySelectorAll('.check-strip li').forEach(function (li) { li.classList.remove('on'); });
     setLive(false);
     state.stop = false;

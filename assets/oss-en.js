@@ -3,9 +3,12 @@
    that oss.js swaps in when the visitor chooses EN. */
 window.AX_EN = {
 
-  pbTag: "NEW",
+  pbTag: "Demo (Mock)",
+  pbCcTag: "Demo (Mock)",
+  pbCcT: "AI contact center console (demo)",
+  pbCcS: " — demo (Mock) · no real calls sent · inbound/outbound queue, DNC, PANC agents, natural-voice web call",
   pbT: "EDC AI contact center console",
-  pbS: " — six AI agents in parallel · 1,200-case batch · PANC PPR desk",
+  pbS: " — demo (Mock) · no real calls sent · six AI agents in parallel · 1,200-case batch · PANC PPR desk",
   pbGo: "bpo.aidodo.kr/edc →",
   footEdc: "EDC AI console",
   opsStripT: "🏢 BPO operations room",
@@ -170,7 +173,7 @@ window.AX_EN = {
   sv1hu: "Exception handling, sensitive cases, final check of required notices",
   sv1out: "Call outcome report, unfinished list, reasons by category",
   sv1gu: "Limited to scripted work, blocks missing mandatory notices, recording and retention terms stated in the contract",
-  sv1pf: "<b>Basis</b> EDC pilot queue and console running (/out_call/) · dialling only after six guards pass · no real call or billing (mock)",
+  sv1pf: "<b>Basis</b> demo (Mock) console (/out_call/) — dial attempts stop at the six-guard check and connection simulation, with no real call or billing · pilot queue and DB connection in operation",
 
   sv2h: "24-hour customer CS · first response",
   sv2sub: "Inquiries · orders · delivery · bookings and escalation",
@@ -640,8 +643,8 @@ window.AX_EN = {
   ppS: " One or two functions run side by side with your current way for two weeks, measuring volume, accuracy and exception rate, with a result report on the closing day. If you move to a monthly contract, the full pilot fee is deducted from the monthly outsourcing fee, so continuing costs you nothing extra.",
   mk5a: "Global sales · buyer discovery",
   mk5b: "One full-time person, weekdays, KRW 1.9–2.3M/month<small>Trade and sales combined · weekday hours</small>",
-  mk5c: "KRW 990k–1.59M/month*<small>Multilingual outbound and reply handling included<br>approx. USD 750 – 1,200+ /month</small>",
-  mk5d: "We shortlist from the 32,379 buyers and 40,230 import enquiries we hold and run the outreach to first reply",
+  mk5c: "Track A: KRW 1.5–3M per month + setup KRW 2–5M (one-off) + success fee 5–7% of FOB*<small>Standard monthly retainer · two-week pilot KRW 990k–1.5M (credited on conversion) · approx. USD 1,100–2,200+ /month</small><br>Track B: 50:50 net-margin joint venture · zero-cost pilot",
+  mk5d: "Choose Track A (monthly retainer) or Track B (50:50 net margin · zero-cost pilot) — we shortlist from the 32,379 buyers and 40,230 import enquiries we hold and run the outreach to first reply",
   mk6a: "Research · database · briefings",
   mk6b: "Per-project outsourcing quote<small>Varies with industry, region and sample size</small>",
   mk6c: "KRW 990k–1.59M/month*<small>Lead database and recurring briefings included<br>approx. USD 750 – 1,200+ /month</small>",
