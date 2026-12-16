@@ -147,7 +147,9 @@
   function loadCs() {
     var t = T();
     fetchJSON(CS_API + "/api/v1/cs/health", null, 8000).then(function (h) {
-      pill("pill-cs", h.db && h.db.table === "ok" ? "ok" : (h.db ? "warn" : "ok"), "v" + (h.apiVersion || h.version || "–"));
+      var hh = unwrap(h) || {};
+      var ver = hh.apiVersion || hh.version || hh.vendorVersion;
+      pill("pill-cs", ver ? "ok" : "warn", ver ? "v" + ver : "연결");
     }).catch(function () { pill("pill-cs", "bad", "연결 실패"); });
 
     var url = CS_API + "/api/v1/cs/tickets?size=50&tenant=" + encodeURIComponent(t.csTenant);
