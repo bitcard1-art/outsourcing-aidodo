@@ -47,7 +47,7 @@ window.AX_EN = {
   dtH: "Data you can use from day one —<br>108,358 Korean companies · 32,379 overseas buyers",
   dtLead: "The speed of AI BPO comes from the data, not the model. When the pool of who sells, whom to contact and which documents are required is already normalised, the work runs in the first week of the pilot. The figures below were read from the databases we actually hold and clean. Personal contacts and raw e-mail addresses are used inside the outsourced work only and are not published on this site.",
   dt1v: "108,358",
-  dt1p: "Korean company database: public procurement 39,002 + venture-confirmed 25,964 + MainBiz 18,389 + Innobiz 15,881 + KOTRA overseas 4,769 + BI centres 4,029 + Gobiz 221 + 103 partners verified on their own pages. 26,303 of them have a live website. Separately we hold 39,874 overseas SMEs in 21 countries (6,273 with a contact, 3,249 with a verified e-mail).",
+  dt1p: "Korean company database: public procurement 39,002 + venture-confirmed 25,964 + MainBiz 18,389 + Innobiz 15,881 + KOTRA overseas 4,769 + BI centres 4,029 + Gobiz 221 + 103 partners verified on their own pages. 26,303 of them have a live website. Separately we hold 60,051 overseas SMEs in 21 countries (6,273 with a contact, 3,249 with a verified e-mail) — the count grows with daily collection.",
   dt1w: "Public data + hand-verified",
   dt1b: "2026-12",
   dt2v: "32,379",
@@ -123,7 +123,7 @@ window.AX_EN = {
   sv1hu: "Exception handling, sensitive cases, final check of required notices",
   sv1out: "Call outcome report, unfinished list, reasons by category",
   sv1gu: "Limited to scripted work, blocks missing mandatory notices, recording and retention terms stated in the contract",
-  sv1pf: "<b>Basis</b> Designed from the EDC call-center AX model · not a live record",
+  sv1pf: "<b>Basis</b> EDC pilot queue and console running (/out_call/) · dialling only after six guards pass · no real call or billing (mock)",
 
   sv2h: "24-hour customer CS · first response",
   sv2sub: "Inquiries · orders · delivery · bookings and escalation",
@@ -141,7 +141,7 @@ window.AX_EN = {
   sv3ai: "Shortlists buyers from the pool we hold by country and sector, sends English and local-language outreach, watches replies and follows up — the contact itself is executed, not just listed",
   sv3hu: "Unit price, exclusivity, credit terms, contract signature",
   sv3gu: "No invented track record, no made-up price or MOQ, quotes outside the approved range are blocked",
-  sv3pf: "<b>Basis</b> 32,379 overseas buyers and 40,230 import inquiries on file · 06 delivers the list and briefing, 03 goes as far as contact and reply",
+  sv3pf: "<b>Basis</b> KAMI (캐미) 21 workers collecting (5 store · 16 regional) and BONAEMI (보내미) 1–5 dispatch engines running (api /v1/public/stats) · 32,379 overseas buyers and 40,230 import inquiries on file",
 
   sv4h: "Trade documents · logistics sourcing",
   sv4sub: "Invoice · packing list · certificate of origin · freight comparison",
