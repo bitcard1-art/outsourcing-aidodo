@@ -291,6 +291,8 @@
         category: "가격·견적",
         product: "common",
         channel: "WIDGET",
+        // 유입 경로(2026-12-16 의장님 지시) — 판크 명함으로 들어온 요청인지 그대로 남긴다.
+        source: f.pancCard ? "PANC" : "MANUAL",
         consent: true
       }
     }).then(function (d) { return { ok: true, data: d }; })
@@ -435,6 +437,9 @@
       managerName: f.managerName || undefined,
       managerEmail: f.managerEmail,
       pancCard: f.pancCard || undefined,
+      // CS 접수번호와 유입 경로를 함께 넘겨 영업기회 카드·승인함에 그대로 보이게 한다.
+      csReceiptNo: S.receipt || undefined,
+      sourceCode: f.pancCard ? "PANC" : "MANUAL",
       mode: "auto",
       async: false
     };
