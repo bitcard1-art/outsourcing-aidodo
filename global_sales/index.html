@@ -54,6 +54,14 @@
   .gs-add{grid-template-columns:1fr 1fr}
   .gs-add .btn{grid-column:1/-1}
 }
+
+/* 🌐 수입 수요 카드 — console.css 에 없는 그리드/힌트만 국소 보강 */
+#dmCard .tr-grid3{display:grid;gap:8px;grid-template-columns:repeat(3,minmax(0,1fr));min-width:0}
+#dmCard .hint{font-size:11px;color:var(--muted,#5B6B82);margin:0}
+#dmCard .fld{display:flex;flex-direction:column;gap:4px;font-size:11px;font-weight:800;color:#46536A}
+#dmCard .kpi-grid{display:grid;gap:8px;grid-template-columns:repeat(3,minmax(0,1fr))}
+#dmCard .kpi .val{font-size:15px}
+@media(max-width:760px){#dmCard .tr-grid3,#dmCard .kpi-grid{grid-template-columns:1fr 1fr}}
 </style>
 </head>
 <body class="op">
@@ -293,6 +301,25 @@
       </div>
     </section>
 
+    <section class="card" id="dmCard">
+      <div class="card-h"><h2>🌐 타깃 국가 수입 수요 · 관세</h2><span class="sub">UN Comtrade 통관 신고 · HS × 국가</span>
+        <div class="r"><span class="chip" id="dmChip">–</span></div>
+      </div>
+      <div class="card-b">
+        <div class="tr-grid3">
+          <label class="fld"><span>품목 (HS 4·6자리)</span><input class="in" id="dmHs" type="text" inputmode="numeric" placeholder="예: 3304" maxlength="6" autocomplete="off"></label>
+          <label class="fld"><span>타깃 국가</span><select class="in" id="dmCountry" aria-label="타깃 국가"></select></label>
+          <label class="fld"><span>연도</span><select class="in" id="dmYear" aria-label="연도"></select></label>
+        </div>
+        <div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:8px;align-items:center">
+          <button class="btn btn-sm btn-primary" type="button" id="dmRun">수입 수요 조회</button>
+          <a class="btn btn-sm" href="https://b2b.aidodo.kr/trade/" target="_blank" rel="noopener">여러 국가 비교 ↗</a>
+          <span class="hint" id="dmMeta"></span>
+        </div>
+        <div id="dmOut" style="margin-top:8px"><p class="hint" style="margin:0">영업 대상 국가가 그 품목을 실제로 얼마나 사들이는지(최근 연도 수입액·전년 대비·상위 교역국)와 관세·FTA·필수 인증을 함께 확인하고 접근 순서를 정합니다.</p></div>
+      </div>
+    </section>
+
     <section class="card">
       <div class="card-h"><h2>국가별 바이어 상위</h2><span class="sub">KOTRA 해외 바이어 · 190개국</span></div>
       <div class="card-b tight" id="countryBars"><div class="empty">불러오는 중…</div></div>
@@ -306,5 +333,71 @@
 </main>
 
 <script src="/global_sales/app.js?v=20261216a"></script>
+<script>
+/* 🌐 타깃 국가 수입 수요(UN Comtrade) · 관세/인증 — api.aidodo.kr/v1/trade */
+(function(){
+  var API=(new URLSearchParams(location.search).get("api")||"https://api.aidodo.kr").replace(/\/+$/,"");
+  var $=function(id){return document.getElementById(id);};
+  function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];});}
+  function usd(v){ if(v==null) return "–"; if(v>=1e9) return "$"+(v/1e9).toFixed(2)+"B"; if(v>=1e6) return "$"+(v/1e6).toFixed(1)+"M"; if(v>=1e3) return "$"+(v/1e3).toFixed(0)+"K"; return "$"+Math.round(v).toLocaleString("ko-KR"); }
+  function pct(v){ return v==null?"–":(v>0?"+":"")+v+"%"; }
+  var countries=[];
+
+  function years(){
+    var y=new Date().getFullYear()-1, sel=$("dmYear"); sel.innerHTML="";
+    [[y,y-1],[y-1,y-2],[y-2,y-3]].forEach(function(p){
+      var o=document.createElement("option"); o.value=p.join(","); o.textContent=p[0]+"·"+p[1]+"년"; sel.appendChild(o);
+    });
+  }
+  function loadCountries(){
+    return fetch(API+"/v1/trade/countries").then(function(r){return r.json();}).then(function(d){
+      var reps=d.reporters||[]; var pref=["VN","US","JP","CN","TH","ID","SG","MY","PH","IN","AE","SA","DE","NL","GB","FR","MX","BR","PL","AU"];
+      var picked=[]; pref.forEach(function(iso){var r=reps.find(function(x){return x.iso2===iso;}); if(r) picked.push(r);});
+      reps.forEach(function(r){ if(!picked.some(function(p){return p.code===r.code;})) picked.push(r); });
+      countries=picked; var sel=$("dmCountry"); sel.innerHTML="";
+      countries.forEach(function(c){ var o=document.createElement("option"); o.value=c.iso2; o.textContent=c.name_ko+" ("+c.iso2+")"; sel.appendChild(o); });
+    }).catch(function(){ $("dmCountry").innerHTML='<option value="VN">베트남 (VN)</option><option value="US">미국 (US)</option><option value="JP">일본 (JP)</option><option value="CN">중국 (CN)</option>'; });
+  }
+  function run(){
+    var hs=($("dmHs").value||"").replace(/[^0-9]/g,"");
+    if(hs.length<4){ $("dmOut").innerHTML='<p class="hint" style="margin:0;color:#B42318">HS 코드를 4·6자리로 넣어 주세요(예: 3304, 8542).</p>'; return; }
+    var country=$("dmCountry").value||"VN", ys=$("dmYear").value;
+    $("dmMeta").textContent="조회 중…"; $("dmRun").disabled=true;
+    Promise.all([
+      fetch(API+"/v1/trade/demand?hs="+encodeURIComponent(hs)+"&reporter="+encodeURIComponent(country)+"&years="+encodeURIComponent(ys)).then(function(r){return r.json();}),
+      fetch(API+"/v1/trade/compliance?hs="+encodeURIComponent(hs)+"&country="+encodeURIComponent(country)).then(function(r){return r.ok?r.json():null;}).catch(function(){return null;})
+    ]).then(function(a){
+      var d=a[0], comp=a[1]; if(!d || !d.ok) throw new Error((d&&d.error)||"조회 실패");
+      var rep=(d.reporters||[])[0]||null, h="";
+      if(!rep || !rep.has_data){ h+='<p class="hint" style="margin:0">이 국가·연도의 신고 자료가 아직 없습니다. 연도를 바꿔 보세요.</p>'; }
+      else {
+        h+='<div class="kpi-grid">'
+         +'<article class="kpi"><p class="lab">수입액 ('+esc(rep.latest.period)+')</p><p class="val">'+usd(rep.latest.value_usd)+'</p><p class="sub">'+esc(rep.country_ko)+' · '+(d.flow_label||"수입")+'</p></article>'
+         +'<article class="kpi"><p class="lab">전년 대비</p><p class="val">'+pct(rep.yoy_pct)+'</p><p class="sub">연평균 '+pct(rep.cagr_pct)+'</p></article>'
+         +'<article class="kpi"><p class="lab">한국 비중(상위 교역국)</p><p class="val" style="font-size:13px">'+esc((function(){var k=(rep.top_partners||[]).find(function(x){return x.partner_iso==="KR";}); return k?(k.share_pct==null?"–":k.share_pct+"%"):"상위 10위 밖";})())+'</p><p class="sub">최근 연도 기준</p></article>'
+         +'</div>';
+        if((rep.top_partners||[]).length) h+='<p class="hint" style="margin:6px 0 0">상위 교역국: '+esc(rep.top_partners.slice(0,5).map(function(x){return (x.partner_name||x.partner_iso||x.partner_code)+" "+(x.share_pct==null?"":x.share_pct+"%");}).join(" · "))+'</p>';
+      }
+      if(comp && comp.found){
+        h+='<div style="margin-top:8px;display:flex;gap:4px;flex-wrap:wrap"><span class="chip">일반세율 '+(comp.duty.mfn_pct==null?"확인 필요":comp.duty.mfn_pct+"%")+'</span>';
+        (comp.duty.fta||[]).forEach(function(f){ h+='<span class="chip">'+esc(f.name)+' '+(f.rate_pct==null?"세번별 확인":f.rate_pct+"%")+(f.co_required?" · 원산지증명":"")+'</span>'; });
+        (comp.duty.extra||[]).forEach(function(x){ h+='<span class="chip" style="background:#FDF1E6;color:#A3561A">'+esc(x.name)+(x.rate_pct==null?"":" "+x.rate_pct+"%")+'</span>'; });
+        h+='</div>';
+        (comp.certs||[]).slice(0,3).forEach(function(c){ h+='<p class="hint" style="margin:4px 0 0"><b>'+esc(c.name)+'</b>'+(c.required===true?" (필수)":c.required==="conditional"?" (조건부)":"")+' — '+esc(c.authority)+'</p>'; });
+        h+='<p class="hint" style="margin:6px 0 0">확인일 '+esc(comp.checked_at)+' · 통관·신고 전 관세사 최종 확인 필요</p>';
+      }
+      $("dmOut").innerHTML=h;
+      $("dmChip").textContent=(rep&&rep.has_data)?usd(rep.latest.value_usd):"자료 없음";
+      $("dmMeta").textContent=(d.hs_name||("HS "+d.hs))+" · "+(d.years||[]).join("·")+"년 · UN Comtrade";
+    }).catch(function(e){
+      $("dmOut").innerHTML='<p class="hint" style="margin:0;color:#B42318">조회하지 못했습니다: '+esc(e.message)+'</p>';
+      $("dmMeta").textContent="";
+    }).then(function(){ $("dmRun").disabled=false; });
+  }
+  years(); loadCountries();
+  document.addEventListener("click", function(e){ if(e.target && e.target.id==="dmRun") run(); });
+})();
+</script>
+
 </body>
 </html>
