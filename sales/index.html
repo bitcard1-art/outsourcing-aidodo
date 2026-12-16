@@ -1,0 +1,319 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>AI 영업 대행 아웃소싱 운영실 · AIDODO BPO</title>
+<meta name="description" content="AIDODO BPO 운영팀이 위탁 고객사별 공고·리드 요건을 대조하고 Bid/No-Bid 5기준(100점)을 평가하며 원가표 기반 견적을 산출하고 유지보수 재계약을 관리하는 자체 운영 콘솔. api.aidodo.kr/v1/sales-suite 실연동.">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#0F172A">
+<link rel="canonical" href="https://bpo.aidodo.kr/sales/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='13' fill='%230F172A'/%3E%3Cpath d='M18 45 32 18l14 27' stroke='%23fff' stroke-width='4.2' fill='none'/%3E%3Crect x='42' y='43' width='8' height='8' fill='%23B08344'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="preconnect" href="https://api.aidodo.kr" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="/assets/console.css?v=20261216a">
+<style>
+.op-nav{display:flex;gap:6px;overflow-x:auto;padding:6px 14px;background:#0B1324;border-bottom:1px solid #22314D;scrollbar-width:thin}
+.op-nav a{flex:none;display:inline-flex;align-items:center;gap:5px;height:28px;padding:0 9px;border-radius:7px;font-size:11.5px;font-weight:700;color:#B8C6DC;text-decoration:none;border:1px solid transparent;white-space:nowrap}
+.op-nav a b{font-size:10.5px;color:#7E92AE;font-weight:800}
+.op-nav a:hover{background:#16243C;color:#fff}
+.op-nav a.on{background:#1B2A44;color:#fff;border-color:#3A5072}
+.op-nav a.on b{color:#E7C58D}
+.op-nav::-webkit-scrollbar{height:4px}
+.op-nav::-webkit-scrollbar-thumb{background:#2B3C5A;border-radius:2px}
+.sl-grid2{display:grid;grid-template-columns:1fr 1fr;gap:8px;min-width:0}
+.sl-grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;min-width:0}
+.sl-grid4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;min-width:0}
+.sl-req{display:grid;grid-template-columns:1.2fr 1fr auto;gap:6px;align-items:center;padding:4px 0;border-bottom:1px dashed var(--line);font-size:12px}
+.sl-req:last-child{border-bottom:0}
+.sl-req select{height:28px;font-size:11.5px;padding:0 6px}
+.sl-bar{display:flex;align-items:center;gap:8px;font-size:11.5px;padding:4px 0}
+.sl-bar .bl{flex:0 0 100px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:#334155}
+.sl-bar .btrack{flex:1;height:7px;background:#EEF2F7;border-radius:4px;overflow:hidden}
+.sl-bar .btrack i{display:block;height:100%;background:#B08344;border-radius:4px}
+.sl-bar .bn{flex:none;min-width:56px;text-align:right;font-variant-numeric:tabular-nums;font-weight:700;font-size:11px}
+.sl-tabs{display:flex;gap:4px;flex-wrap:wrap}
+.sl-tab{height:28px;padding:0 10px;border-radius:8px 8px 0 0;border:1px solid var(--line);border-bottom:0;background:#F1F4F9;font-family:inherit;font-size:11.5px;font-weight:800;color:#46536A;cursor:pointer}
+.sl-tab.on{background:#fff;color:var(--ink)}
+.sl-pick{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}
+.sl-pick label span{display:block}
+.sl-pick select{height:30px;font-size:11.5px;padding:0 6px}
+.sl-chips{display:flex;gap:5px;flex-wrap:wrap;margin-top:6px}
+.sl-chips .chip{padding-right:4px}
+.sl-chips .chip button{border:0;background:transparent;color:inherit;font-weight:800;cursor:pointer;padding:0 2px;font-size:11px}
+.sl-score-big{display:flex;align-items:baseline;gap:8px}
+.sl-score-big b{font-size:30px;font-weight:800;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.sl-result{border:1px solid var(--line);border-radius:10px;padding:10px;background:#FCFDFF;margin-top:8px}
+.sl-result h4{margin:0 0 6px;font-size:12px;font-weight:800;display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.sl-items{display:grid;grid-template-columns:1.6fr .5fr .6fr .5fr;gap:5px;align-items:center}
+.sl-items input,.sl-items select{height:28px;font-size:11.5px;padding:0 6px}
+.sl-items .h{font-size:10px;font-weight:800;color:var(--muted)}
+.doc-frame{width:100%;height:420px;border:1px solid var(--line);border-radius:10px;background:#fff;margin-top:8px}
+.hint{font-size:11px;color:var(--muted)}
+.section-title{margin:12px 0 6px;font-size:12.5px;font-weight:800}
+@media (max-width:760px){
+  .op-nav{padding:6px 10px}
+  .sl-grid3,.sl-grid4{grid-template-columns:1fr 1fr}
+  .sl-grid2{grid-template-columns:1fr}
+  .sl-pick{grid-template-columns:1fr 1fr}
+  .sl-items{grid-template-columns:1fr 1fr;padding-bottom:5px;border-bottom:1px dashed var(--line)}
+  .sl-items .h{display:none}
+  .doc-frame{height:300px}
+}
+@media print{ .op-top,.op-nav,.op-bar,.no-print{display:none!important} .op-main{display:block;padding:0} .card{border:0;box-shadow:none} body{background:#fff} }
+</style>
+</head>
+<body class="op">
+
+<header class="op-top">
+  <a class="op-brand" href="/sales/" aria-label="AIDODO BPO 영업 대행 운영실">
+    <svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="13" fill="#1E2C47"/><path d="M18 45 32 18l14 27" stroke="#fff" stroke-width="4.2" fill="none"/><rect x="42" y="43" width="8" height="8" fill="#B08344"/></svg>
+    <span class="bt"><b>AIDODO BPO · 영업 대행</b><em>7번 · AI 영업 운영실</em></span>
+  </a>
+  <div class="op-live" id="opLive" aria-live="polite">
+    <span class="op-pill" id="pill-api"><i></i><b>sales</b><em id="apiVer">확인 중</em></span>
+    <span class="op-pill mid" id="pill-contracts"><i></i><b>계약</b><em id="contractsVer">–</em></span>
+    <span class="op-pill mid" id="pill-appr"><i></i><b>승인 대기</b><em id="apprVer">–</em></span>
+  </div>
+  <div class="op-right">
+    <label class="op-sel-wrap"><span>위탁사</span>
+      <select class="op-sel" id="tenantSel" aria-label="위탁 고객사 선택"></select>
+    </label>
+    <a class="op-lnk op-lnk-gold op-lnk-2" href="/">아웃소싱 ↗</a>
+  </div>
+</header>
+
+<nav class="op-nav" aria-label="BPO 운영 콘솔 1~7번 이동">
+  <a href="/in_call/"><b>1</b> 인바운드</a>
+  <a href="/out_call/"><b>2</b> 아웃바운드</a>
+  <a href="/global_sales/"><b>3</b> 해외영업</a>
+  <a href="/trade/"><b>4</b> 수출입</a>
+  <a href="/finance/"><b>5</b> 재무·정산</a>
+  <a href="/research/"><b>6</b> 리서치</a>
+  <a class="on" href="/sales/" aria-current="page"><b>7</b> 영업대행</a>
+</nav>
+
+<div class="op-bar">
+  <span class="dot" id="barDot"></span>
+  <span>위탁사 <b id="tCrumb">케이알시스</b></span>
+  <span class="sep hide-sm"></span>
+  <span class="hide-sm">API 테넌트 <b class="num" id="tSlug">krsys</b></span>
+  <span class="sep hide-sm"></span>
+  <span class="hide-sm">계약 <b class="num" id="barContracts">–</b></span>
+  <span class="sep hide-sm"></span>
+  <span>연말 만료 <b class="num" id="barExpiring">–</b></span>
+  <div class="bar-r">
+    <a class="btn btn-sm no-print" id="lnkCloudSales" href="https://cloud.aidodo.kr/sales/?tenant=krsys" target="_blank" rel="noopener">영업 AI 콘솔 ↗</a>
+    <button class="btn btn-sm" type="button" id="btnRefresh">↻ 새로고침</button>
+  </div>
+</div>
+
+<main class="op-main two">
+  <div class="op-col">
+
+    <section class="card">
+      <div class="card-h">
+        <h2>🎯 공고 · 리드 요건 대조</h2>
+        <span class="sub">공고/리드 요건 → 충족·부족·확인 필요 판정</span>
+        <div class="r"><span class="chip" id="reqChip">대조 전</span></div>
+      </div>
+      <div class="card-b">
+        <div class="sl-grid2">
+          <label class="fld"><span>최근 리드에서 채우기 (실서버)</span>
+            <select class="in" id="leadSel" aria-label="최근 리드 선택"><option value="">리드를 불러오는 중…</option></select>
+          </label>
+          <label class="fld"><span>공고 · 리드명</span>
+            <input class="in" id="reqTitle" type="text" placeholder="예: 2027년 모바일 화면납부시스템 유지관리" autocomplete="off">
+          </label>
+        </div>
+        <div class="sl-grid4" style="margin-top:8px">
+          <label class="fld"><span>발주처</span><input class="in" id="reqOrg" type="text" placeholder="예: 천안시청" autocomplete="off"></label>
+          <label class="fld"><span>예상 금액 (원)</span><input class="in" id="reqAmount" type="number" min="0" step="10000" placeholder="예: 31000000"></label>
+          <label class="fld"><span>마감일</span><input class="in" id="reqDue" type="date"></label>
+          <label class="fld"><span>출처</span>
+            <select class="in" id="reqSource"><option>나라장터</option><option>지자체 공고</option><option>고객 문의</option><option>파트너 추천</option><option>기타</option></select>
+          </label>
+        </div>
+
+        <div class="section-title">요건 체크리스트</div>
+        <div id="reqList"></div>
+        <div style="display:flex;gap:7px;flex-wrap:wrap;margin-top:9px;align-items:center">
+          <button class="btn btn-primary" type="button" id="btnReqCheck">요건 대조</button>
+          <span class="hint">기준은 이 콘솔의 판단 보조 — 입찰 참여 결정은 사람이 합니다.</span>
+        </div>
+        <div class="sl-result" id="reqResult" hidden></div>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="card-h">
+        <h2>⚖️ Bid/No-Bid 5기준 평가 (100점)</h2>
+        <span class="sub" id="bidSub">api.aidodo.kr/v1/sales-suite · axis/bid-criteria</span>
+        <div class="r"><span class="chip" id="bidChip">–</span></div>
+      </div>
+      <div class="card-b">
+        <div class="tbl-wrap">
+          <table class="tbl" id="bidTbl">
+            <thead><tr><th>기준</th><th>가중치</th><th>평가 (1~5)</th><th>가중 점수</th></tr></thead>
+            <tbody id="bidBody"><tr><td colspan="4"><div class="empty">기준을 불러오는 중…</div></td></tr></tbody>
+          </table>
+        </div>
+        <div class="sl-grid4" style="margin-top:9px;align-items:end">
+          <article class="kpi"><p class="lab">가중 점수 (5점 만점)</p><p class="val" id="bidWeighted">–</p><p class="sub" id="bidWeightedSub">가중 평균</p></article>
+          <article class="kpi"><p class="lab">100점 환산</p><p class="val" id="bidScore">–</p><p class="sub" id="bidBandSub">밴드 –</p></article>
+          <article class="kpi"><p class="lab">승인선 (예상 금액 기준)</p><p class="val" style="font-size:14px" id="bidApprover">–</p><p class="sub" id="bidApproverSub">예상 금액 입력 시 표시</p></article>
+          <div style="display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end">
+            <button class="btn btn-primary" type="button" id="btnBidSave">서버에서 평가 저장</button>
+          </div>
+        </div>
+        <div class="sl-result" id="bidResult" hidden></div>
+        <div class="section-title">평가 이력 <span class="chip" id="bidHistCount">0</span></div>
+        <div class="tbl-wrap">
+          <table class="tbl">
+            <thead><tr><th>시각</th><th>공고 · 리드</th><th class="ta-r">점수</th><th>판정</th><th>승인선</th><th class="ta-r">작업</th></tr></thead>
+            <tbody id="bidHistBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="card-h">
+        <h2>💰 원가표 기반 견적 산출</h2>
+        <span class="sub">POST /api/v1/sales/costing/calculate · 검증된 원가표</span>
+        <div class="r"><span class="chip" id="costChip">대기</span></div>
+      </div>
+      <div class="card-b">
+        <div class="sl-tabs" role="tablist" aria-label="견적 모드">
+          <button class="sl-tab on" type="button" data-ctab="build" role="tab">구축 견적</button>
+          <button class="sl-tab" type="button" data-ctab="maintenance" role="tab">유지관리 견적</button>
+        </div>
+
+        <div id="buildBox" style="border:1px solid var(--line);border-radius:0 10px 10px 10px;padding:10px">
+          <div class="sl-grid2">
+            <label class="fld"><span>구축 시스템 (품명)</span>
+              <select class="in" id="cSystem"><option>무인수납기(KIOSK)</option></select>
+            </label>
+            <label class="fld"><span>수량 (대수 · 장비만 곱함)</span>
+              <input class="in" id="cQty" type="number" min="1" max="99" step="1" value="1">
+            </label>
+          </div>
+          <div class="sl-pick" style="margin-top:8px" id="pickBox"></div>
+          <div class="sl-chips" id="pickChips"></div>
+          <div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:9px;align-items:center">
+            <button class="btn btn-primary" type="button" id="btnCostBuild">견적 산출</button>
+            <button class="btn btn-sm" type="button" id="btnCostSample">샘플 조합 넣기</button>
+            <button class="btn btn-sm" type="button" id="btnCostClear">선택 비우기</button>
+            <span class="hint">선택 항목은 서버 원가표에 있는 이름만 허용됩니다.</span>
+          </div>
+        </div>
+
+        <div id="maintBox" style="border:1px solid var(--line);border-radius:0 10px 10px 10px;padding:10px" hidden>
+          <div class="sl-grid3">
+            <label class="fld"><span>유지관리 기간 (개월)</span><input class="in" id="mMonths" type="number" min="1" max="120" step="1" value="12"></label>
+            <label class="fld"><span>H/W 요율 (%)</span><input class="in" id="mHwRate" type="number" min="0" max="20" step="0.1" value="9"></label>
+            <label class="fld"><span>문서 번호</span><input class="in" id="mDocNo" type="text" placeholder="자동" readonly></label>
+          </div>
+          <div class="section-title" style="margin-top:10px">TMP 난이도 평가 (SW 유지관리 요율 = 10 + 5 × TMP/100)</div>
+          <div class="sl-grid3" id="tmpBox"></div>
+          <div class="section-title">대상 시스템 <button class="btn btn-mini" type="button" id="btnAddMItem" style="margin-left:5px">＋ 행 추가</button>
+            <button class="btn btn-mini" type="button" id="btnMaintSample" style="margin-left:3px">샘플 넣기</button></div>
+          <div class="sl-items" aria-hidden="true"><span class="h">구분</span><span class="h">시스템명</span><span class="h">취득가액(원)</span><span class="h"></span></div>
+          <div id="mItems" style="display:flex;flex-direction:column;gap:5px;margin-top:4px"></div>
+          <div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:9px;align-items:center">
+            <button class="btn btn-primary" type="button" id="btnCostMaint">유지관리 산출</button>
+            <span class="hint">취득가액이 확인된 항목만 — 추정치를 넣지 마세요.</span>
+          </div>
+        </div>
+
+        <div class="sl-result" id="costResult" hidden></div>
+        <div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:8px" id="costDocBtns" hidden>
+          <button class="btn btn-sm" type="button" id="btnCostPrint">🖨 견적서 인쇄 / PDF 저장</button>
+          <button class="btn btn-sm" type="button" id="btnCostHtml">견적서 HTML 저장</button>
+          <a class="btn btn-sm" href="https://cloud.aidodo.kr/sales/?tenant=krsys" target="_blank" rel="noopener" id="lnkCloudDoc">승인·발송은 영업 AI 콘솔 ↗</a>
+        </div>
+        <iframe class="doc-frame" id="costFrame" title="견적서 미리보기" sandbox="" hidden></iframe>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="card-h">
+        <h2>♻️ 연동 · 유지보수 재계약 관리</h2>
+        <span class="sub">실서버 계약 원장 · maintenance/due-cycle</span>
+        <div class="r">
+          <select class="in" id="cFilter" aria-label="계약 필터" style="width:auto;height:26px;font-size:11px;padding:0 6px">
+            <option value="all">전체 계약</option>
+            <option value="due">기한 임박 (D-30)</option>
+            <option value="expired">만료·경과</option>
+            <option value="noemail">담당자 이메일 미등록</option>
+            <option value="progress">재계약 진행</option>
+          </select>
+        </div>
+      </div>
+      <div class="card-b tight">
+        <div class="kpi-grid four" style="margin-bottom:8px">
+          <article class="kpi"><p class="lab">전체 계약</p><p class="val" id="cTotal">–</p><p class="sub" id="cOrgs">기관 –</p></article>
+          <article class="kpi ok"><p class="lab">유지관리 재계약</p><p class="val" id="cRenew">–</p><p class="sub">재계약 진행</p></article>
+          <article class="kpi warn"><p class="lab">기한 임박 (30일)</p><p class="val" id="cDue">–</p><p class="sub">due-cycle 실측</p></article>
+          <article class="kpi bad"><p class="lab">담당자 이메일 미등록</p><p class="val" id="cNoEmail">–</p><p class="sub">연락처 보완 필요</p></article>
+        </div>
+        <div class="tbl-wrap">
+          <table class="tbl" id="cTbl">
+            <thead><tr><th>ID</th><th>기관 · 부서</th><th>사업명</th><th>종료일</th><th>D-day</th><th class="ta-r">금액(원)</th><th>재계약</th><th class="ta-r">작업</th></tr></thead>
+            <tbody id="cBody"></tbody>
+          </table>
+        </div>
+        <div style="display:flex;justify-content:center;margin-top:8px">
+          <button class="btn btn-sm" type="button" id="btnMoreContracts" hidden>더 보기</button>
+        </div>
+        <p class="note" style="margin-top:8px">재계약 견적 생성·발송은 <a href="https://cloud.aidodo.kr/sales/?tenant=krsys" target="_blank" rel="noopener">영업 AI 콘솔</a>에서 승인선을 거쳐 진행합니다. 이 화면은 원장 조회와 안내문 초안까지입니다.</p>
+      </div>
+    </section>
+  </div>
+
+  <!-- 오른쪽 -->
+  <div class="op-col">
+    <section class="card">
+      <div class="card-h"><h2>실서버 현황</h2><span class="sub">dashboard/summary · axis/stats</span>
+        <div class="r"><span class="chip" id="suiteStamp">–</span></div>
+      </div>
+      <div class="card-b tight">
+        <div class="kpi-grid">
+          <article class="kpi"><p class="lab">계약 원장</p><p class="val" id="kContracts">–</p><p class="sub" id="kContractsSub">기관 –</p></article>
+          <article class="kpi"><p class="lab">견적 승인 대기</p><p class="val" id="kPending">–</p><p class="sub" id="kPendingSub">–</p></article>
+          <article class="kpi"><p class="lab">연말(12/31) 만료</p><p class="val" id="kExpiring">–</p><p class="sub">axis/stats 실측</p></article>
+          <article class="kpi"><p class="lab">최근 리드</p><p class="val" id="kLeads">–</p><p class="sub">실서버 원장</p></article>
+        </div>
+        <div class="section-title" style="margin-top:10px">파이프라인 (영업기회 단계별)</div>
+        <div id="pipeBars"><div class="empty">불러오는 중…</div></div>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="card-h"><h2>만료 · 시스템 분포</h2><span class="sub">유지보수 계약 60건</span></div>
+      <div class="card-b tight">
+        <div class="section-title" style="margin-top:0">종료 분포</div>
+        <div id="endBars"><div class="empty">불러오는 중…</div></div>
+        <div class="section-title">시스템 분포</div>
+        <div id="sysBars"><div class="empty">불러오는 중…</div></div>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="card-h"><h2>최근 리드 · 기회</h2><span class="sub">api.aidodo.kr/v1/sales-suite/api/v1/sales</span>
+        <div class="r"><button class="btn btn-mini" type="button" id="btnLeadsRefresh">↻</button></div>
+      </div>
+      <div class="listbox" id="leadList"><div class="empty">불러오는 중…</div></div>
+    </section>
+
+    <section class="card">
+      <div class="card-h"><h2>승인선</h2><span class="sub">금액 구간별 결재 한도</span></div>
+      <div class="card-b tight" id="apprLines"><div class="empty">불러오는 중…</div></div>
+    </section>
+  </div>
+</main>
+
+<script src="/sales/app.js?v=20261216a"></script>
+</body>
+</html>

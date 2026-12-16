@@ -1,0 +1,285 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>재무 · 경리 · 정산 보조 운영실 · AIDODO BPO</title>
+<meta name="description" content="AIDODO BPO 운영팀이 위탁 고객사별 청구서·세금계산서 초안을 만들고 입금 내역과 대조해 미수금·월 마감을 관리하는 자체 운영 콘솔. 실제 이체·발행·신고는 사람 승인선 뒤에서만 진행합니다.">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#0F172A">
+<link rel="canonical" href="https://bpo.aidodo.kr/finance/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='13' fill='%230F172A'/%3E%3Cpath d='M18 45 32 18l14 27' stroke='%23fff' stroke-width='4.2' fill='none'/%3E%3Crect x='42' y='43' width='8' height='8' fill='%23B08344'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="preconnect" href="https://api.aidodo.kr" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="/assets/console.css?v=20261216a">
+<style>
+.op-nav{display:flex;gap:6px;overflow-x:auto;padding:6px 14px;background:#0B1324;border-bottom:1px solid #22314D;scrollbar-width:thin}
+.op-nav a{flex:none;display:inline-flex;align-items:center;gap:5px;height:28px;padding:0 9px;border-radius:7px;font-size:11.5px;font-weight:700;color:#B8C6DC;text-decoration:none;border:1px solid transparent;white-space:nowrap}
+.op-nav a b{font-size:10.5px;color:#7E92AE;font-weight:800}
+.op-nav a:hover{background:#16243C;color:#fff}
+.op-nav a.on{background:#1B2A44;color:#fff;border-color:#3A5072}
+.op-nav a.on b{color:#E7C58D}
+.op-nav::-webkit-scrollbar{height:4px}
+.op-nav::-webkit-scrollbar-thumb{background:#2B3C5A;border-radius:2px}
+.fin-grid2{display:grid;grid-template-columns:1fr 1fr;gap:8px;min-width:0}
+.fin-grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;min-width:0}
+.fin-grid4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;min-width:0}
+.fin-tabs{display:flex;gap:4px;flex-wrap:wrap}
+.fin-tab{height:28px;padding:0 10px;border-radius:8px 8px 0 0;border:1px solid var(--line);border-bottom:0;background:#F1F4F9;font-family:inherit;font-size:11.5px;font-weight:800;color:#46536A;cursor:pointer}
+.fin-tab.on{background:#fff;color:var(--ink)}
+.doc-outer{border:1px solid var(--line);border-radius:0 10px 10px 10px;background:#fff;padding:14px;overflow-x:auto}
+.doc-sheet{max-width:760px;margin:0 auto;font-size:11.5px;line-height:1.5;color:#111827}
+.doc-sheet h3{margin:0 0 2px;font-size:16px;font-weight:800;letter-spacing:.04em;text-align:center}
+.doc-sheet .sub{text-align:center;color:#6B7280;font-size:10.5px;margin-bottom:10px}
+.doc-sheet table{width:100%;border-collapse:collapse;margin-top:6px}
+.doc-sheet th,.doc-sheet td{border:1px solid #CBD5E1;padding:4px 6px;text-align:left;vertical-align:top}
+.doc-sheet th{background:#F1F5F9;font-size:10px;font-weight:800;color:#334155;white-space:nowrap}
+.doc-sheet .ta-r{text-align:right;font-variant-numeric:tabular-nums}
+.doc-sheet .kv{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:6px}
+.doc-sheet .box{border:1px solid #CBD5E1;padding:6px 8px}
+.doc-sheet .box b{display:block;font-size:10px;color:#475569;margin-bottom:2px}
+.doc-sheet .sig{margin-top:14px;font-size:10.5px;color:#374151}
+.doc-sheet .total{font-weight:800}
+.hint{font-size:11px;color:var(--muted)}
+.section-title{margin:12px 0 6px;font-size:12.5px;font-weight:800}
+.guard-list{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:6px}
+.guard-list li{display:flex;gap:7px;align-items:flex-start;font-size:11.5px;line-height:1.45;padding:6px 8px;border-radius:8px;border:1px solid var(--line);background:#F8FAFD}
+.guard-list li.no{background:var(--bad-bg);border-color:var(--bad-line);color:#991B1B}
+.guard-list li.ok{background:var(--ok-bg);border-color:var(--ok-line);color:#065F46}
+.guard-list li b{flex:none}
+.chk-item{display:flex;align-items:flex-start;gap:7px;padding:5px 0;border-bottom:1px dashed var(--line);font-size:12px}
+.chk-item:last-child{border-bottom:0}
+.chk-item input{margin-top:2px}
+.progress{height:8px;background:#EEF2F7;border-radius:4px;overflow:hidden;margin-top:6px}
+.progress i{display:block;height:100%;background:#10B981;border-radius:4px;transition:width .2s}
+.dep-box{width:100%;min-height:92px;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:11.5px}
+@media (max-width:760px){
+  .op-nav{padding:6px 10px}
+  .fin-grid3,.fin-grid4{grid-template-columns:1fr 1fr}
+  .fin-grid2{grid-template-columns:1fr}
+  .doc-outer{padding:8px}
+}
+@media print{ .op-top,.op-nav,.op-bar,.no-print{display:none!important} .op-main{display:block;padding:0} .card{border:0;box-shadow:none} body{background:#fff} }
+</style>
+</head>
+<body class="op">
+
+<header class="op-top">
+  <a class="op-brand" href="/finance/" aria-label="AIDODO BPO 재무·정산 운영실">
+    <svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="13" fill="#1E2C47"/><path d="M18 45 32 18l14 27" stroke="#fff" stroke-width="4.2" fill="none"/><rect x="42" y="43" width="8" height="8" fill="#B08344"/></svg>
+    <span class="bt"><b>AIDODO BPO · 재무·정산</b><em>5번 · 재무·경리 운영실</em></span>
+  </a>
+  <div class="op-live" id="opLive" aria-live="polite">
+    <span class="op-pill" id="pill-api"><i></i><b>API</b><em id="apiVer">확인 중</em></span>
+    <span class="op-pill mid" id="pill-guard"><i></i><b>승인선</b><em>사람 승인</em></span>
+    <span class="op-pill mid" id="pill-doc"><i></i><b>청구</b><em id="invVer">0건</em></span>
+  </div>
+  <div class="op-right">
+    <label class="op-sel-wrap"><span>위탁사</span>
+      <select class="op-sel" id="tenantSel" aria-label="위탁 고객사 선택"></select>
+    </label>
+    <a class="op-lnk op-lnk-gold op-lnk-2" href="/">아웃소싱 ↗</a>
+  </div>
+</header>
+
+<nav class="op-nav" aria-label="BPO 운영 콘솔 1~7번 이동">
+  <a href="/in_call/"><b>1</b> 인바운드</a>
+  <a href="/out_call/"><b>2</b> 아웃바운드</a>
+  <a href="/global_sales/"><b>3</b> 해외영업</a>
+  <a href="/trade/"><b>4</b> 수출입</a>
+  <a class="on" href="/finance/" aria-current="page"><b>5</b> 재무·정산</a>
+  <a href="/research/"><b>6</b> 리서치</a>
+  <a href="/sales/"><b>7</b> 영업대행</a>
+</nav>
+
+<div class="op-bar">
+  <span class="dot" id="barDot"></span>
+  <span>위탁사 <b id="tCrumb">케이알시스</b></span>
+  <span class="sep hide-sm"></span>
+  <span class="hide-sm">청구 <b class="num" id="barInv">0</b>건</span>
+  <span class="sep hide-sm"></span>
+  <span class="hide-sm">미수금 <b class="num" id="barUnpaid">0원</b></span>
+  <span class="sep hide-sm"></span>
+  <span>월 마감 <b id="barClose">0%</b></span>
+  <div class="bar-r">
+    <span class="chip warn no-print">🔒 이체·발행·신고 없음</span>
+    <button class="btn btn-sm" type="button" id="btnRefresh">↻ 새로고침</button>
+  </div>
+</div>
+
+<main class="op-main two">
+  <div class="op-col">
+
+    <section class="card">
+      <div class="card-h">
+        <h2>🧾 청구서 · 세금계산서 초안</h2>
+        <span class="sub">발행 초안 · 미리보기 · 인쇄/저장</span>
+        <div class="r"><span class="chip" id="formChip">초안 대기</span></div>
+      </div>
+      <div class="card-b">
+        <div class="fin-grid2">
+          <label class="fld"><span>공급자 (Supplier)</span>
+            <textarea class="in" id="supplier" rows="4">주식회사 케이알시스 (KRSYS Inc.)
+대표이사 이영도 · 사업자등록번호 214-87-82859
+경기도 광명시 하안로 60, B동 1008호
+Tel 1544-7668 · godori@aidodo.kr</textarea>
+          </label>
+          <div style="display:flex;flex-direction:column;gap:8px;min-width:0">
+            <label class="fld"><span>공급받는자 상호</span><input class="in" id="buyerName" type="text" placeholder="예: 울주군청" autocomplete="off"></label>
+            <div class="fin-grid2">
+              <label class="fld"><span>사업자등록번호</span><input class="in" id="buyerBiz" type="text" placeholder="000-00-00000" autocomplete="off"></label>
+              <label class="fld"><span>대표자</span><input class="in" id="buyerCeo" type="text" placeholder="대표자명" autocomplete="off"></label>
+            </div>
+            <label class="fld"><span>이메일 / 담당</span><input class="in" id="buyerEmail" type="text" placeholder="담당자·이메일" autocomplete="off"></label>
+          </div>
+        </div>
+        <div class="fin-grid4" style="margin-top:8px">
+          <label class="fld"><span>발행일</span><input class="in" id="issueDate" type="date"></label>
+          <label class="fld"><span>청구 품목</span><input class="in" id="itemName" type="text" placeholder="예: 2026년 12월 위탁 운영비" autocomplete="off"></label>
+          <label class="fld"><span>수량</span><input class="in" id="itemQty" type="number" min="0" step="1" value="1"></label>
+          <label class="fld"><span>단가 (원)</span><input class="in" id="itemUnit" type="number" min="0" step="1" placeholder="예: 990000"></label>
+        </div>
+        <div class="fin-grid4" style="margin-top:8px">
+          <label class="fld"><span>부가세율</span>
+            <select class="in" id="vatRate"><option value="10">10% (과세)</option><option value="0">0% (면세·영세)</option></select>
+          </label>
+          <label class="fld"><span>입금 계좌 (선택)</span><input class="in" id="bankAccount" type="text" placeholder="예: 국민은행 000-00-0000-000" autocomplete="off"></label>
+          <label class="fld" style="grid-column:span 2"><span>비고</span><input class="in" id="memo" type="text" placeholder="예: 12월분 · 12/25 입금 조건" autocomplete="off"></label>
+        </div>
+        <div class="fin-grid3" style="margin-top:8px">
+          <article class="kpi"><p class="lab">공급가액</p><p class="val" id="sumSupply">0</p><p class="sub">수량 × 단가</p></article>
+          <article class="kpi"><p class="lab">부가세</p><p class="val" id="sumVat">0</p><p class="sub" id="sumVatSub">세율 10%</p></article>
+          <article class="kpi ok"><p class="lab">합계 금액</p><p class="val" id="sumTotal">0</p><p class="sub">청구 총액</p></article>
+        </div>
+        <div style="display:flex;gap:7px;flex-wrap:wrap;margin-top:10px;align-items:center">
+          <button class="btn btn-primary" type="button" id="btnBuild">초안 미리보기</button>
+          <button class="btn btn-ok" type="button" id="btnAddInv">청구 목록에 추가</button>
+          <button class="btn" type="button" id="btnPrint">🖨 인쇄 / PDF 저장</button>
+          <button class="btn" type="button" id="btnSaveHtml">HTML 저장</button>
+        </div>
+
+        <div class="fin-tabs" style="margin-top:12px" role="tablist" aria-label="서식">
+          <button class="fin-tab on" type="button" data-ftab="bill" role="tab">청구서</button>
+          <button class="fin-tab" type="button" data-ftab="tax" role="tab">세금계산서 (초안)</button>
+        </div>
+        <div class="doc-outer">
+          <div class="doc-sheet" id="finPreview"><div class="empty">공급받는자·품목·금액을 입력하고 <b>초안 미리보기</b>를 누르세요.</div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="card-h">
+        <h2>🔁 입금 내역 vs 청구 대조기</h2>
+        <span class="sub">CSV 붙여넣기 또는 항목 입력 (날짜, 입금자, 금액, 메모)</span>
+        <div class="r"><span class="chip" id="reconChip">대조 전</span></div>
+      </div>
+      <div class="card-b">
+        <div class="fin-grid2">
+          <div>
+            <div class="section-title" style="margin-top:0">청구 목록 <span class="chip" id="invCount">0</span></div>
+            <div class="tbl-wrap" style="max-height:220px;overflow-y:auto;border:1px solid var(--line);border-radius:10px">
+              <table class="tbl">
+                <thead><tr><th>청구</th><th>청구처</th><th class="ta-r">합계</th><th>상태</th><th></th></tr></thead>
+                <tbody id="invBody"></tbody>
+              </table>
+            </div>
+            <div style="display:flex;gap:5px;flex-wrap:wrap;margin-top:6px">
+              <button class="btn btn-sm" type="button" id="btnSampleAll">예시 청구·입금 채우기</button>
+              <button class="btn btn-sm btn-x" type="button" id="btnClearInv">청구 비우기</button>
+            </div>
+          </div>
+          <div>
+            <div class="section-title" style="margin-top:0">입금 내역</div>
+            <textarea class="in dep-box" id="depTxt" placeholder="2026-12-16,울주군청,10890000,12월 운영비&#10;2026-12-17,광명시청,5000000,부분 입금"></textarea>
+            <div style="display:flex;gap:5px;flex-wrap:wrap;margin-top:6px;align-items:center">
+              <input type="file" id="depFile" accept=".csv,.txt" class="no-print" style="font-size:11px;max-width:150px">
+              <button class="btn btn-primary btn-sm" type="button" id="btnRecon">대조 실행</button>
+              <button class="btn btn-sm" type="button" id="btnDepSample">예시 CSV</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="fin-grid4" style="margin-top:10px">
+          <article class="kpi"><p class="lab">총 청구</p><p class="val" id="rcBilled">0</p><p class="sub">청구 합계</p></article>
+          <article class="kpi"><p class="lab">총 입금</p><p class="val" id="rcPaid">0</p><p class="sub">파싱된 입금</p></article>
+          <article class="kpi ok"><p class="lab">완납 일치</p><p class="val" id="rcMatched">0</p><p class="sub">금액·이름 일치</p></article>
+          <article class="kpi bad"><p class="lab">미수금 잔액</p><p class="val" id="rcLeft">0</p><p class="sub">청구 − 입금</p></article>
+        </div>
+
+        <div class="tbl-wrap" style="margin-top:8px">
+          <table class="tbl" id="reconTbl">
+            <thead><tr><th>청구번호</th><th>청구처</th><th class="ta-r">청구액</th><th class="ta-r">입금액</th><th class="ta-r">차액</th><th>판정</th><th class="ta-r">작업</th></tr></thead>
+            <tbody id="reconBody"></tbody>
+          </table>
+        </div>
+        <div id="unmatchedBox"></div>
+        <p class="note" style="margin-top:8px"><b>가드레일</b> — 이 대조기는 초안·기록만 합니다. 실제 입금 확인·이체·환불은 통장·은행 시스템에서 담당자가 확인합니다.</p>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="card-h">
+        <h2>💸 미수금 리스트</h2>
+        <span class="sub">청구 − 매칭 입금 · 경과일 · 후속 조치</span>
+        <div class="r"><span class="chip warn" id="unpaidChip">0건</span></div>
+      </div>
+      <div class="card-b tight">
+        <div class="tbl-wrap">
+          <table class="tbl" id="unpaidTbl">
+            <thead><tr><th>청구처</th><th>품목</th><th>발행일</th><th class="ta-r">잔액</th><th>경과</th><th>조치 메모</th><th class="ta-r">작업</th></tr></thead>
+            <tbody id="unpaidBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- 오른쪽 -->
+  <div class="op-col">
+    <section class="card">
+      <div class="card-h"><h2>🗓 월 마감 체크리스트</h2><span class="sub">월별 진행률</span>
+        <div class="r"><span class="chip" id="closeChip">0%</span></div>
+      </div>
+      <div class="card-b">
+        <label class="fld"><span>마감 월</span><input class="in" id="closeMonth" type="month"></label>
+        <div class="progress"><i id="closeBar" style="width:0%"></i></div>
+        <div id="closeList" style="margin-top:6px"></div>
+        <label class="fld" style="margin-top:8px"><span>마감 메모</span><textarea class="in" id="closeMemo" rows="2" placeholder="예: 미수금 2건 대표 보고, 세무대리인 자료 전달 완료"></textarea></label>
+        <button class="btn btn-sm" type="button" id="btnCloseCopy" style="margin-top:6px">체크리스트 복사</button>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="card-h"><h2>🔒 사람 승인선 (가드레일)</h2><span class="sub">이 콘솔이 하지 않는 일</span></div>
+      <div class="card-b">
+        <ul class="guard-list">
+          <li class="ok"><b>①</b><span>AI·운영팀 — 청구서·세금계산서 <b>초안</b>, 입금 <b>대조</b>, 미수금·마감 <b>체크리스트</b> 작성</span></li>
+          <li><b>②</b><span>담당자 — 금액·세율·계좌 확인, 증빙 대조, 이상 건 검토</span></li>
+          <li><b>③</b><span>대표 승인 — 지급·환불·할인·마감 확정</span></li>
+          <li class="no"><b>✕</b><span><b>이체·결제 실행 없음</b> — 은행·카드 시스템에서 승인자가 직접</span></li>
+          <li class="no"><b>✕</b><span><b>세금계산서 국세청 전송 없음</b> — 홈택스·세무 시스템에서 담당자 직접</span></li>
+          <li class="no"><b>✕</b><span><b>부가세·원천세 신고 제출 없음</b> — 세무대리인·담당자 확인 후 제출</span></li>
+        </ul>
+        <p class="note warn" style="margin-top:8px">증빙 없는 금액은 대조 대상에서 제외하고 표시합니다. 이 화면의 금액은 모두 초안·기록입니다.</p>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="card-h"><h2>실시간 참고</h2><span class="sub">api.aidodo.kr/v1/public/stats</span>
+        <div class="r"><span class="chip" id="statStamp">–</span></div>
+      </div>
+      <div class="card-b tight">
+        <div class="kpi-grid">
+          <article class="kpi"><p class="lab">디렉토리 DB</p><p class="val" id="kDir">–</p><p class="sub" id="kDirSub">국내 · 해외</p></article>
+          <article class="kpi"><p class="lab">매장 DB</p><p class="val" id="kStores">–</p><p class="sub" id="kStoresSub">–</p></article>
+        </div>
+      </div>
+    </section>
+  </div>
+</main>
+
+<script src="/finance/app.js?v=20261216a"></script>
+</body>
+</html>

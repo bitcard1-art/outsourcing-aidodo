@@ -1,0 +1,310 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>해외 영업 · 바이어 발굴 운영실 · AIDODO BPO</title>
+<meta name="description" content="AIDODO BPO 운영팀이 위탁 고객사별 해외 바이어 후보를 선별하고 영·일·중·베 아웃바운드 초안을 승인·발송 큐로 관리하며 회신을 추적하는 자체 운영 콘솔. api.aidodo.kr 공개 통계·보내미 현황 연동.">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#0F172A">
+<link rel="canonical" href="https://bpo.aidodo.kr/global_sales/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='13' fill='%230F172A'/%3E%3Cpath d='M18 45 32 18l14 27' stroke='%23fff' stroke-width='4.2' fill='none'/%3E%3Crect x='42' y='43' width='8' height='8' fill='%23B08344'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="preconnect" href="https://api.aidodo.kr" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="/assets/console.css?v=20261216a">
+<style>
+/* 공통 BPO 콘솔 1~7 내비 */
+.op-nav{display:flex;gap:6px;overflow-x:auto;padding:6px 14px;background:#0B1324;border-bottom:1px solid #22314D;scrollbar-width:thin}
+.op-nav a{flex:none;display:inline-flex;align-items:center;gap:5px;height:28px;padding:0 9px;border-radius:7px;font-size:11.5px;font-weight:700;color:#B8C6DC;text-decoration:none;border:1px solid transparent;white-space:nowrap}
+.op-nav a b{font-size:10.5px;color:#7E92AE;font-weight:800}
+.op-nav a:hover{background:#16243C;color:#fff}
+.op-nav a.on{background:#1B2A44;color:#fff;border-color:#3A5072}
+.op-nav a.on b{color:#E7C58D}
+.op-nav::-webkit-scrollbar{height:4px}
+.op-nav::-webkit-scrollbar-thumb{background:#2B3C5A;border-radius:2px}
+.gs-grid2{display:grid;grid-template-columns:1fr 1fr;gap:8px;min-width:0}
+.gs-grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;min-width:0}
+.gs-form3{display:grid;grid-template-columns:1fr 1fr 1.2fr auto;gap:8px;align-items:end}
+.gs-bar{display:flex;align-items:center;gap:8px;font-size:11.5px;padding:4px 0}
+.gs-bar .bl{flex:0 0 92px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:#334155}
+.gs-bar .btrack{flex:1;height:7px;background:#EEF2F7;border-radius:4px;overflow:hidden}
+.gs-bar .btrack i{display:block;height:100%;background:#B08344;border-radius:4px}
+.gs-bar .bn{flex:none;min-width:52px;text-align:right;font-variant-numeric:tabular-nums;font-weight:700;font-size:11px}
+.gs-draft{border:1px solid var(--line);border-radius:10px;padding:10px;background:#FCFDFF;margin-top:8px}
+.gs-draft h4{margin:0 0 6px;font-size:12px;font-weight:800;display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.gs-draft pre{margin:0;white-space:pre-wrap;word-break:break-word;font-family:inherit;font-size:12px;line-height:1.55;color:#1E293B}
+.gs-langs{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}
+.gs-lang{border:1px solid var(--line);border-radius:10px;background:#fff;padding:8px 10px;min-width:0}
+.gs-lang .lh{display:flex;align-items:center;gap:6px;margin-bottom:4px}
+.gs-lang .lh b{font-size:11.5px}
+.gs-lang .lh .r{margin-left:auto;display:flex;gap:4px}
+.gs-lang .sb{font-size:11px;font-weight:800;color:#0F172A;margin:0 0 4px}
+.gs-lang .bd{margin:0;white-space:pre-wrap;word-break:break-word;font-size:11.5px;line-height:1.5;color:#334155}
+.gs-add{display:grid;grid-template-columns:1.2fr .8fr 1.1fr .6fr .8fr auto;gap:6px;align-items:end}
+.tbl .mini-sel{height:26px;padding:0 6px;font-size:11px;width:auto;max-width:100%}
+.round-row{display:flex;align-items:center;gap:5px;flex-wrap:wrap}
+.wdot{width:9px;height:9px;border-radius:50%;background:#CBD5E1}
+.wdot.on{background:#10B981}
+@media (max-width:760px){
+  .op-nav{padding:6px 10px}
+  .gs-grid2,.gs-grid3,.gs-langs{grid-template-columns:1fr}
+  .gs-form3{grid-template-columns:1fr 1fr}
+  .gs-form3 .btn{grid-column:1/-1;height:36px}
+  .gs-add{grid-template-columns:1fr 1fr}
+  .gs-add .btn{grid-column:1/-1}
+}
+</style>
+</head>
+<body class="op">
+
+<header class="op-top">
+  <a class="op-brand" href="/global_sales/" aria-label="AIDODO BPO 해외영업 운영실">
+    <svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="13" fill="#1E2C47"/><path d="M18 45 32 18l14 27" stroke="#fff" stroke-width="4.2" fill="none"/><rect x="42" y="43" width="8" height="8" fill="#B08344"/></svg>
+    <span class="bt"><b>AIDODO BPO · 해외영업</b><em>3번 · 바이어 발굴 운영실</em></span>
+  </a>
+  <div class="op-live" id="opLive" aria-live="polite">
+    <span class="op-pill" id="pill-api"><i></i><b>API</b><em id="apiVer">확인 중</em></span>
+    <span class="op-pill mid" id="pill-buyers"><i></i><b>바이어</b><em id="buyersVer">–</em></span>
+    <span class="op-pill mid" id="pill-send"><i></i><b>보내미</b><em id="sendVer">–</em></span>
+  </div>
+  <div class="op-right">
+    <label class="op-sel-wrap"><span>위탁사</span>
+      <select class="op-sel" id="tenantSel" aria-label="위탁 고객사 선택"></select>
+    </label>
+    <a class="op-lnk op-lnk-gold op-lnk-2" href="/">아웃소싱 ↗</a>
+  </div>
+</header>
+
+<nav class="op-nav" aria-label="BPO 운영 콘솔 1~7번 이동">
+  <a href="/in_call/"><b>1</b> 인바운드</a>
+  <a href="/out_call/"><b>2</b> 아웃바운드</a>
+  <a class="on" href="/global_sales/" aria-current="page"><b>3</b> 해외영업</a>
+  <a href="/trade/"><b>4</b> 수출입</a>
+  <a href="/finance/"><b>5</b> 재무·정산</a>
+  <a href="/research/"><b>6</b> 리서치</a>
+  <a href="/sales/"><b>7</b> 영업대행</a>
+</nav>
+
+<div class="op-bar">
+  <span class="dot" id="barDot"></span>
+  <span>위탁사 <b id="tCrumb">케이알시스</b></span>
+  <span class="sep hide-sm"></span>
+  <span class="hide-sm">해외 바이어 <b class="num" id="barBuyers">–</b></span>
+  <span class="sep hide-sm"></span>
+  <span class="hide-sm">수입 인콰이어리 <b class="num" id="barInq">–</b></span>
+  <span class="sep hide-sm"></span>
+  <span>보내미 <b id="barSend">–</b></span>
+  <div class="bar-r">
+    <a class="btn btn-sm no-print" href="https://cloud.aidodo.kr/admin/#outreach" target="_blank" rel="noopener">관리자 발송 콘솔 ↗</a>
+    <button class="btn btn-sm" type="button" id="btnRefresh">↻ 새로고침</button>
+  </div>
+</div>
+
+<main class="op-main two">
+  <!-- ══════ 왼쪽: 후보 발굴 · 초안 · 큐 · 회신 ══════ -->
+  <div class="op-col">
+
+    <section class="card">
+      <div class="card-h">
+        <h2>🌏 바이어 후보 발굴</h2>
+        <span class="sub">국가·업종 세그먼트 선별 · api.aidodo.kr/v1/db/stats</span>
+        <div class="r"><span class="chip" id="segChip">–</span></div>
+      </div>
+      <div class="card-b">
+        <div class="gs-form3">
+          <label class="fld"><span>국가</span>
+            <select class="in" id="fCountry" aria-label="국가 선택"><option value="">전체 국가</option></select>
+          </label>
+          <label class="fld"><span>업종</span>
+            <select class="in" id="fSector" aria-label="업종 선택"><option value="">전체 업종</option></select>
+          </label>
+          <label class="fld"><span>검색어 (회사·담당자·메모)</span>
+            <input class="in" id="fQuery" type="text" placeholder="예: cosmetics, distributor" autocomplete="off">
+          </label>
+          <button class="btn btn-primary" type="button" id="btnSegment">세그먼트 조회</button>
+        </div>
+
+        <div class="gs-grid3" style="margin-top:9px">
+          <article class="kpi"><p class="lab">세그먼트 추정 규모</p><p class="val" id="segEst">–</p><p class="sub" id="segEstSub">국가·업종을 고르세요</p></article>
+          <article class="kpi"><p class="lab">국가 내 바이어</p><p class="val" id="segCountry">–</p><p class="sub" id="segCountrySub">–</p></article>
+          <article class="kpi"><p class="lab">업종 내 바이어</p><p class="val" id="segSector">–</p><p class="sub" id="segSectorSub">–</p></article>
+        </div>
+
+        <p class="note" style="margin-top:9px">개별 바이어 레코드 검색·CSV 내보내기는 <b>관리자 인증(X-Admin-Key)</b>이 필요합니다. 이 운영실은 공개 집계로 세그먼트를 고르고, <b>선별 후보 명단</b>과 아웃바운드 큐를 위탁사별로 관리합니다. 실제 대량 조회·발송은 <a href="https://cloud.aidodo.kr/admin/#outreach" target="_blank" rel="noopener">관리자 발송 콘솔</a>에서 이어집니다.</p>
+
+        <div style="display:flex;align-items:center;gap:7px;flex-wrap:wrap;margin-top:12px">
+          <h3 style="margin:0;font-size:12.5px;font-weight:800">선별 후보 명단</h3>
+          <span class="chip" id="candCount">0</span>
+          <span class="hint">후보를 체크해 초안 대상으로 씁니다.</span>
+          <div style="margin-left:auto;display:flex;gap:5px;flex-wrap:wrap">
+            <button class="btn btn-sm" type="button" id="btnSampleCand">예시 채우기</button>
+            <button class="btn btn-sm btn-x" type="button" id="btnClearCand">명단 비우기</button>
+          </div>
+        </div>
+
+        <div class="tbl-wrap" style="margin-top:6px">
+          <table class="tbl" id="candTbl">
+            <thead><tr><th style="width:28px"><span class="sr" style="position:absolute;left:-9999px">선택</span></th><th>회사</th><th>담당자</th><th>이메일</th><th>국가</th><th>업종</th><th>출처</th><th class="ta-r">작업</th></tr></thead>
+            <tbody id="candBody"></tbody>
+          </table>
+        </div>
+        <div class="gs-add" style="margin-top:8px">
+          <label class="fld"><span>회사명</span><input class="in" id="addCompany" type="text" placeholder="예: Hanoi Beauty Co."></label>
+          <label class="fld"><span>담당자</span><input class="in" id="addContact" type="text" placeholder="예: Ms. Lan"></label>
+          <label class="fld"><span>이메일</span><input class="in" id="addEmail" type="email" placeholder="buyer@example.com"></label>
+          <label class="fld"><span>국가</span><input class="in" id="addCountry" type="text" placeholder="VN" maxlength="3"></label>
+          <label class="fld"><span>업종</span><input class="in" id="addSector" type="text" placeholder="cosmetics"></label>
+          <button class="btn btn-sm" type="button" id="btnAddCand">＋ 후보 추가</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="card" id="draftCard">
+      <div class="card-h">
+        <h2>✉️ 다국어 아웃바운드 초안</h2>
+        <span class="sub">영어 · 일본어 · 중국어 · 베트남어 · 승인 후 발송</span>
+        <div class="r"><span class="chip" id="draftChip">대기</span></div>
+      </div>
+      <div class="card-b">
+        <div class="gs-grid2">
+          <label class="fld"><span>대상 후보</span>
+            <select class="in" id="dTarget" aria-label="초안 대상 후보"><option value="">후보를 추가하세요</option></select>
+          </label>
+          <label class="fld"><span>발신자 (회신 서명)</span>
+            <input class="in" id="dSender" type="text" placeholder="예: AIDODO BPO 운영팀" value="AIDODO BPO 운영팀">
+          </label>
+        </div>
+        <div class="gs-grid2" style="margin-top:8px">
+          <label class="fld"><span>제안 품목 · 서비스</span>
+            <input class="in" id="dProduct" type="text" placeholder="예: K-뷰티 OEM 공급" autocomplete="off">
+          </label>
+          <label class="fld"><span>핵심 가치 한 줄</span>
+            <input class="in" id="dValue" type="text" placeholder="예: MOQ 3,000부터, 샘플 7일, ISO22716 공장" autocomplete="off">
+          </label>
+        </div>
+        <div style="display:flex;gap:7px;flex-wrap:wrap;margin-top:9px;align-items:center">
+          <button class="btn btn-primary" type="button" id="btnDraft">초안 생성 (영·일·중·베)</button>
+          <button class="btn btn-sm" type="button" id="btnDraftSample">예시 값 넣기</button>
+          <span class="hint">생성된 초안은 아래에서 복사하거나 발송 큐로 보냅니다. 자동 발송 없음.</span>
+        </div>
+        <div class="gs-langs" id="draftOut"></div>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="card-h">
+        <h2>📋 발송 큐</h2>
+        <span class="sub" id="queueSub">초안 → 승인 → 발송대기 → 발송완료</span>
+        <div class="r">
+          <select class="in mini-sel" id="qFilter" aria-label="상태 필터" style="width:auto;height:26px;font-size:11px;padding:0 6px">
+            <option value="">전체 상태</option>
+            <option value="draft">초안</option>
+            <option value="approved">승인</option>
+            <option value="queued">발송대기</option>
+            <option value="sent">발송완료</option>
+            <option value="rejected">제외</option>
+          </select>
+        </div>
+      </div>
+      <div class="card-b tight">
+        <div class="kpi-grid four" style="margin-bottom:8px">
+          <article class="kpi"><p class="lab">초안</p><p class="val" id="qDraft">0</p><p class="sub">승인 대기</p></article>
+          <article class="kpi ok"><p class="lab">승인</p><p class="val" id="qApproved">0</p><p class="sub">발송대기 전환</p></article>
+          <article class="kpi warn"><p class="lab">발송대기</p><p class="val" id="qQueued">0</p><p class="sub">관리자 콘솔 실행</p></article>
+          <article class="kpi"><p class="lab">발송완료</p><p class="val" id="qSent">0</p><p class="sub">이 브라우저 기록</p></article>
+        </div>
+        <div class="tbl-wrap">
+          <table class="tbl" id="queueTbl">
+            <thead><tr><th>#</th><th>후보</th><th>언어</th><th>제목</th><th>상태</th><th>시각</th><th class="ta-r">작업</th></tr></thead>
+            <tbody id="queueBody"></tbody>
+          </table>
+        </div>
+        <p class="note" style="margin-top:8px"><b>발송 가드레일</b> — 이 큐는 승인 라인을 거친 <b>발송 대기 목록</b>입니다. 실제 발송은 보내미(outreach) 워커가 <b>승인 후 발송</b> 모드로 처리하며, 이 화면에서 메일이 나가지 않습니다.</p>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="card-h">
+        <h2>📈 회신 추적</h2>
+        <span class="sub">회신 분류 · 후속 일정</span>
+        <div class="r"><span class="chip" id="replyRateChip">회신율 –</span></div>
+      </div>
+      <div class="card-b">
+        <div class="kpi-grid four">
+          <article class="kpi"><p class="lab">발송완료</p><p class="val" id="rSent">0</p><p class="sub">큐 기준</p></article>
+          <article class="kpi"><p class="lab">회신</p><p class="val" id="rReplies">0</p><p class="sub">기록 전체</p></article>
+          <article class="kpi ok"><p class="lab">관심 · 질문</p><p class="val" id="rWarm">0</p><p class="sub">후속 응대 대상</p></article>
+          <article class="kpi warn"><p class="lab">후속 예정</p><p class="val" id="rFollow">0</p><p class="sub" id="rFollowSub">다음 연락일 있음</p></article>
+        </div>
+        <div class="tbl-wrap" style="margin-top:8px">
+          <table class="tbl" id="replyTbl">
+            <thead><tr><th>회사</th><th>국가</th><th>채널</th><th>분류</th><th>회신일</th><th>다음 연락</th><th>메모</th><th class="ta-r">작업</th></tr></thead>
+            <tbody id="replyBody"></tbody>
+          </table>
+        </div>
+        <div class="gs-add" style="margin-top:8px">
+          <label class="fld"><span>회사</span><input class="in" id="rpCompany" type="text" placeholder="예: Hanoi Beauty Co."></label>
+          <label class="fld"><span>국가</span><input class="in" id="rpCountry" type="text" placeholder="VN" maxlength="3"></label>
+          <label class="fld"><span>메모</span><input class="in" id="rpMemo" type="text" placeholder="예: 샘플 요청, 2월 통화"></label>
+          <label class="fld"><span>채널</span>
+            <select class="in" id="rpChannel"><option value="email">email</option><option value="linkedin">linkedin</option><option value="whatsapp">whatsapp</option><option value="call">call</option></select>
+          </label>
+          <label class="fld"><span>분류</span>
+            <select class="in" id="rpKind"><option value="관심">관심</option><option value="질문">질문</option><option value="부재">부재</option><option value="거절">거절</option></select>
+          </label>
+          <button class="btn btn-sm" type="button" id="btnAddReply">＋ 회신 기록</button>
+        </div>
+        <div class="gs-grid2" style="margin-top:6px">
+          <label class="fld"><span>회신일</span><input class="in" id="rpDate" type="date"></label>
+          <label class="fld"><span>다음 연락 예정일</span><input class="in" id="rpNext" type="date"></label>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- ══════ 오른쪽: 실서버 현황 ══════ -->
+  <div class="op-col">
+    <section class="card">
+      <div class="card-h"><h2>실시간 현황</h2><span class="sub">api.aidodo.kr/v1/public/stats</span>
+        <div class="r"><span class="chip" id="statStamp">–</span></div>
+      </div>
+      <div class="card-b tight">
+        <div class="kpi-grid">
+          <article class="kpi"><p class="lab">해외 바이어</p><p class="val" id="kBuyers">–</p><p class="sub" id="kBuyersSub">KOTRA 공개 바이어</p></article>
+          <article class="kpi"><p class="lab">수입 인콰이어리</p><p class="val" id="kInq">–</p><p class="sub">KOTRA 수입 문의</p></article>
+          <article class="kpi"><p class="lab">전 세계 중소기업</p><p class="val" id="kSme">–</p><p class="sub" id="kSmeSub">23개국</p></article>
+          <article class="kpi"><p class="lab">수집 매장 DB</p><p class="val" id="kStores">–</p><p class="sub" id="kStoresSub">오늘 –</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="card" id="sendCard">
+      <div class="card-h"><h2>보내미 (outreach) 워커</h2><span class="sub">/v1/public/stats · agents.send</span>
+        <div class="r"><span class="chip" id="sendMode">–</span></div>
+      </div>
+      <div class="card-b tight">
+        <div class="round-row" id="sendWorkers" aria-label="보내미 워커 상태"><span class="hint">불러오는 중…</span></div>
+        <div class="kpi-grid" style="margin-top:8px">
+          <article class="kpi"><p class="lab">워커</p><p class="val" id="swTotal">–</p><p class="sub" id="swIdle">대기 –</p></article>
+          <article class="kpi ok"><p class="lab">가동 중</p><p class="val" id="swActive">–</p><p class="sub" id="swNext">다음 실행 –</p></article>
+        </div>
+        <p class="note" style="margin-top:8px">보내미는 <b id="sendModeNote">승인 후 발송</b> 모드로 돕니다. 초안·승인 상태는 관리자 콘솔의 <code>outreach_queue</code> 원장과 이 화면의 로컬 큐를 함께 보고 관리하세요.</p>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="card-h"><h2>국가별 바이어 상위</h2><span class="sub">KOTRA 해외 바이어 · 190개국</span></div>
+      <div class="card-b tight" id="countryBars"><div class="empty">불러오는 중…</div></div>
+    </section>
+
+    <section class="card">
+      <div class="card-h"><h2>업종별 바이어</h2><span class="sub">공개 바이어 분포</span></div>
+      <div class="card-b tight" id="sectorBars"><div class="empty">불러오는 중…</div></div>
+    </section>
+  </div>
+</main>
+
+<script src="/global_sales/app.js?v=20261216a"></script>
+</body>
+</html>

@@ -1,0 +1,268 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>리서치 · DB 구축 · 정기 브리핑 운영실 · AIDODO BPO</title>
+<meta name="description" content="AIDODO BPO 운영팀이 위탁 고객사별로 국내 기업·해외 바이어·매장 DB 실시간 수치를 보고, 업종·지역 조건으로 타깃 DB를 추출하며, 일일/주간 맞춤 브리핑 리포트를 만드는 자체 운영 콘솔.">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#0F172A">
+<link rel="canonical" href="https://bpo.aidodo.kr/research/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='13' fill='%230F172A'/%3E%3Cpath d='M18 45 32 18l14 27' stroke='%23fff' stroke-width='4.2' fill='none'/%3E%3Crect x='42' y='43' width='8' height='8' fill='%23B08344'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="preconnect" href="https://api.aidodo.kr" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="/assets/console.css?v=20261216a">
+<style>
+.op-nav{display:flex;gap:6px;overflow-x:auto;padding:6px 14px;background:#0B1324;border-bottom:1px solid #22314D;scrollbar-width:thin}
+.op-nav a{flex:none;display:inline-flex;align-items:center;gap:5px;height:28px;padding:0 9px;border-radius:7px;font-size:11.5px;font-weight:700;color:#B8C6DC;text-decoration:none;border:1px solid transparent;white-space:nowrap}
+.op-nav a b{font-size:10.5px;color:#7E92AE;font-weight:800}
+.op-nav a:hover{background:#16243C;color:#fff}
+.op-nav a.on{background:#1B2A44;color:#fff;border-color:#3A5072}
+.op-nav a.on b{color:#E7C58D}
+.op-nav::-webkit-scrollbar{height:4px}
+.op-nav::-webkit-scrollbar-thumb{background:#2B3C5A;border-radius:2px}
+.rs-grid2{display:grid;grid-template-columns:1fr 1fr;gap:8px;min-width:0}
+.rs-grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;min-width:0}
+.rs-grid4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;min-width:0}
+.rs-bar{display:flex;align-items:center;gap:8px;font-size:11.5px;padding:4px 0}
+.rs-bar .bl{flex:0 0 110px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:#334155}
+.rs-bar .btrack{flex:1;height:7px;background:#EEF2F7;border-radius:4px;overflow:hidden}
+.rs-bar .btrack i{display:block;height:100%;background:#B08344;border-radius:4px}
+.rs-bar .bn{flex:none;min-width:60px;text-align:right;font-variant-numeric:tabular-nums;font-weight:700;font-size:11px}
+.hint{font-size:11px;color:var(--muted)}
+.section-title{margin:12px 0 6px;font-size:12.5px;font-weight:800}
+.rs-topics{display:grid;grid-template-columns:1fr 1fr;gap:4px 10px}
+.rs-topics label{display:flex;align-items:center;gap:5px;font-size:11.5px;font-weight:600;color:#334155}
+.brief-out{width:100%;min-height:260px;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:11.5px;line-height:1.55}
+.member-note{font-size:11px;color:var(--muted);line-height:1.5}
+@media (max-width:760px){
+  .op-nav{padding:6px 10px}
+  .rs-grid3,.rs-grid4{grid-template-columns:1fr 1fr}
+  .rs-grid2,.rs-topics{grid-template-columns:1fr}
+}
+@media print{ .op-top,.op-nav,.op-bar,.no-print{display:none!important} .op-main{display:block;padding:0} .card{border:0;box-shadow:none} body{background:#fff} }
+</style>
+</head>
+<body class="op">
+
+<header class="op-top">
+  <a class="op-brand" href="/research/" aria-label="AIDODO BPO 리서치·DB 운영실">
+    <svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="13" fill="#1E2C47"/><path d="M18 45 32 18l14 27" stroke="#fff" stroke-width="4.2" fill="none"/><rect x="42" y="43" width="8" height="8" fill="#B08344"/></svg>
+    <span class="bt"><b>AIDODO BPO · 리서치</b><em>6번 · DB·브리핑 운영실</em></span>
+  </a>
+  <div class="op-live" id="opLive" aria-live="polite">
+    <span class="op-pill" id="pill-api"><i></i><b>DB</b><em id="apiVer">확인 중</em></span>
+    <span class="op-pill mid" id="pill-stats"><i></i><b>공개통계</b><em id="statsVer">–</em></span>
+    <span class="op-pill mid" id="pill-members"><i></i><b>회원 합산</b><em id="memVer">–</em></span>
+  </div>
+  <div class="op-right">
+    <label class="op-sel-wrap"><span>위탁사</span>
+      <select class="op-sel" id="tenantSel" aria-label="위탁 고객사 선택"></select>
+    </label>
+    <a class="op-lnk op-lnk-gold op-lnk-2" href="/">아웃소싱 ↗</a>
+  </div>
+</header>
+
+<nav class="op-nav" aria-label="BPO 운영 콘솔 1~7번 이동">
+  <a href="/in_call/"><b>1</b> 인바운드</a>
+  <a href="/out_call/"><b>2</b> 아웃바운드</a>
+  <a href="/global_sales/"><b>3</b> 해외영업</a>
+  <a href="/trade/"><b>4</b> 수출입</a>
+  <a href="/finance/"><b>5</b> 재무·정산</a>
+  <a class="on" href="/research/" aria-current="page"><b>6</b> 리서치</a>
+  <a href="/sales/"><b>7</b> 영업대행</a>
+</nav>
+
+<div class="op-bar">
+  <span class="dot" id="barDot"></span>
+  <span>위탁사 <b id="tCrumb">케이알시스</b></span>
+  <span class="sep hide-sm"></span>
+  <span class="hide-sm">국내 기업 <b class="num" id="barKr">–</b></span>
+  <span class="sep hide-sm"></span>
+  <span class="hide-sm">해외 바이어 <b class="num" id="barBuyers">–</b></span>
+  <span class="sep hide-sm"></span>
+  <span>매장 DB <b class="num" id="barStores">–</b></span>
+  <div class="bar-r">
+    <button class="btn btn-sm" type="button" id="btnRefresh">↻ 새로고침</button>
+  </div>
+</div>
+
+<main class="op-main two">
+  <div class="op-col">
+
+    <section class="card">
+      <div class="card-h">
+        <h2>📊 실시간 DB 지표</h2>
+        <span class="sub">api.aidodo.kr/v1/public/stats · v1/db/stats</span>
+        <div class="r"><span class="chip" id="statStamp">–</span></div>
+      </div>
+      <div class="card-b tight">
+        <div class="kpi-grid four">
+          <article class="kpi"><p class="lab">국내 기업</p><p class="val" id="kKr">–</p><p class="sub" id="kKrSub">17개 시·도</p></article>
+          <article class="kpi"><p class="lab">해외 바이어</p><p class="val" id="kBuyers">–</p><p class="sub" id="kBuyersSub">KOTRA 공개</p></article>
+          <article class="kpi"><p class="lab">전 세계 중소기업</p><p class="val" id="kSme">–</p><p class="sub" id="kSmeSub">23개국</p></article>
+          <article class="kpi"><p class="lab">전 세계 디렉토리</p><p class="val" id="kDir">–</p><p class="sub" id="kDirSub">해외 95개 도시</p></article>
+        </div>
+        <div class="kpi-grid four" style="margin-top:8px">
+          <article class="kpi"><p class="lab">매장 DB</p><p class="val" id="kStores">–</p><p class="sub" id="kStoresSub">KAMF 디렉토리</p></article>
+          <article class="kpi"><p class="lab">수집 누적</p><p class="val" id="kMined">–</p><p class="sub" id="kMinedSub">오늘 –</p></article>
+          <article class="kpi"><p class="lab">수입 인콰이어리</p><p class="val" id="kInq">–</p><p class="sub" id="kInqSub">KOTRA 수입 문의</p></article>
+          <article class="kpi"><p class="lab">수집 워커</p><p class="val" id="kWorkers">–</p><p class="sub" id="kWorkersSub">캐미 5기</p></article>
+        </div>
+        <p class="note" style="margin-top:8px">수치는 <b>60초 캐시</b> 공개 통계와 DB 스냅샷입니다. 개별 레코드 검색·대량 CSV 내보내기는 <b>관리자 인증(X-Admin-Key)</b>이 필요하며, 이 화면의 필터는 조건·예상 규모를 만들고 <b>관리자 내보내기 URL</b>을 넘겨줍니다.</p>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="card-h">
+        <h2>🧩 타깃 DB 조건 필터 · 추출</h2>
+        <span class="sub">업종 · 지역별 조건 → 예상 규모 → CSV(조건표) · 관리자 내보내기 URL</span>
+        <div class="r"><span class="chip" id="filterChip">조건 대기</span></div>
+      </div>
+      <div class="card-b">
+        <div class="rs-grid4">
+          <label class="fld"><span>DB 소스</span>
+            <select class="in" id="fSource">
+              <option value="kotra_buyers">KOTRA 해외 바이어</option>
+              <option value="global_sme">전 세계 중소기업</option>
+              <option value="kr_companies">국내 기업</option>
+              <option value="kotra_inquiries">KOTRA 수입 인콰이어리</option>
+            </select>
+          </label>
+          <label class="fld"><span id="fRegionLabel">국가</span>
+            <select class="in" id="fRegion"><option value="">전체</option></select>
+          </label>
+          <label class="fld"><span>업종</span>
+            <select class="in" id="fSector"><option value="">전체</option></select>
+          </label>
+          <label class="fld"><span>키워드 (메모·선택)</span>
+            <input class="in" id="fKeyword" type="text" placeholder="예: cosmetics, 도매" autocomplete="off">
+          </label>
+        </div>
+        <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:8px">
+          <label class="chk-lbl" style="display:inline-flex;align-items:center;gap:5px;font-size:11.5px;font-weight:700;color:#334155"><input type="checkbox" id="fEmail"> 이메일 보유만</label>
+          <label class="chk-lbl" style="display:inline-flex;align-items:center;gap:5px;font-size:11.5px;font-weight:700;color:#334155"><input type="checkbox" id="fVerified"> 이메일 검증만 (국내)</label>
+          <span class="hint" id="fEmailNote"></span>
+        </div>
+
+        <div class="rs-grid3" style="margin-top:9px">
+          <article class="kpi ok"><p class="lab">예상 규모 (추정)</p><p class="val" id="fEst">–</p><p class="sub" id="fEstSub">소스 합계</p></article>
+          <article class="kpi"><p class="lab">선택 지역</p><p class="val" id="fRegionCount">–</p><p class="sub" id="fRegionSub">전체</p></article>
+          <article class="kpi"><p class="lab">선택 업종</p><p class="val" id="fSectorCount">–</p><p class="sub" id="fSectorSub">전체</p></article>
+        </div>
+
+        <div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:9px;align-items:center">
+          <button class="btn btn-primary btn-sm" type="button" id="btnSaveCond">＋ 추출 조건 저장</button>
+          <button class="btn btn-sm" type="button" id="btnCondCsv">CSV 저장 (조건표)</button>
+          <button class="btn btn-sm" type="button" id="btnCopyUrl">관리자 내보내기 URL 복사</button>
+        </div>
+        <pre class="code mini" id="exportUrl" style="margin-top:7px">–</pre>
+
+        <div class="section-title">저장된 추출 조건 <span class="chip" id="condCount">0</span></div>
+        <div class="tbl-wrap">
+          <table class="tbl" id="condTbl">
+            <thead><tr><th>저장 시각</th><th>소스</th><th>지역</th><th>업종</th><th class="ta-r">예상 규모</th><th>옵션</th><th class="ta-r">작업</th></tr></thead>
+            <tbody id="condBody"></tbody>
+          </table>
+        </div>
+
+        <div class="section-title">타깃 명단 (직접 확인한 공개 레코드) <span class="chip" id="leadCount">0</span></div>
+        <div class="tbl-wrap">
+          <table class="tbl">
+            <thead><tr><th>회사</th><th>지역</th><th>업종</th><th>이메일</th><th>출처 URL</th><th class="ta-r">작업</th></tr></thead>
+            <tbody id="leadBody"></tbody>
+          </table>
+        </div>
+        <div class="rs-grid3" style="margin-top:6px">
+          <label class="fld"><span>회사</span><input class="in" id="leadCompany" type="text" placeholder="공개 확인 회사명"></label>
+          <label class="fld"><span>지역</span><input class="in" id="leadRegion" type="text" placeholder="예: 경기 / DE"></label>
+          <label class="fld"><span>업종</span><input class="in" id="leadSector" type="text" placeholder="예: 화장품"></label>
+        </div>
+        <div class="rs-grid3" style="margin-top:6px">
+          <label class="fld"><span>이메일 (공개 업무용)</span><input class="in" id="leadEmail" type="email" placeholder="info@example.com"></label>
+          <label class="fld"><span>출처 URL</span><input class="in" id="leadSrc" type="url" placeholder="https://"></label>
+          <div style="display:flex;align-items:flex-end;gap:6px"><button class="btn btn-sm" type="button" id="btnAddLead">＋ 명단 추가</button><button class="btn btn-sm" type="button" id="btnLeadCsv">명단 CSV</button></div>
+        </div>
+        <p class="note warn" style="margin-top:8px"><b>가드레일</b> — 출처 없는 수치·연락처는 넣지 않습니다. 공개된 업무 연락처만 사용하고, 확인되지 않은 내용은 '미확인'으로 남깁니다.</p>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="card-h">
+        <h2>📰 맞춤 브리핑 리포트 생성기</h2>
+        <span class="sub">일일 / 주간 · 실시간 지표 + 타깃 조건 + 회원 증가분</span>
+        <div class="r"><span class="chip" id="briefChip">대기</span></div>
+      </div>
+      <div class="card-b">
+        <div class="rs-grid3">
+          <label class="fld"><span>주기</span>
+            <select class="in" id="bPeriod"><option value="daily">일일 브리핑</option><option value="weekly">주간 브리핑</option></select>
+          </label>
+          <label class="fld"><span>제목</span><input class="in" id="bTitle" type="text" placeholder="비우면 자동 제목"></label>
+          <label class="fld"><span>대상 위탁사</span><input class="in" id="bTenant" type="text" readonly></label>
+        </div>
+        <div class="section-title" style="margin-bottom:4px">포함할 항목</div>
+        <div class="rs-topics" id="bTopics">
+          <label><input type="checkbox" data-topic="db" checked> DB 실시간 지표</label>
+          <label><input type="checkbox" data-topic="countries" checked> 바이어 상위 국가</label>
+          <label><input type="checkbox" data-topic="sectors" checked> 업종 분포</label>
+          <label><input type="checkbox" data-topic="conds" checked> 저장된 추출 조건</label>
+          <label><input type="checkbox" data-topic="members" checked> KAMF·SHOWCASE·PRO 회원 증가분</label>
+          <label><input type="checkbox" data-topic="leads" checked> 타깃 명단 현황</label>
+          <label><input type="checkbox" data-topic="actions" checked> 다음 액션 아이템</label>
+        </div>
+        <div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:9px">
+          <button class="btn btn-primary" type="button" id="btnBrief">리포트 생성</button>
+          <button class="btn btn-sm" type="button" id="btnBriefCopy">복사</button>
+          <button class="btn btn-sm" type="button" id="btnBriefMd">Markdown 저장</button>
+          <button class="btn btn-sm" type="button" id="btnBriefHtml">HTML 저장</button>
+          <button class="btn btn-sm btn-ok" type="button" id="btnBriefSave">이력에 저장</button>
+        </div>
+        <textarea class="in brief-out" id="briefOut" style="margin-top:8px" placeholder="리포트 생성을 누르면 지금 수치로 초안이 만들어집니다. 생성 후 직접 수정할 수 있습니다." aria-label="브리핑 리포트 초안"></textarea>
+        <div class="section-title">브리핑 이력 <span class="chip" id="briefCount">0</span></div>
+        <div class="listbox" id="briefList"></div>
+      </div>
+    </section>
+  </div>
+
+  <!-- 오른쪽 -->
+  <div class="op-col">
+    <section class="card">
+      <div class="card-h">
+        <h2>👥 회원 증가분 자동 합산</h2>
+        <span class="sub">KAMF · SHOWCASE · PRO 공개 카운터</span>
+        <div class="r"><span class="chip info" id="memChip">기준선 –</span></div>
+      </div>
+      <div class="card-b tight">
+        <div class="tbl-wrap">
+          <table class="tbl">
+            <thead><tr><th>지표</th><th class="ta-r">현재</th><th class="ta-r">기준선</th><th class="ta-r">증가분</th></tr></thead>
+            <tbody id="memBody"></tbody>
+          </table>
+        </div>
+        <div class="kpi-grid" style="margin-top:8px">
+          <article class="kpi ok"><p class="lab">통합 회원 지표 (현재)</p><p class="val" id="memTotal">–</p><p class="sub">KAMF 매장 + SHOWCASE 프로필 + PRO 전문가</p></article>
+          <article class="kpi"><p class="lab">기준선 대비 증가</p><p class="val" id="memDelta">–</p><p class="sub" id="memDeltaSub">첫 조회 시점 기준</p></article>
+        </div>
+        <p class="member-note" style="margin-top:8px"><b>향후 자동 합산 설계</b> — KAMF 동의 매장(<code>/v1/kamf/stats</code>), SHOWCASE 프로필(<code>/v1/showcase/health</code>), PRO 전문가·상담(<code>/v1/pro/health</code>) 공개 카운터를 매번 읽어 <b>증가분</b>을 자동 계산합니다. 기준선은 이 브라우저의 첫 조회 시점이며, 가입 회원 수 <b>확정</b>은 관리자 콘솔 원장 기준입니다. SHOWCASE·PRO 가입 원장은 인증이 필요해 공개 카운터만 합산합니다.</p>
+        <div class="section-title" style="margin-bottom:4px">일별 스냅샷</div>
+        <div class="listbox" id="memHist" style="max-height:160px"></div>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="card-h"><h2>바이어 상위 국가</h2><span class="sub">KOTRA 해외 바이어</span></div>
+      <div class="card-b tight" id="countryBars"><div class="empty">불러오는 중…</div></div>
+    </section>
+
+    <section class="card">
+      <div class="card-h"><h2>업종 분포</h2><span class="sub">해외 바이어 업종</span></div>
+      <div class="card-b tight" id="sectorBars"><div class="empty">불러오는 중…</div></div>
+    </section>
+  </div>
+</main>
+
+<script src="/research/app.js?v=20261216a"></script>
+</body>
+</html>
