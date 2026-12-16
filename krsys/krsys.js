@@ -1128,7 +1128,8 @@
     });
     $("btnSimSend").addEventListener("click", simulateSend);
     $("btnFinalApprove").addEventListener("click", finalApprove);
-    $("btnEdcRefresh").addEventListener("click", loadEdc);
+    var edcBtn = $("btnEdcRefresh");
+    if (edcBtn) edcBtn.addEventListener("click", loadEdc);
 
     renderCode(false);
     loadStatus().catch(function () { renderStatus([{ cls: "bad", text: "API 상태 확인 실패" }]); });

@@ -239,3 +239,20 @@
   .el-tenant-ctl{grid-template-columns:minmax(0,1fr)}
   .el-tbl{min-width:440px}
 }
+
+/* ── 임베드 모드 (?embed=1) — 운영 콘솔에 끼워 넣을 때 히어로·섹션 제목을 걷어낸다 ── */
+html.is-embed .site-header{display:none}
+html.is-embed .el-hero{padding:10px 0 10px;background:#0F172A}
+html.is-embed .el-eyebrow,
+html.is-embed .el-h1,
+html.is-embed .el-lead,
+html.is-embed .el-badges,
+html.is-embed .el-hero-actions,
+html.is-embed .el-hero-note{display:none}
+html.is-embed .el-status{margin:0}
+html.is-embed .el-hero .container{padding-top:0;padding-bottom:0}
+html.is-embed section[id]{scroll-margin-top:8px}
+html.is-embed .sec{padding:18px 0 22px}
+html.is-embed .sec-h{display:none}
+html.is-embed .el-sec-head{margin-bottom:10px}
+html.is-embed .site-footer{display:none}

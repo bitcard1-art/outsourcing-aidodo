@@ -1,0 +1,186 @@
+/* =====================================================================
+   /krsys/ — 케이알시스 1호 운영 콘솔 (CS · 콜센터 · 영업 5축)
+   상단 탑바 + 탭 + 실운영 콘솔 iframe 전용 셸 스타일.
+   bpo.aidodo.kr 공통 토큰(assets/oss.css) 위에 얹는다.
+   ===================================================================== */
+
+:root{
+  --ops-top:52px;
+  --ops-tabs:45px;
+  --ops-bar:40px;
+}
+
+body.kz-ops{
+  background:#fff;
+  overflow-x:hidden;
+  font-size:15px;
+}
+
+/* ---------- 상단 탑바 ---------- */
+.ops-top{
+  position:sticky;top:0;z-index:80;
+  height:var(--ops-top);
+  display:flex;align-items:center;gap:14px;
+  padding:0 16px;
+  background:linear-gradient(180deg,#0F172A,#111C31);
+  color:#fff;border-bottom:1px solid rgba(255,255,255,.08);
+}
+.ops-brand{display:inline-flex;align-items:center;gap:9px;text-decoration:none;color:#fff;flex:0 0 auto;}
+.ops-brand svg{width:22px;height:22px;flex:0 0 auto;}
+.ops-brand b{font-size:13px;font-weight:800;letter-spacing:.12em;}
+.ops-brand em{font-style:normal;font-size:12px;font-weight:600;color:#A9B7C9;letter-spacing:-.01em;}
+.ops-live{display:flex;align-items:center;gap:6px;flex:0 0 auto;}
+.ops-pill{
+  display:inline-flex;align-items:center;gap:5px;
+  padding:4px 9px;border-radius:999px;
+  border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.05);
+  font-size:11px;font-weight:600;color:#C7D3E3;white-space:nowrap;
+  font-variant-numeric:tabular-nums;
+}
+.ops-pill i{width:6px;height:6px;border-radius:50%;background:#8C9AAE;flex:0 0 auto;}
+.ops-pill b{font-weight:800;color:#fff;letter-spacing:.02em;}
+.ops-pill em{font-style:normal;color:#9FB0C5;font-weight:600;}
+.ops-pill.ok{border-color:rgba(52,211,153,.38);}
+.ops-pill.ok i{background:#34D399;box-shadow:0 0 0 3px rgba(52,211,153,.16);}
+.ops-pill.warn{border-color:rgba(217,180,122,.42);}
+.ops-pill.warn i{background:var(--gold-2);}
+.ops-pill.bad{border-color:rgba(248,113,113,.42);}
+.ops-pill.bad i{background:#F87171;}
+
+.ops-right{margin-left:auto;display:flex;align-items:center;gap:10px;flex:0 0 auto;}
+.ops-tenant{
+  padding:4px 9px;border-radius:6px;border:1px solid rgba(176,131,68,.45);
+  background:rgba(176,131,68,.14);color:#F0DCBC;
+  font-size:11px;font-weight:700;letter-spacing:.01em;white-space:nowrap;
+}
+.ops-lnk{
+  color:#C7D3E3;text-decoration:none;font-size:11.5px;font-weight:600;white-space:nowrap;
+  padding:4px 2px;
+}
+.ops-lnk:hover{color:#fff;}
+
+/* ---------- 탭 ---------- */
+.ops-tabs{
+  position:sticky;top:var(--ops-top);z-index:70;
+  display:flex;align-items:stretch;gap:2px;
+  height:var(--ops-tabs);padding:0 8px;
+  background:rgba(255,255,255,.98);
+  border-bottom:1px solid var(--line);
+  backdrop-filter:saturate(180%) blur(10px);-webkit-backdrop-filter:saturate(180%) blur(10px);
+  overflow-x:auto;scrollbar-width:none;
+}
+.ops-tabs::-webkit-scrollbar{display:none;}
+.ops-tab{
+  flex:0 0 auto;display:inline-flex;align-items:center;gap:7px;
+  padding:0 15px;border:0;border-bottom:2px solid transparent;background:none;
+  font-family:inherit;font-size:12.8px;font-weight:640;color:var(--muted);
+  white-space:nowrap;cursor:pointer;
+}
+.ops-tab .n{font-size:10px;font-weight:800;letter-spacing:.07em;color:#9AA7B8;}
+.ops-tab .t-short{display:none;}
+.ops-tab:hover{color:var(--navy);background:var(--soft);}
+.ops-tab[aria-selected="true"]{color:var(--navy);border-bottom-color:var(--gold);}
+.ops-tab[aria-selected="true"] .n{color:var(--gold);}
+.ops-tab:focus-visible{outline:2px solid var(--accent);outline-offset:-3px;}
+
+/* ---------- 패널 ---------- */
+.ops-panel[hidden]{display:none !important;}
+.ops-panel.is-frame{
+  height:calc(100dvh - var(--ops-top) - var(--ops-tabs));
+  min-height:420px;
+  display:flex;flex-direction:column;
+  background:var(--soft);
+}
+
+/* 패널 상단 얇은 운영 바 */
+.ops-bar{
+  flex:0 0 auto;
+  min-height:var(--ops-bar);
+  display:flex;align-items:center;gap:9px;
+  padding:5px 12px;
+  background:var(--soft);
+  border-bottom:1px solid var(--line);
+  font-size:11.5px;color:var(--muted);
+}
+.ops-bar b{font-size:12.5px;font-weight:730;color:var(--ink);letter-spacing:-.01em;white-space:nowrap;}
+.ops-src{font-size:11px;color:var(--muted-2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.ops-count{
+  padding:2px 8px;border-radius:999px;background:#fff;border:1px solid var(--line);
+  color:var(--slate);font-size:11px;font-weight:650;white-space:nowrap;
+  font-variant-numeric:tabular-nums;
+}
+.ops-dot{width:7px;height:7px;border-radius:50%;background:#C4CCD8;flex:0 0 auto;}
+.ops-dot.ok{background:#10B981;box-shadow:0 0 0 3px rgba(16,185,129,.14);}
+.ops-dot.warn{background:var(--gold-2);}
+.ops-dot.bad{background:#EF4444;}
+.ops-bar-r{margin-left:auto;display:flex;align-items:center;gap:6px;flex:0 0 auto;}
+.ops-btn{
+  height:26px;padding:0 10px;border-radius:7px;
+  border:1px solid var(--line);background:#fff;color:var(--slate);
+  font-family:inherit;font-size:11.5px;font-weight:640;
+  display:inline-flex;align-items:center;gap:4px;text-decoration:none;cursor:pointer;white-space:nowrap;
+}
+.ops-btn:hover{border-color:#C9D2DE;color:var(--navy);background:#fff;}
+.ops-btn:active{transform:translateY(1px);}
+
+/* 콜센터 하위 전환 */
+.ops-seg{display:inline-flex;padding:2px;border-radius:8px;background:#E8EEF5;gap:2px;}
+.ops-seg-b{
+  border:0;background:none;border-radius:6px;padding:4px 9px;cursor:pointer;
+  font-family:inherit;font-size:11.5px;font-weight:650;color:var(--muted);white-space:nowrap;
+}
+.ops-seg-b[aria-pressed="true"]{background:#fff;color:var(--navy);box-shadow:var(--shadow-sm);}
+
+/* iframe */
+.ops-frame{position:relative;flex:1 1 auto;min-height:0;background:#fff;isolation:isolate;}
+.ops-frame iframe{width:100%;height:100%;border:0;display:block;background:#fff;}
+.ops-load{
+  position:absolute;inset:0;z-index:2;display:grid;place-items:center;gap:6px;
+  background:#fff;color:var(--muted);font-size:12.5px;font-weight:600;text-align:center;padding:20px;
+}
+.ops-load[hidden]{display:none;}
+.ops-load small{display:block;font-size:11px;font-weight:500;color:var(--muted-2);margin-top:4px;}
+
+/* 스크롤 패널 (시뮬레이션 · 코드) */
+.ops-panel.is-scroll{padding:16px 0 56px;background:var(--soft);}
+.ops-hint{
+  margin:0 0 12px;padding:9px 13px;border-radius:10px;
+  background:#fff;border:1px solid var(--line);
+  font-size:12px;line-height:1.6;color:var(--muted);
+}
+.ops-hint b{color:var(--ink);font-weight:700;}
+.ops-foot{margin:18px 0 0;font-size:11.5px;line-height:1.7;color:var(--muted-2);}
+.ops-foot code{background:#fff;border:1px solid var(--line);border-radius:4px;padding:1px 4px;font-size:11px;}
+
+/* ---------- 모바일 ---------- */
+@media (max-width:900px){
+  .ops-src{display:none;}
+}
+@media (max-width:720px){
+  :root{--ops-top:48px;--ops-tabs:42px;}
+  .ops-top{gap:8px;padding:0 10px;}
+  .ops-brand em{display:none;}
+  .ops-brand b{font-size:12px;letter-spacing:.1em;}
+  .ops-pill{padding:3px 7px;font-size:10.5px;}
+  .ops-pill em{display:none;}
+  .ops-tenant{display:none;}
+  .ops-lnk{font-size:11px;}
+  .ops-tab{padding:0 11px;font-size:12px;gap:5px;}
+  .ops-tab .n{font-size:9.5px;}
+  .ops-bar{padding:6px 10px;gap:7px;min-height:0;}
+  .ops-bar .ops-src{display:none;}
+  .ops-count{padding:2px 7px;font-size:10.5px;}
+  .ops-panel.is-frame{height:calc(100dvh - var(--ops-top) - var(--ops-tabs));min-height:360px;}
+  .ops-panel.is-scroll{padding:12px 0 48px;}
+}
+@media (max-width:560px){
+  .ops-tab .t-full{display:none;}
+  .ops-tab .t-short{display:inline;}
+  .ops-tab{padding:0 10px;}
+}
+@media (max-width:430px){
+  .ops-lnk.ops-lnk-2{display:none;}
+  .ops-live .ops-pill{padding:3px 6px;font-size:10px;}
+  .ops-tab{padding:0 8px;font-size:11.5px;}
+  .ops-tab .n{font-size:9px;}
+}

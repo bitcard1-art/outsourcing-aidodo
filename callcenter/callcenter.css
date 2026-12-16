@@ -228,3 +228,18 @@
   .kpi{padding:14px}
   .cc-tbl td{grid-template-columns:84px 1fr}
 }
+
+/* ── 임베드 모드 (?embed=1) — 운영 콘솔에 끼워 넣을 때 히어로·섹션 제목을 걷어낸다 ── */
+html.is-embed .site-header{display:none}
+html.is-embed .cc-hero{padding:10px 0 10px;background:#0F172A}
+html.is-embed .cc-eyebrow,
+html.is-embed .cc-h1,
+html.is-embed .cc-lead,
+html.is-embed .cc-badges{display:none}
+html.is-embed .cc-status{margin:0}
+html.is-embed .cc-hero .container{padding-top:0;padding-bottom:0}
+html.is-embed section[id]{scroll-margin-top:8px}
+html.is-embed .sec{padding:18px 0 22px}
+html.is-embed .sec-h{display:none}
+html.is-embed .cc-sec-head{margin-bottom:10px}
+html.is-embed .site-footer{display:none}

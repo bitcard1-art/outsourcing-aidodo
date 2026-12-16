@@ -3,90 +3,117 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>케이알시스 BPO · 영업 자동견적 시뮬레이션 | bpo.aidodo.kr/krsys</title>
-<meta name="description" content="세종시청 요청 메일 하나로 접수(CS·판크 명함) → 영업 5축 판단 → 원가표 기반 자동 견적서 → PPR 최종 승인까지 한 화면에서 확인하는 케이알시스 BPO·영업 시뮬레이션 콘솔. api.aidodo.kr 영업 스위트(v6)·CS·EDC 스위트 실연동, 외부 발송은 하지 않습니다.">
+<title>케이알시스 1호 운영 콘솔 · AI CS / AI 콜센터 / 영업 5축 | bpo.aidodo.kr/krsys</title>
+<meta name="description" content="케이알시스 담당자가 실제로 쓰는 운영 콘솔 — AI CS 상담 인박스, AI 콜센터(EDC·인/아웃바운드) 콘솔, 영업 5축 콘솔을 한 화면 탭으로 엽니다. api.aidodo.kr 실연동.">
 <meta name="robots" content="noindex,nofollow">
 <meta name="theme-color" content="#0F172A">
 <link rel="canonical" href="https://bpo.aidodo.kr/krsys/">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='13' fill='%230F172A'/%3E%3Cpath d='M18 45 32 18l14 27' stroke='%23fff' stroke-width='4.2' fill='none' stroke-linecap='square'/%3E%3Crect x='42' y='43' width='8' height='8' fill='%23B08344'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="preconnect" href="https://api.aidodo.kr" crossorigin>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <link rel="stylesheet" href="/assets/oss.css">
 <link rel="stylesheet" href="/krsys/krsys.css">
+<link rel="stylesheet" href="/krsys/krsys-ops.css">
 </head>
-<body class="kz">
+<body class="kz kz-ops">
 
-<header class="site-header">
-  <div class="nav-inner">
-    <a class="brand" href="/krsys/" aria-label="케이알시스 BPO · 영업 시뮬레이션">
-      <svg class="brand-mark" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="13" fill="#0F172A"/><path d="M18 45 32 18l14 27" stroke="#fff" stroke-width="4.2" fill="none"/><rect x="42" y="43" width="8" height="8" fill="#B08344"/></svg>
-      <span class="brand-txt">
-        <span class="brand-name">KRSYS BPO · SALES</span>
-        <span class="brand-sub">케이알시스 전략영업본부 · 시뮬레이션</span>
-      </span>
-    </a>
-    <nav class="nav-links" aria-label="주요 메뉴">
-      <a href="/">AI 아웃소싱</a>
-      <a href="/edc/">EDC 콘솔</a>
-      <a href="/callcenter/">AI 콜센터</a>
-      <a href="https://cloud.aidodo.kr/sales/" target="_blank" rel="noopener">영업 5축 콘솔 ↗</a>
-    </nav>
-    <a class="btn btn-primary btn-sm nav-cta" href="#step1">접수 시작</a>
+<!-- ============ 상단 탑바 ============ -->
+<header class="ops-top">
+  <a class="ops-brand" href="/krsys/" aria-label="케이알시스 1호 운영 콘솔">
+    <svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="13" fill="#1E2C47"/><path d="M18 45 32 18l14 27" stroke="#fff" stroke-width="4.2" fill="none"/><rect x="42" y="43" width="8" height="8" fill="#B08344"/></svg>
+    <span><b>KRSYS</b> <em>1호 운영 콘솔</em></span>
+  </a>
+  <div class="ops-live" id="opsLive" aria-live="polite">
+    <span class="ops-pill" id="pillCs"><i></i><b>CS</b><em>확인 중</em></span>
+    <span class="ops-pill" id="pillCc"><i></i><b>콜센터</b><em>확인 중</em></span>
+    <span class="ops-pill" id="pillSales"><i></i><b>영업</b><em>확인 중</em></span>
+  </div>
+  <div class="ops-right">
+    <span class="ops-tenant" id="opsTenant">테넌트 krsys</span>
+    <a class="ops-lnk" href="/">아웃소싱 ↗</a>
+    <a class="ops-lnk ops-lnk-2" href="https://www.krsys.net" target="_blank" rel="noopener">krsys.net ↗</a>
   </div>
 </header>
 
-<main id="top">
+<!-- ============ 탭 ============ -->
+<nav class="ops-tabs" role="tablist" aria-label="운영 화면">
+  <button class="ops-tab" role="tab" id="ops-tab-cs" aria-controls="panel-cs" aria-selected="true" data-panel="cs"><span class="n">01</span><span class="t-full">AI CS 운영</span><span class="t-short">CS</span></button>
+  <button class="ops-tab" role="tab" id="ops-tab-cc" aria-controls="panel-cc" aria-selected="false" tabindex="-1" data-panel="cc"><span class="n">02</span><span class="t-full">AI 콜센터 운영</span><span class="t-short">콜센터</span></button>
+  <button class="ops-tab" role="tab" id="ops-tab-sales" aria-controls="panel-sales" aria-selected="false" tabindex="-1" data-panel="sales"><span class="n">03</span><span class="t-full">영업 5축 운영</span><span class="t-short">영업 5축</span></button>
+  <button class="ops-tab" role="tab" id="ops-tab-sim" aria-controls="panel-sim" aria-selected="false" tabindex="-1" data-panel="sim"><span class="n">04</span><span class="t-full">영업 시뮬레이션</span><span class="t-short">시뮬</span></button>
+  <button class="ops-tab" role="tab" id="ops-tab-code" aria-controls="panel-code" aria-selected="false" tabindex="-1" data-panel="code"><span class="n">05</span><span class="t-full">홈페이지 코드</span><span class="t-short">코드</span></button>
+</nav>
 
-<!-- ======================= HERO ======================= -->
-<section class="kz-hero">
-  <div class="container kz-hero-in">
-    <div class="kz-hero-grid">
-      <div>
-        <span class="kz-eyebrow"><span class="dot"></span>KRSYS Inc. · BPO 인바운드 → 영업 5축 → 자동 견적 → PPR 승인</span>
-        <h1 class="kz-h1">지자체 요청 한 통이<br>견적서와 승인 기록까지 <em>한 화면에서</em></h1>
-        <p class="kz-lead">
-          예를 들어 세종시청 세무과가 “지방세 유지보수 + 2026 AI 인바운드 콜센터 2회선” 견적을 요청하면,
-          케이알시스가 <b>CS로 접수</b>하고 <b>영업 5축 AI</b>가 원가표로 <b>견적서·사업계획서</b>를 만들고,
-          <b>PPR 승인선</b>(주정오 팀장 · 하성일 부장 · 이동수 이사 · 임진표 이사)을 지나 <b>최종 승인 기록</b>까지 남깁니다.
-        </p>
-        <p class="kz-hero-note">
-          api.aidodo.kr <b>영업 스위트 v6</b> · <b>CS 스위트</b> · <b>EDC 스위트</b>에 실제로 연결된 시뮬레이션입니다.
-          외부 기관·지자체 주소로는 <b>메일이 나가지 않습니다</b>(통합 모드 mock · 발송은 시뮬레이션 기록만).
-        </p>
-        <div class="kz-status" id="kzStatus" aria-live="polite">
-          <span class="kz-pill"><i></i>API 확인 중</span>
-        </div>
-      </div>
-      <aside class="kz-proof" aria-label="이 화면이 증명하는 것">
-        <h2>이 화면이 증명하는 것</h2>
-        <ul>
-          <li><span class="n">01</span><span><b>접수는 실제 티켓</b> — CS 스위트에 접수번호(<b>CS-YYYYMMDD-NNNN</b>)가 남고, 이름·연락처는 마스킹 저장됩니다.</span></li>
-          <li><span class="n">02</span><span><b>견적은 계산</b> — 원가표 STEP·원가율·공수로 계산하고, 원가·이익률·가격 하한 근거를 내부 결재서에 남깁니다.</span></li>
-          <li><span class="n">03</span><span><b>판단은 규칙</b> — 게이트 A·B·C·E·D를 코드 규칙이 판정하고, AI는 요약·근거만 만듭니다.</span></li>
-          <li><span class="n">04</span><span><b>승인은 사람</b> — 최종 승인·발송은 의장(전결권자)이 누르고, 승인자 이름과 시각이 기록됩니다.</span></li>
-        </ul>
-      </aside>
+<main>
+
+<!-- ================= 01 · AI CS 운영 (실제 CS 콘솔) ================= -->
+<section class="ops-panel is-frame" id="panel-cs" role="tabpanel" aria-labelledby="ops-tab-cs">
+  <div class="ops-bar">
+    <span class="ops-dot" id="dotCs"></span>
+    <b>AI CS 상담 콘솔</b>
+    <span class="ops-src">cloud.aidodo.kr/cs · 테넌트 krsys · 데모 상담원 세션</span>
+    <span class="ops-count" id="csCount">티켓 확인 중…</span>
+    <div class="ops-bar-r">
+      <button class="ops-btn" type="button" data-refresh="cs">새로고침</button>
+      <a class="ops-btn" id="lnkCs" href="https://cloud.aidodo.kr/cs/?tenant=krsys" target="_blank" rel="noopener">새 창 ↗</a>
     </div>
+  </div>
+  <div class="ops-frame">
+    <div class="ops-load" id="loadCs">CS 콘솔 연결 중…<small>api.aidodo.kr/v1/cs-suite · 테넌트 krsys</small></div>
+    <iframe id="frCs" title="케이알시스 AI CS 상담 콘솔" data-src="https://cloud.aidodo.kr/cs/?tenant=krsys" allow="clipboard-write"></iframe>
   </div>
 </section>
 
-<!-- ======================= TABS ======================= -->
-<div class="kz-tabs-wrap">
-  <div class="container">
-    <div class="kz-tabs" role="tablist" aria-label="화면 전환">
-      <button class="kz-tab" role="tab" id="tab-flow" aria-controls="panel-flow" aria-selected="true" data-tab="flow"><span class="tn">01</span>영업 시뮬레이션</button>
-      <button class="kz-tab" role="tab" id="tab-edc" aria-controls="panel-edc" aria-selected="false" data-tab="edc"><span class="tn">02</span>EDC 콜센터 현황</button>
-      <button class="kz-tab" role="tab" id="tab-code" aria-controls="panel-code" aria-selected="false" data-tab="code"><span class="tn">03</span>홈페이지 삽입 코드</button>
+<!-- ================= 02 · AI 콜센터 운영 (EDC · 인/아웃바운드) ================= -->
+<section class="ops-panel is-frame" id="panel-cc" role="tabpanel" aria-labelledby="ops-tab-cc" hidden>
+  <div class="ops-bar">
+    <span class="ops-dot" id="dotCc"></span>
+    <b>AI 콜센터 콘솔</b>
+    <div class="ops-seg" role="group" aria-label="콜센터 콘솔 선택">
+      <button class="ops-seg-b" type="button" data-cc="edc" aria-pressed="true">EDC 센터</button>
+      <button class="ops-seg-b" type="button" data-cc="cc" aria-pressed="false">AI 콜센터</button>
+    </div>
+    <span class="ops-count" id="ccTarget">bpo.aidodo.kr/edc · 테넌트 krsys-edc</span>
+    <div class="ops-bar-r">
+      <button class="ops-btn" type="button" data-refresh="cc">새로고침</button>
+      <a class="ops-btn" id="lnkCc" href="https://bpo.aidodo.kr/edc/" target="_blank" rel="noopener">새 창 ↗</a>
     </div>
   </div>
-</div>
+  <div class="ops-frame">
+    <div class="ops-load" id="loadCc">콜센터 콘솔 연결 중…<small>api.aidodo.kr/v1/edc · 테넌트 krsys-edc</small></div>
+    <iframe id="frCc" title="케이알시스 AI 콜센터 콘솔" data-src="https://bpo.aidodo.kr/edc/?embed=1" allow="microphone; clipboard-write"></iframe>
+  </div>
+</section>
 
-<div class="container kz-main">
+<!-- ================= 03 · 영업 5축 운영 ================= -->
+<section class="ops-panel is-frame" id="panel-sales" role="tabpanel" aria-labelledby="ops-tab-sales" hidden>
+  <div class="ops-bar">
+    <span class="ops-dot" id="dotSales"></span>
+    <b>영업 5축 콘솔</b>
+    <span class="ops-src">cloud.aidodo.kr/sales · 테넌트 krsys · 유지보수·원가·견적·수주·PPR 승인선</span>
+    <span class="ops-count" id="salesMode">v6</span>
+    <div class="ops-bar-r">
+      <button class="ops-btn" type="button" data-refresh="sales">새로고침</button>
+      <a class="ops-btn" id="lnkSales" href="https://cloud.aidodo.kr/sales/?tenant=krsys" target="_blank" rel="noopener">새 창 ↗</a>
+    </div>
+  </div>
+  <div class="ops-frame">
+    <div class="ops-load" id="loadSales">영업 5축 콘솔 연결 중…<small>api.aidodo.kr/v1/sales-suite · 테넌트 krsys</small></div>
+    <iframe id="frSales" title="케이알시스 영업 5축 콘솔" data-src="https://cloud.aidodo.kr/sales/?tenant=krsys" allow="clipboard-write"></iframe>
+  </div>
+</section>
 
-  <div class="kz-err" id="apiError" role="alert" hidden></div>
+<!-- ================= 04 · 영업 시뮬레이션 ================= -->
+<section class="ops-panel is-scroll" id="panel-sim" role="tabpanel" aria-labelledby="ops-tab-sim" hidden>
+  <div class="container">
 
-  <!-- ======================= PANEL: FLOW ======================= -->
-  <div id="panel-flow" role="tabpanel" aria-labelledby="tab-flow">
+    <p class="ops-hint">
+      <b>세종시청 요청 → CS 접수 → 영업 5축 판단 → 자동 견적서 → PPR 승인</b> 을 실제 api.aidodo.kr 스위트로 실행하는 시연 테넌트(<code>krsys</code>) 시뮬레이션입니다.
+      외부 기관 주소로는 발송되지 않습니다(통합 모드 mock).
+    </p>
+
+    <div class="kz-err" id="apiError" role="alert" hidden></div>
 
     <!-- ---- STEP 1 ---- -->
     <section class="kz-step" id="step1">
@@ -249,123 +276,63 @@
       </div>
     </section>
 
-    <p class="kz-foot">
-      이 화면은 <b>시뮬레이션</b>입니다. 시연 테넌트(<code>krsys</code>)에만 기록되고, 외부 기관 주소로는 발송되지 않습니다(통합 모드 <code>mock</code>).
-      실제 운영은 <a href="https://cloud.aidodo.kr/sales/" target="_blank" rel="noopener">영업 5축 콘솔</a>과 KR-OFFICE 결재선에서 진행합니다.
+    <p class="ops-foot">
+      시연 테넌트(<code>krsys</code>)에만 기록되며 외부 기관 주소로는 발송되지 않습니다. 실제 운영은
+      <a href="https://cloud.aidodo.kr/sales/?tenant=krsys" target="_blank" rel="noopener">영업 5축 콘솔</a>과 KR-OFFICE 결재선에서 진행합니다.
     </p>
   </div>
+</section>
 
-  <!-- ======================= PANEL: EDC ======================= -->
-  <div id="panel-edc" role="tabpanel" aria-labelledby="tab-edc" hidden>
-    <section class="kz-step">
-      <div class="kz-step-head">
-        <span class="kz-step-n">04</span>
-        <div class="kz-step-t">
-          <h2>케이알시스 BPO · EDC 콜센터 현황</h2>
-          <p>같은 테넌트의 인·아웃바운드 큐와 AI 상담원 상태를 이 화면에서 확인하고, 상세 운영은 /edc/ 콘솔로 넘어갑니다.</p>
-        </div>
-        <span class="kz-chip" id="edcChip">대기</span>
-      </div>
-      <div class="kz-step-body">
-        <div class="kz-kpi" id="edcKpi"></div>
-        <div class="kz-actions" style="margin-top:12px">
-          <button class="btn btn-outline btn-sm" type="button" id="btnEdcRefresh">새로고침</button>
-          <a class="btn btn-primary btn-sm" href="/edc/">EDC 콘솔 열기 →</a>
-          <a class="btn btn-outline btn-sm" href="/callcenter/">AI 콜센터 운영 콘솔 →</a>
-        </div>
-        <div class="kz-box" style="margin-top:16px">
-          <div class="kz-box-h"><h3>AI 상담원</h3><span class="kz-muted" id="edcAgentMeta"></span></div>
-          <div class="kz-agents" id="edcAgents"></div>
-        </div>
-        <div class="kz-box" style="margin-top:12px">
-          <div class="kz-box-h"><h3>진행 중 상담 (CS · EDC)</h3></div>
-          <div class="kz-scroll"><table class="kz-tbl" id="edcOpen"></table></div>
-        </div>
-        <p class="kz-foot" id="edcFoot">데이터 출처: <code>api.aidodo.kr/v1/edc</code> · 테넌트 <code>krsys-edc</code>. 상담 판정·승인은 /edc/ 콘솔에서 합니다.</p>
-      </div>
-    </section>
-  </div>
-
-  <!-- ======================= PANEL: CODE ======================= -->
-  <div id="panel-code" role="tabpanel" aria-labelledby="tab-code" hidden>
-    <section class="kz-step">
-      <div class="kz-step-head">
-        <span class="kz-step-n">05</span>
-        <div class="kz-step-t">
-          <h2>krsys.net 에 붙이는 코드</h2>
-          <p>① CS·견적 위젯 스크립트 ② AI 비서 안내용 llms.txt ③ JSON-LD 구조화 데이터 — 복사해서 그대로 붙이면 됩니다.</p>
-        </div>
-        <span class="kz-chip warn">복사용</span>
-      </div>
-      <div class="kz-step-body">
-        <div class="kz-code">
-          <h3>① CS · 견적 위젯 <span class="kz-chip ok" id="widgetChip">실측 확인</span></h3>
-          <p class="kz-muted">krsys.net 모든 페이지의 <code>&lt;/body&gt;</code> 앞에 한 줄. 방문자가 우측 하단 상담 버튼으로 문의하면 접수번호가 발급되고, 영업 5축의 접수 단계와 같은 CS 원장에 쌓입니다.</p>
-          <pre class="kz-pre light" id="snipWidget">불러오는 중…</pre>
-          <div class="kz-copy">
-            <button type="button" data-copy="snipWidget">복사</button>
-            <button type="button" data-dl="snipWidget" data-name="krsys-cs-widget.html">파일로 받기</button>
-          </div>
-          <p class="kz-muted" id="widgetNote"></p>
-        </div>
-
-        <div class="kz-code">
-          <h3>② llms.txt — AI 비서가 읽는 회사 소개 <span class="kz-chip">krsys.net/llms.txt</span></h3>
-          <p class="kz-muted">ChatGPT·Gemini·Perplexity 같은 AI가 회사를 소개할 때 읽는 표준 파일입니다. 사이트 루트에 <code>llms.txt</code>로 올리면 됩니다(HTML 아님 · <code>text/plain</code>).</p>
-          <pre class="kz-pre light" id="snipLlms">불러오는 중…</pre>
-          <div class="kz-copy">
-            <button type="button" data-copy="snipLlms">복사</button>
-            <button type="button" data-dl="snipLlms" data-name="llms.txt">llms.txt 로 받기</button>
-          </div>
-        </div>
-
-        <div class="kz-code">
-          <h3>③ JSON-LD — 조직·서비스 구조화 데이터 <span class="kz-chip">head 안에 삽입</span></h3>
-          <p class="kz-muted">krsys.net <code>&lt;head&gt;</code>에 넣으면 검색·AI가 회사·사업·연락처를 정확히 인용합니다. 값은 사이트에 이미 공개된 내용(설립 2006년 · 160개 이상 자치단체 · 4대 사업)만 씁니다.</p>
-          <pre class="kz-pre light" id="snipLd">불러오는 중…</pre>
-          <div class="kz-copy">
-            <button type="button" data-copy="snipLd">복사</button>
-            <button type="button" data-dl="snipLd" data-name="krsys-jsonld.json">JSON 으로 받기</button>
-          </div>
-        </div>
-
-        <div class="kz-code">
-          <h3>실측 확인</h3>
-          <ul class="kz-checksrc" id="codeChecks"></ul>
-        </div>
-      </div>
-    </section>
-  </div>
-
-</div>
-</main>
-
-<footer class="site-footer">
+<!-- ================= 05 · 홈페이지 삽입 코드 ================= -->
+<section class="ops-panel is-scroll" id="panel-code" role="tabpanel" aria-labelledby="ops-tab-code" hidden>
   <div class="container">
-    <div class="foot-top">
-      <div class="foot-brand">
-        <svg class="fm" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="13" fill="#1E2C47"/><path d="M18 45 32 18l14 27" stroke="#fff" stroke-width="4.2" fill="none"/><rect x="42" y="43" width="8" height="8" fill="#B08344"/></svg>
-        <span>
-          <span class="bn">KRSYS BPO · SALES SIMULATION</span>
-          <span class="bs">주식회사 케이알시스 · 전략영업본부</span>
-        </span>
+    <p class="ops-hint"><b>krsys.net 에 붙이는 코드</b> — ① CS·견적 위젯 ② llms.txt ③ JSON-LD. 복사해서 그대로 붙이면 접수 원장이 같은 CS 스위트로 쌓입니다.</p>
+
+    <div class="kz-code">
+      <h3>① CS · 견적 위젯 <span class="kz-chip ok" id="widgetChip">실측 확인</span></h3>
+      <p class="kz-muted">krsys.net 모든 페이지의 <code>&lt;/body&gt;</code> 앞에 한 줄. 방문자가 우측 하단 상담 버튼으로 문의하면 접수번호가 발급되고, 영업 5축의 접수 단계와 같은 CS 원장에 쌓입니다.</p>
+      <pre class="kz-pre light" id="snipWidget">불러오는 중…</pre>
+      <div class="kz-copy">
+        <button type="button" data-copy="snipWidget">복사</button>
+        <button type="button" data-dl="snipWidget" data-name="krsys-cs-widget.html">파일로 받기</button>
       </div>
-      <div class="foot-links">
-        <a href="/krsys/">시뮬레이션</a>
-        <a href="/edc/">EDC 콘솔</a>
-        <a href="/callcenter/">AI 콜센터</a>
-        <a href="/">AI 아웃소싱</a>
-        <a href="https://www.krsys.net" target="_blank" rel="noopener">krsys.net ↗</a>
-        <a href="https://panc.krsys.net/c/cmvv6c7eb009jnbb2hehlkf2u" target="_blank" rel="noopener">케이알시스 판크 명함 ↗</a>
+      <p class="kz-muted" id="widgetNote"></p>
+    </div>
+
+    <div class="kz-code">
+      <h3>② llms.txt — AI 비서가 읽는 회사 소개 <span class="kz-chip">krsys.net/llms.txt</span></h3>
+      <p class="kz-muted">ChatGPT·Gemini·Perplexity 같은 AI가 회사를 소개할 때 읽는 표준 파일입니다. 사이트 루트에 <code>llms.txt</code>로 올리면 됩니다(HTML 아님 · <code>text/plain</code>).</p>
+      <pre class="kz-pre light" id="snipLlms">불러오는 중…</pre>
+      <div class="kz-copy">
+        <button type="button" data-copy="snipLlms">복사</button>
+        <button type="button" data-dl="snipLlms" data-name="llms.txt">llms.txt 로 받기</button>
       </div>
     </div>
-    <p class="foot-note">
-      주식회사 케이알시스 · 대표이사 이영도 · 경기도 광명시 하안로 60 (소하동) 광명테크노파크 B동 7층/10층 · 대표전화 1544-7668 · cs@krsys.net<br>
-      이 화면의 접수·견적·승인은 시연 테넌트(<code>krsys</code>)에 기록되는 시뮬레이션이며, 외부 기관으로 발송하지 않습니다. 최종 가격·계약 조건은 사람이 확정합니다.
+
+    <div class="kz-code">
+      <h3>③ JSON-LD — 조직·서비스 구조화 데이터 <span class="kz-chip">head 안에 삽입</span></h3>
+      <p class="kz-muted">krsys.net <code>&lt;head&gt;</code>에 넣으면 검색·AI가 회사·사업·연락처를 정확히 인용합니다. 값은 사이트에 이미 공개된 내용(설립 2006년 · 160개 이상 자치단체 · 4대 사업)만 씁니다.</p>
+      <pre class="kz-pre light" id="snipLd">불러오는 중…</pre>
+      <div class="kz-copy">
+        <button type="button" data-copy="snipLd">복사</button>
+        <button type="button" data-dl="snipLd" data-name="krsys-jsonld.json">JSON 으로 받기</button>
+      </div>
+    </div>
+
+    <div class="kz-code">
+      <h3>실측 확인</h3>
+      <ul class="kz-checksrc" id="codeChecks"></ul>
+    </div>
+
+    <p class="ops-foot">
+      주식회사 케이알시스 · 대표이사 이영도 · 경기도 광명시 하안로 60 (소하동) 광명테크노파크 B동 7층/10층 · 대표전화 1544-7668 · cs@krsys.net
     </p>
   </div>
-</footer>
+</section>
+
+</main>
 
 <script src="/krsys/krsys.js" defer></script>
+<script src="/krsys/krsys-ops.js" defer></script>
 </body>
 </html>
