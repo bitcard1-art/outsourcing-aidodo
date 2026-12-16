@@ -344,7 +344,7 @@
   var countries=[];
 
   function years(){
-    var y=new Date().getFullYear()-1, sel=$("dmYear"); sel.innerHTML="";
+    var y=new Date().getFullYear()-2, sel=$("dmYear"); sel.innerHTML=""; // 통계 확정이 늦어 기본은 '재작년·작년'
     [[y,y-1],[y-1,y-2],[y-2,y-3]].forEach(function(p){
       var o=document.createElement("option"); o.value=p.join(","); o.textContent=p[0]+"·"+p[1]+"년"; sel.appendChild(o);
     });
