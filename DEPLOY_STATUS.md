@@ -1,5 +1,16 @@
 # 배포 상태 — AIDODO AI 아웃소싱 (AI BPO) · bpo.aidodo.kr
 
+## 2026-12-17 — 🥒 3줄 가이드 1번에 `panc.krsys.net` 인라인 링크 (커밋 `5fa02c4`)
+
+「판크 × 피클 3줄 사용 가이드」(`#pn3`) 1번 항목에서 판크 사이트로 바로 갈 수 있게 했다.
+
+- **KO(`index.html` `pn3D1`)** — `위탁 범위나 비용이 궁금하면 <a href="https://panc.krsys.net" target="_blank" rel="noopener noreferrer">판크(panc.krsys.net)</a> 담당 AI 명함에게 먼저 질문`.
+- **EN(`assets/oss-en.js` `pn3D1`)** — `Wondering about scope or fees? Ask the lead’s AI card on <a …>PANC (panc.krsys.net)</a> first.` `oss.js`는 `data-i18n` 노드를 `innerHTML`로 치환하므로(한글 원문은 로드 시 `innerHTML`로 캡처) 태그가 문자열로 노출되지 않는다 — 별도 `data-i18n-html` 불필요.
+- **`assets/bpo-shell.css` `.pn3-d a`** — 인라인 링크 스타일: 네이비 700 + 금색(60%) 1px 밑줄·오프셋 2.5px, hover 시 `#8A6430`. 본문 회색(`--muted`) 위에서 대비를 유지하려고 금색 글자 대신 밑줄에만 금색을 썼다.
+- **부수 정리(같은 페이지 EN 잔류)** — `#pickleLead`에 `data-i18n="pkSheetLead"` + 영문 문장 추가(피클 시트가 JS로 다시 그리기 전 정적 폴백의 한국어 잔류 제거).
+- **캐시 갱신** — `bpo-shell.css`·`oss-en.js` `?v=20261217pn3b`.
+- **검증(로컬·라이브 Playwright, `https://bpo.aidodo.kr/`)** — 1440×900 · 390×844 × KO/EN: 링크 `href=https://panc.krsys.net` · `target=_blank` · `rel=noopener noreferrer` 전부 일치, `#pn3` 텍스트에 태그 문자열 노출 0, **가로 넘침 0px**(카드 자식 넘침 0), **콘솔·페이지 에러 0**, EN 화면 **한국어 잔류 0**. `https://panc.krsys.net/` 200. 캡처 `work/_bpo_pn3/shots/link-{ko,en}-{1440,390}.png` · `downloads/bpo-pn3-link-{ko,en}-{1440,390}.png`.
+
 ## 2026-12-17 — 판크 × 피클 3줄 사용 가이드 (`#pre-concierge` 바로 위)
 
 - **`index.html` `#pn3`** — 사전 조율 섹션 맨 위(제목 위)에 흰 카드 한 장: `🥒 판크 × 피클 3줄 사용 가이드` · ① 판크에 물어보기 ② 사전 조율하기 ③ 내 피클로 넘기기(연결 키 한 번 · 확정은 사람 승인) · 하단 한 줄 `피클이 없어도 아래 일반 위탁 문의 폼으로 바로 신청할 수 있습니다.` 3단계는 데스크톱 3행(라벨 146px 정렬 + 설명), 760px 이하에서는 라벨/설명 2행으로 쌓인다.
