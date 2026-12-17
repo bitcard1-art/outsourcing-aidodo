@@ -16,33 +16,42 @@
     try { return Number(n).toLocaleString(lang() === "ko" ? "ko-KR" : "en-US"); } catch (e) { return String(n); }
   }
 
-  /* ================= 레일 ================= */
+  /* ================= 레일 — 데스크톱·모바일 공통 기본 접힘 · ☰ 서랍 ================= */
   var rail = document.getElementById("bpoRail");
   var veil = document.getElementById("railVeil");
   var openBtn = document.querySelector("[data-rail-open]");
-  var closeBtn = document.querySelector("[data-rail-close]");
+  var closeBtns = Array.prototype.slice.call(document.querySelectorAll("[data-rail-close]"));
 
+  function isOpen() { return document.body.classList.contains("rail-open"); }
+  function sync() {
+    if (openBtn) openBtn.setAttribute("aria-expanded", isOpen() ? "true" : "false");
+    if (veil) veil.hidden = !isOpen();
+  }
   function openRail() {
     if (!rail) return;
     document.body.classList.add("rail-open");
-    if (veil) veil.hidden = false;
-    if (openBtn) openBtn.setAttribute("aria-expanded", "true");
+    sync();
+    var first = rail.querySelector('.rail-a[aria-current="true"]') || rail.querySelector(".rail-a");
+    if (first) { try { first.focus({ preventScroll: true }); } catch (e) {} }
   }
   function closeRail() {
     document.body.classList.remove("rail-open");
-    if (veil) veil.hidden = true;
-    if (openBtn) openBtn.setAttribute("aria-expanded", "false");
+    sync();
   }
-  if (openBtn) openBtn.addEventListener("click", openRail);
-  if (closeBtn) closeBtn.addEventListener("click", closeRail);
-  if (veil) veil.addEventListener("click", closeRail);
-  document.addEventListener("keydown", function (e) { if (e.key === "Escape") closeRail(); });
+  if (openBtn) openBtn.addEventListener("click", function () { isOpen() ? closeRail() : openRail(); });
+  closeBtns.forEach(function (b) { b.addEventListener("click", closeRail); });
+  document.addEventListener("keydown", function (e) { if (e.key === "Escape" && isOpen()) closeRail(); });
+  /* 서랍에서 메뉴를 누르면 닫는다 — 같은 페이지 앵커·다른 화면 이동 모두. 새 탭 링크는 그대로 둔다. */
   if (rail) {
     rail.addEventListener("click", function (e) {
-      var a = e.target.closest && e.target.closest("a[href^='#']");
-      if (a && window.matchMedia("(max-width:1119px)").matches) closeRail();
+      var a = e.target && e.target.closest ? e.target.closest("a") : null;
+      if (!a) return;
+      if (a.getAttribute("target") === "_blank") return;
+      closeRail();
     });
   }
+  /* 창 폭을 넓히거나 줄여도 접힘이 기본값 — 넓은 화면에서 자동으로 펴지 않는다. */
+  sync();
 
   /* 스크롤 위치에 따라 레일 항목을 표시한다. */
   var spyLinks = Array.prototype.slice.call(document.querySelectorAll(".bpo-rail a[href^='#']"));

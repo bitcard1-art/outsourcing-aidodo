@@ -1,5 +1,15 @@
 # 배포 상태 — AIDODO AI 아웃소싱 (AI BPO) · bpo.aidodo.kr
 
+## 2026-12-17 — 좌측 레일 ☰ 접힘형 통일 (데스크톱 포함 기본 접힘)
+
+의장 지시(2026-12-17) — `bpo.aidodo.kr` 좌측 사이드메뉴(264px 고정 레일)를 **데스크톱에서도 기본 접힘**으로 두고, 헤더 좌상단 `☰` 로만 드로어를 열도록 바꿨다. `aidodo.kr`·`axc`·`b2b`·`cs` 와 같은 문법.
+
+- **`assets/bpo-shell.css`** — `.bpo-rail` 을 `left:-320px`·`width:min(300px,86vw)`·`visibility:hidden` 기본 접힘으로 바꾸고 `transition:left .22s` + 그림자. `body.rail-open .bpo-rail{left:0}`·`body.rail-open{overflow:hidden}` 은 폭과 무관하게 전 화면 공통. `@media (min-width:1120px){.bpo-rail{width:264px}}` 로 드로어는 데스크톱에서 기존 레일 폭을 지킨다. 데스크톱 전용 규칙(`body padding-left:264px`·`.site-header{left:264px}`·헤더 로고 숨김·`nav-inner` 우측 정렬)을 삭제해 본문이 전체 폭을 쓰고, 헤더에 `☰`·로고가 남는다. `.rail-toggle`·`.rail-x` 를 전 화면에서 표시. 드로어가 열린 동안 헤더 `backdrop-filter` 해제·`#aidodoAccount` 숨김(계정 위젯 shadow root 가 `visibility` 를 되살리는 문제 회피).
+- **`assets/bpo-shell.js`** — 레일 토글을 "열기"에서 **토글**로 바꾸고 `aria-expanded`·베일 `hidden` 을 한 곳에서 동기화. `✕`·베일·`ESC` 닫기는 그대로. 메뉴 클릭 자동 닫힘의 `max-width:1119px` 조건을 없애 **데스크톱에서도 앵커 이동 후 닫힌다**(`target=_blank` 는 닫지 않음).
+- **`index.html`** — `<noscript>` 폴백: 스크립트가 없으면 레일을 본문 맨 위 3단 메뉴(760px 이하 1단)로 펼쳐 메뉴를 그대로 쓸 수 있게 했다. `bpo-shell.css?v=20261217drawer`·`bpo-shell.js?v=20261217drawer` 캐시 갱신.
+- **기능 보존** — 9대 업무(01~09) · 구조·절차 · 요금 · 신뢰·사람 · AI 비서(피클 연동/사전 조율) · 운영 콘솔 · 플랫폼 칩 · 위탁 문의 CTA, 담당자 카드, 🥒 피클 시트, 사전 조율 보드, 3줄 가이드, KO/EN 전부 그대로다(레일 마크업은 손대지 않았다).
+- **검증(로컬 `127.0.0.1:8124` Playwright)** — 1440×900 · 390×844 · 1280×800 · 768×1024 · 1119/1120/1160/1024/360 × KO/EN: 기본 상태 레일 `left:-320`·`visibility:hidden`·`body padding-left:0`·베일 숨김·☰ 표시, `☰` 클릭 후 `left:0`·베일 표시·`aria-expanded=true`(폭 264/300), `✕`·`ESC`·베일·메뉴 클릭 모두 닫힘, **가로 넘침 0px**(헤더 내부 포함), 페이지 에러 0 · 콘솔 에러 0(로컬은 `api.aidodo.kr` CORS 만). `#price` 앵커 착지 80px(sticky 헤더 아래).
+
 ## 2026-12-17 — 🥒 3줄 가이드 1번에 `panc.krsys.net` 인라인 링크 (커밋 `5fa02c4`)
 
 「판크 × 피클 3줄 사용 가이드」(`#pn3`) 1번 항목에서 판크 사이트로 바로 갈 수 있게 했다.

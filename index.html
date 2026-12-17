@@ -100,7 +100,7 @@
 </script>
 <link rel="stylesheet" href="assets/oss.css?v=20261217staff2">
 <link rel="stylesheet" href="/assets/legal.css?v=20261212a">
-<link rel="stylesheet" href="assets/bpo-shell.css?v=20261217pn3b">
+<link rel="stylesheet" href="assets/bpo-shell.css?v=20261217drawer">
 <style>
 /* EN 메뉴가 넓어져 1440에서 CTA가 15px 넘치던 것을 막는다 — 언어별 메뉴 폭만 조정 */
 html[lang="en"] .nav-links { gap: 0; }
@@ -209,6 +209,17 @@ html[lang="en"] .nav-links a { font-size: 12.4px; padding: 8px 7px; letter-spaci
   </nav>
 </aside>
 <div class="rail-veil" id="railVeil" data-rail-close hidden></div>
+<noscript><style>
+  /* 스크립트가 없을 때는 레일을 본문 맨 위에 3단 메뉴로 펼쳐 둔다(드로어 대신) */
+  .bpo-rail{position:static;left:0;width:auto;visibility:visible;box-shadow:none;border-right:0;
+    border-bottom:1px solid var(--line);overflow:visible;}
+  .bpo-rail .rail-top{position:static;}
+  .bpo-rail .rail-nav{display:block;columns:3;column-gap:22px;padding:12px 18px 12px;}
+  .bpo-rail .rail-grp{margin:0 0 12px;break-inside:avoid;}
+  .bpo-rail .rail-cta{margin-top:0;break-inside:avoid;}
+  .rail-x,.rail-toggle,.rail-veil{display:none !important;}
+  @media (max-width:760px){ .bpo-rail .rail-nav{columns:1;} }
+</style></noscript>
 
 <a class="pilot-bar" href="/edc/" aria-label="EDC AI 콜센터 콘솔 열기">
   <span class="pb-in">
@@ -1745,7 +1756,7 @@ html[lang="en"] .nav-links a { font-size: 12.4px; padding: 8px 7px; letter-spaci
 
 <script src="assets/oss-en.js?v=20261217pn3b"></script>
 <script src="assets/oss.js?v=20261217tracks"></script>
-<script src="assets/bpo-shell.js?v=20261217rail"></script>
+<script src="assets/bpo-shell.js?v=20261217drawer"></script>
 <script src="assets/bpo-pickle.js?v=20261217rail"></script>
 <script src="https://cloud.aidodo.kr/assets/account-widget.js?v=20261212bw2" defer></script>
 
