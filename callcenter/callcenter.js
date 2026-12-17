@@ -772,6 +772,7 @@
       learn.error = null;
       learnState("ok", "연결됨 · " + (j.mode === "supabase" ? "Supabase" : "저장소") + " · " + ((j.counts && j.counts.total) || 0) + "행");
       renderLearn();
+      openKeyForm(false); // 연결되면 키 입력칸은 접는다
     }).catch(function (err) {
       learn.error = err;
       learn.locked = false;
