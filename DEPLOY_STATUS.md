@@ -11,7 +11,7 @@
 - **🥒 피클 연동(`assets/bpo-pickle.js` + `#pickleModal`)** — b2b와 동일 문법: `POST /v1/delegation/tokens`(SSO 쿠키, 만료 없는 전 사이트 통합 키) · 큰 버튼 하나로 「연결 한 줄」 복사 · 고급에서 재발급/폐기/`/v1/delegation/verify`(scope **bpo:submit**) · MCP `https://api.aidodo.kr/mcp` · 도구 `bpo_submit_task`. 헤더 버튼·레일·푸터에서 열린다.
 - **판크 × 피클 사전 조율(`#pre-concierge`)** — 9대 업무 중 하나를 고르면 그 데스크 담당 판크 명함 · 공개 포함량/초과 단가 · 사람이 확정할 항목 · 준비물 누락을 실시간 계산해 **합의안 초안**을 만들고, 「초안 복사해 피클로」가 `bpo_submit_task` 호출 문구(scope bpo:submit)를 클립보드로 넘긴다. 계산은 화면 값이며 접수·가격·계약은 사람 승인 뒤에만 진행된다고 명시.
 - **다국어** — 새 메뉴·9대 업무·사전 조율·피클 시트 전체를 `assets/oss-en.js`에 영문 키로 추가(이름은 로마자 표기, 레일 영문 서브라벨은 EN에서 숨김).
-- **검증** — 로컬·라이브 Playwright: 1440×900 · 390×844 × KO/EN **가로 넘침 0px**, **콘솔·페이지 에러 0**, EN **한국어 잔류 0**, 모바일 드로어·피클 시트 열림 확인. 캡처 8종×4 = `downloads/bpo-*.png`.
+- **검증(로컬·라이브 Playwright)** — 1440×900 · 390×844 × KO/EN **가로 넘침 0px**, **콘솔·페이지 에러 0**, EN **한국어 잔류 0**, 모바일 드로어·피클 시트 열림 확인. 라이브 캡처 36장 `downloads/bpo-live-{ko,en}-{1440,390}-{hero,desks,desk08-09,data,price,contacts,preconcierge,faq}.png` · 드로어 `bpo-live-ko-390-drawer.png` · 피클 시트 `bpo-live-ko-390-pickle.png` · 사전 조율 계산 `bpo-live-ko-1440-preconcierge-trade.png` · `…-reg.png` · 담당자 전수 대조표 `downloads/bpo-staff-verify.png`.
 
 ## 2026-12-17 — 트랙 A 성사 수수료 기준 통일 (커밋 `96a5545`)
 
