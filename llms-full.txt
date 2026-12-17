@@ -5,8 +5,8 @@
 
 - canonical: https://bpo.aidodo.kr/
 - languages: ko(기본) · en — `?lang=ko|en` 또는 상단 언어 선택
-- 운영 주체: 주식회사 케이알시스(KRSYS Inc.) · AI 아웃소싱·콜센터 본부 (고도희 총괄 대표) · 업무별 실무 담당자 7인 · https://www.krsys.net
-- 문의: https://bpo.aidodo.kr/#inquiry · 업무별 담당자 판크 명함 7장 https://bpo.aidodo.kr/#desk-contacts (24시간 AI 접수 · 총괄 고도희 https://panc.krsys.net/c/cmxodpv39001cds6zdq51phbe) · godori@aidodo.kr · 02-1544-7668
+- 운영 주체: 주식회사 케이알시스(KRSYS Inc.) · AI 아웃소싱·콜센터 본부 (고도희 총괄 대표) · 업무별 실무 담당자 13인 + 08·09 전문 데스크 8석 · https://www.krsys.net
+- 문의: https://bpo.aidodo.kr/#inquiry · 업무별 담당자 판크 명함 13장 + 전문 데스크 8석 https://bpo.aidodo.kr/#desk-contacts (24시간 AI 접수 · 총괄 고도희 https://panc.krsys.net/c/cmxodpv39001cds6zdq51phbe) · godori@aidodo.kr · 02-1544-7668
 - 출원특허: 10-2026-0142305 · 10-2026-0142332
 - last-updated: 2026-12-17
 
@@ -21,7 +21,7 @@
 
 BPO의 요금 구조는 **월 위탁 운영료 + 2주 파일럿**이다. Cloud의 세팅비·월 구독과 다른 상품이며, 같은 엔진을 누가 운영하는지가 다르다.
 
-## 2. 위탁 가능 7대 업무
+## 2. 위탁 가능 9대 업무
 
 1. **아웃바운드 콜센터 (정형 OB)** — 확인·안내·예약·일괄해제 구간. AI가 스크립트 안내, 확인 항목 수집, 통화 결과 분류, 미완료 재시도를 하고 사람은 예외·민감 케이스·법정 고지 최종 확인을 맡는다. EDC 콜센터 AX 설계 모델 기반이며 **가동 실적이 아님**.
 2. **24시간 고객 CS · 1차 응대** — 문의·주문·배송·예약 접수, 케이스 분류와 에스컬레이션, 다국어 응대. 환불·보상·예외 승인과 감정이 격한 케이스는 사람이 확정한다.
@@ -30,6 +30,8 @@ BPO의 요금 구조는 **월 위탁 운영료 + 2주 파일럿**이다. Cloud�
 5. **재무 · 경리 · 정산 보조** — 청구·세금계산서 초안, 입금 대조, 미수금 리스트, 월 마감 준비. 이체·결제 실행은 하지 않는다.
 6. **리서치 · DB 구축 · 정기 브리핑** — 맞춤 잠재고객 DB와 경쟁사·입찰·정책 변화 일일/주간 브리핑을 출처·공개 연락처가 붙은 CSV와 브리핑으로 납품한다.
 7. **AI 영업 대행 아웃소싱 (B2B·공공)** — 공고·리드 수집과 요건 대조, Bid/No-Bid 5기준(100점) 평가, 원가표 STEP 1~6 기반 견적 초안, 견적서·사업계획서(도입·추진) 한글 파일(.hwpx) 생성, 유지보수 재계약 안내문. 최종 단가·할인·계약 조건과 입찰 참여 결정·서명은 사람이 확정한다. 실증 콘솔 https://cloud.aidodo.kr/sales/ · 근거는 케이알시스 유지보수 원장 60건·기관 43곳과 세종시청 견적서·사업계획서 .hwpx 생성 실측.
+8. **수출입 규제·인증 BPO 데스크 (08)** — 베트남 DAV·인도네시아 BPOM·할랄·FDA/CPNP 등 국가별 인허가 요건과 서류 목록 대조, 제품 정보 기준 서류 초안과 누락 점검, 현지 인증기관·대행사·IOR 후보 조사, 관세·원산지 1차 확인. **승인·인증을 보장하지 않는다.** 신청 주체는 현지 수입자·유통사이고, 인증기관·대행사 비용은 고객사가 직접 결제한다(비수탁). 담당 4석: 최도현·Trần Minh Thư·Putri Wulandari·장민석 → https://bpo.aidodo.kr/#desk-08
+9. **해외 공공조달·입찰 대응 데스크 (09)** — 해외·공공 입찰 공고 탐색과 마감 관리, 자격·서류 요건 대조, 제안서·발표자료 초안, 과거 사례·경쟁 구도 정리. **직접 투찰하거나 법률 자문을 대신하지 않고, 낙찰·선정을 보장하지 않는다.** 제출 주체는 고객사다. 담당 4석: 박준영·Nguyen Minh Anh·임채원·Daniel Miller → https://bpo.aidodo.kr/#desk-09
 
 ## 2-1. 업무별 실무 담당자 판크 명함 (2026-12-17 · 24시간 접수)
 
@@ -43,6 +45,8 @@ BPO의 요금 구조는 **월 위탁 운영료 + 2주 파일럿**이다. Cloud�
 - 리서치 · DB 구축 · 정기 브리핑 — 오성진 · B2B 수출입·소싱·인증 연결 (30년 차) — https://panc.krsys.net/c/cmxof0b86009ads6zgxk5xo08
 - AI 영업 대행 아웃소싱 (B2B·공공) — 정태우 · 아웃바운드 재계약·이탈 방지 (27년 차) — https://panc.krsys.net/c/cmxoetloi007rds6zvmmdnr83
 - 함께 받치는 담당자 — 박현우(인바운드 기술·주문·VIP CS 22년) https://panc.krsys.net/c/cmxoe3zwu004ods6zh0fjgt4b · 강지혜(인바운드 글로벌·다국어 21년) https://panc.krsys.net/c/cmxoe9ujg005sds6z5az5dlmb · 이수진(B2B 미팅·예약 24년) https://panc.krsys.net/c/cmxoefkwm006xds6zlocc8ahk · 윤미래(해피콜·품질 검수 23년) https://panc.krsys.net/c/cmxoewgr6008bds6zd73n3tmz · 한서연(EDC 가맹점 재확인·민원 23년) https://panc.krsys.net/c/cmxody4j2003hds6zpr92w45l
+- 수출입 규제·인증 데스크 (08) — 최도현 https://panc.krsys.net/c/cmxqs5wta000o9w8xu1c707iz · Trần Minh Thư https://panc.krsys.net/c/cmxqrqzu700t4jgl1hxg6jsfx · Putri Wulandari https://panc.krsys.net/c/cmxqs29wo00ucjgl1oix1bgir · 장민석 https://panc.krsys.net/c/cmxqs9rgs001a9w8xwszmdnrk
+- 해외 공공조달·입찰 데스크 (09) — 박준영 https://panc.krsys.net/c/cmxqtbje600cl9w8xcltdm3i6 · Nguyen Minh Anh https://panc.krsys.net/c/cmxqtpptk00do9w8xtvdkzebv · 임채원 https://panc.krsys.net/c/cmxqtxy7f00ei9w8xub54fyc2 · Daniel Miller https://panc.krsys.net/c/cmxqu7ptx00fh9w8xs5o4r1uj
 - 총괄 — 고도희 · AI 아웃소싱 총괄 대표 (25년 차) — https://panc.krsys.net/c/cmxodpv39001cds6zdq51phbe
 - 담당자 전체 명함 목록(사진·직함 포함): https://bpo.aidodo.kr/#desk-contacts
 ## 3. 진행 절차
@@ -66,7 +70,7 @@ BPO의 요금 구조는 **월 위탁 운영료 + 2주 파일럿**이다. Cloud�
 | 수출입 · 무역 | 월 99만~159만 원 | 선적 서류 검증·포워딩 비교 · 월 $750~$1,200+ |
 | 재무 · 정산 · 통합 | 월 85만~250만 원 | 범위·연동 건수에 따라 구간 안에서 확정 · 이체·결제 실행 제외 · 월 $650~$1,900+ |
 | 리서치 · DB · 정기 브리핑 | 월 99만~159만 원 | 잠재고객 DB·정기 브리핑 · 월 $750~$1,200+ |
-| 기타 · 사내 AI 구축 | 범위 확정 후 견적 | 7대 업무에 딱 맞지 않는 업무·구축 |
+| 기타 · 사내 AI 구축 | 범위 확정 후 견적 | 9대 업무에 딱 맞지 않는 업무·구축 |
 
 모든 금액은 범위 확정 전 제안치이며 최종 금액은 업무 범위·건수 확인 후 결정된다. 한국 고객사는 세금계산서 발행·VAT 별도, 해외 고객사는 USD 인보이스로 정산한다. 표시한 USD는 원화 기준 환산 근사치다.
 
@@ -91,10 +95,10 @@ BPO의 요금 구조는 **월 위탁 운영료 + 2주 파일럿**이다. Cloud�
 
 ## 8. 보유 데이터 네트워크 (2026-12-13 기준 · 자체 조회)
 
-- 국내 기업 **108,358곳**(유효 홈페이지 26,303곳) — 나라장터 39,002 + 벤처확인 25,964 + 메인비즈 18,389 + 이노비즈 15,881 + KOTRA 해외진출 4,769 + 창업보육 4,029 + 고비즈 221 + 직접 검증 103. 별도로 해외진출 한국기업 현지 법인 31,693건.
-- 해외 바이어 **32,379개사** — KOTRA 바이어정보(공공데이터 15155497, 기준일 2025-11-26) 원본 47,073행을 중복 제거·업종 분류한 자체 풀. 국가코드 기준 190개국(국가 미상 23개사 별도).
+- 국내 기업 **108,358곳**(유효 홈페이지 26,303곳) — 공개된 사업자·기업 정보를 AIDODO가 직접 수집·보강·검증해 정제한 **AIDODO 통합 DB**. 별도로 해외진출 한국기업 현지 법인 31,693건.
+- 해외 바이어 **32,379개사** — 자체 수집·보강한 바이어 원본 47,073건을 중복 제거·업종 분류한 **자체 수집·보강 DB**. 국가코드 기준 190개국(국가 미상 23개사 별도).
 - 수입 인콰이어리 **40,230건**(121개국) — 화장품 3,120 · 식품 2,089 · 반도체·전자 1,487 · 건기식 1,093 · 의료·웰니스 752.
-- 매장 DB **3,184,227곳** — 국내 256개 지자체 2,753,778곳 + 해외 95개 도시 430,449곳.
+- 매장 DB **3,184,227곳** — 국내 전 지역 2,753,778곳 + 해외 95개 도시 430,449곳.
 - 활용: CS·1차 응대의 문의 이력 확인, 해외영업·수출입의 바이어 후보 추리기, 리서치·시장조사의 업종·지역 분포 집계. 개인 연락처와 원본 이메일은 위탁 고객사 업무 안에서만 쓰고 사이트에 싣지 않으며, 데이터를 재판매하지 않는다.
 
 ## 9. 리스크 통제 · 책임 한계 (4원칙)
@@ -118,9 +122,10 @@ BPO의 요금 구조는 **월 위탁 운영료 + 2주 파일럿**이다. Cloud�
 
 ## 13. MCP 서버 — AI 비서가 위탁 범위 확인 후 문의 접수
 
-- MCP 주소: https://b2b-aidodo-api.onrender.com/mcp (Streamable HTTP · JSON-RPC 2.0)
-- 연결(Claude Code): `claude mcp add --transport http aidodo https://b2b-aidodo-api.onrender.com/mcp`
-- 도구: `aidodo_get_requirements`(target: "bpo") · `aidodo_submit_request`(platform: "bpo", 접수번호 반환) · `aidodo_list_services`(7대 업무·요금) · `aidodo_check_status`
+- MCP 주소: **https://api.aidodo.kr/mcp** (Streamable HTTP · JSON-RPC 2.0)
+- 연결(Claude Code): `claude mcp add --transport http aidodo https://api.aidodo.kr/mcp`
+- 위임 토큰: `POST https://api.aidodo.kr/v1/delegation/tokens` — scope `bpo:submit`, BPO 화면 「🥒 피클 연동」에서 한 줄 연결 문구 복사
+- 도구: `aidodo_get_requirements`(target: "bpo") · `aidodo_submit_request`(platform: "bpo", 접수번호 반환) · `bpo_submit_task`(위임 토큰 scope bpo:submit, 위탁 업무 접수) · `aidodo_list_services`(9대 업무·요금) · `aidodo_check_status`
 - 위탁 범위에서 빠지는 것: 결제·이체 실행, 계약 서명, 법정 신고 제출, 최종 가격 확정.
 
 ## 14. 자주 묻는 질문
