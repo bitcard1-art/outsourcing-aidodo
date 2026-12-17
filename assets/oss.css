@@ -711,3 +711,53 @@ table.tbl.pilot-tbl td{font-variant-numeric:tabular-nums;}
   .pb-go{display:none;}
   .pb-tag{margin-top:1px;}
 }
+
+/* ============================================================
+   업무별 담당자 카드 (2026-12-17) — 본부장 1인 → 업무별 실무 담당자
+   ============================================================ */
+.use-lead{display:flex;align-items:center;gap:11px;margin:12px 0 0;padding:9px 12px 9px 9px;background:#F8FAFC;border:1px solid #E2E8F0;border-radius:12px;text-decoration:none;color:inherit;transition:border-color .18s ease, box-shadow .18s ease;}
+.use-lead:hover{border-color:#B08344;box-shadow:0 10px 24px -20px rgba(15,23,42,.5);}
+.use-lead img{flex:0 0 auto;width:38px;height:50px;border-radius:7px;object-fit:cover;background:#E9EEF5;}
+.use-lead .ul-b{display:flex;flex-direction:column;min-width:0;flex:1;}
+.use-lead .ul-k{font-size:9.6px;font-weight:800;letter-spacing:.11em;text-transform:uppercase;color:#B08344;}
+.use-lead .ul-b b{font-size:13.4px;font-weight:800;color:#0F172A;line-height:1.25;}
+.use-lead .ul-b b span{margin-left:5px;font-size:9.4px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#64748B;}
+.use-lead .ul-b small{font-size:11.1px;line-height:1.4;color:#475569;}
+.use-lead .ul-go{flex:0 0 auto;font-size:12px;font-weight:800;color:#B08344;white-space:nowrap;}
+
+.staff-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(224px,1fr));gap:16px;}
+.staff-card{display:flex;flex-direction:column;background:#fff;border:1px solid #E2E8F0;border-radius:16px;overflow:hidden;text-decoration:none;color:inherit;box-shadow:0 14px 34px -30px rgba(15,23,42,.45);transition:border-color .18s ease, box-shadow .18s ease, transform .18s ease;}
+.staff-card:hover{border-color:#C6D1E0;box-shadow:0 24px 44px -30px rgba(15,23,42,.42);transform:translateY(-1px);}
+.staff-card-photo{display:block;width:100%;aspect-ratio:3/4;object-fit:cover;background:#EEF2F7;}
+.staff-card-body{display:flex;flex-direction:column;gap:3px;padding:13px 15px 14px;flex:1;}
+.staff-card-kicker{font-size:10.2px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:#B08344;}
+.staff-card-name{font-size:16.5px;font-weight:800;letter-spacing:-.02em;color:#0F172A;line-height:1.2;}
+.staff-card-name span{margin-left:6px;font-size:9.8px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:#64748B;}
+.staff-card-role{margin-top:1px;font-size:12.1px;line-height:1.45;color:#475569;}
+.staff-card-go{margin-top:auto;padding-top:8px;font-size:11.2px;font-weight:800;letter-spacing:.04em;color:#B08344;}
+.staff-reg{display:flex;flex-wrap:wrap;gap:9px;margin-top:14px;}
+.staff-mini{display:flex;align-items:center;gap:10px;flex:1 1 250px;padding:8px 12px 8px 8px;background:#fff;border:1px solid #E2E8F0;border-radius:12px;text-decoration:none;color:inherit;transition:border-color .18s ease;}
+.staff-mini:hover{border-color:#B08344;}
+.staff-mini-photo{flex:0 0 auto;width:36px;height:48px;border-radius:6px;object-fit:cover;background:#E9EEF5;}
+.staff-mini-body{display:flex;flex-direction:column;min-width:0;flex:1;}
+.staff-mini-body b{font-size:13px;font-weight:800;color:#0F172A;}
+.staff-mini-body b span{margin-left:5px;font-size:9.2px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#64748B;}
+.staff-mini-body small{font-size:10.9px;line-height:1.4;color:#475569;}
+.staff-mini-go{flex:0 0 auto;font-size:12px;color:#B08344;}
+.staff-exec{display:flex;align-items:center;gap:13px;margin-top:18px;padding:11px 14px;background:#fff;border:1px solid #E2E8F0;border-radius:14px;text-decoration:none;color:inherit;max-width:640px;}
+.staff-exec:hover{border-color:#B08344;}
+.staff-exec img{flex:0 0 auto;width:44px;height:58px;border-radius:8px;object-fit:cover;background:#E9EEF5;}
+.staff-exec div{display:flex;flex-direction:column;min-width:0;flex:1;}
+.staff-exec b{font-size:14px;font-weight:800;color:#0F172A;}
+.staff-exec small{font-size:11.3px;line-height:1.45;color:#475569;}
+.staff-exec span{flex:0 0 auto;font-size:11.5px;font-weight:800;color:#B08344;white-space:nowrap;}
+.dc-h{font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:#64748B;margin:26px 0 9px;}
+@media (max-width:620px){
+  .staff-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:11px;}
+  .staff-card-body{padding:10px 11px 11px;}
+  .staff-card-name{font-size:14.5px;}
+  .staff-card-name span{display:block;margin-left:0;}
+  .staff-card-role{font-size:11px;}
+  .use-lead{flex-wrap:wrap;}
+  .use-lead .ul-go{margin-left:auto;}
+}

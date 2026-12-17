@@ -3,10 +3,10 @@
 > 요약본입니다. 전체 안내는 https://bpo.aidodo.kr/llms-full.txt 를 보세요.
 > 반복 업무·콜센터·CS·해외영업을 통째로 위탁하는 케이알시스(KRSYS Inc.)의 AI 업무 아웃소싱(AI BPO) 서비스. 국내·해외 중소기업(Global & Korean SMEs)을 대상으로 한다. AX Cloud 엔진 위에서 AI가 24시간 실행하고, 예외·승인만 고객사 담당자에게 넘긴다.
 
-- 운영 주체: KRSYS Inc. (케이알시스) · AI 아웃소싱·콜센터 본부 (고도희 본부장) · https://www.krsys.net
+- 운영 주체: KRSYS Inc. (케이알시스) · AI 아웃소싱·콜센터 본부 (고도희 총괄 대표) · 업무별 실무 담당자 7인 · https://www.krsys.net
 - 사이트: https://bpo.aidodo.kr/
 - 대상·권역: 전 세계 중소기업(Global & Korean SMEs, Worldwide). 영문·국문 24시간 접수, 해외 고객사 원격 온보딩, 통화: KRW·USD
-- 문의: 고도희 본부장 판크 명함 https://panc.krsys.net/c/cmxodpv39001cds6zdq51phbe (24시간 AI 접수) · godori@aidodo.kr
+- 문의: 업무별 담당자 판크 명함 7장 https://bpo.aidodo.kr/#desk-contacts (24시간 AI 접수, 총괄 고도희 https://panc.krsys.net/c/cmxodpv39001cds6zdq51phbe) · godori@aidodo.kr
 - 출원특허: 10-2026-0142305 · 10-2026-0142332
 - 언어: 한국어 / English (같은 페이지에서 KO·EN 전환)
 
@@ -20,6 +20,20 @@
 - 매장 DB **3,184,227곳** — 국내 256개 지자체 2,753,778곳(상가(상권)정보 15083033, 247개 업종) + 해외 95개 도시 430,449곳. 2026-12-13 적재 완료.
 - 쓰임: CS·1차 응대의 문의 이력 확인, 해외영업·수출입의 바이어 후보 추리기, 리서치·시장조사의 업종·지역 분포 집계.
 
+## 업무별 실무 담당자 판크 명함 (2026-12-17 · 24시간 접수)
+
+위탁 업무마다 그 업무를 설계하고 예외를 판정하는 실무 담당자가 따로 있습니다. 본부장 카드 대신 그 업무 담당자 카드로 문의하시면 됩니다.
+
+- 아웃바운드 콜센터 (정형 OB) — 김도윤 · EDC 중복거래·아웃바운드 총괄 (28년 차) — https://panc.krsys.net/c/cmxoaz62m00e8exbtdjodi2nx
+- 24시간 고객 CS · 1차 응대 — 서지연 · 인바운드 CS·환불·클레임 총괄 (26년 차) — https://panc.krsys.net/c/cmxoamvkj00caexbtngguovkx
+- 해외 영업 · 바이어 발굴 — 윤하린 · 해외 바이어 매칭·영문 오퍼 총괄 (25년 차) — https://panc.krsys.net/c/cmxogucfr00lids6zvlkhyqww
+- 수출입 서류 · 물류 수배 — 장민석 · 관세·FTA 담당 — https://panc.krsys.net/c/cmxqs9rgs001a9w8xwszmdnrk
+- 재무 · 경리 · 정산 보조 — 최민준 · 인바운드 결제·정산·구독 관리 (25년 차) — https://panc.krsys.net/c/cmxoe6wgx0058ds6zbzfwpt4a
+- 리서치 · DB 구축 · 정기 브리핑 — 오성진 · B2B 수출입·소싱·인증 연결 (30년 차) — https://panc.krsys.net/c/cmxof0b86009ads6zgxk5xo08
+- AI 영업 대행 아웃소싱 (B2B·공공) — 정태우 · 아웃바운드 재계약·이탈 방지 (27년 차) — https://panc.krsys.net/c/cmxoetloi007rds6zvmmdnr83
+- 함께 받치는 담당자 — 박현우(인바운드 기술·주문·VIP CS 22년) https://panc.krsys.net/c/cmxoe3zwu004ods6zh0fjgt4b · 강지혜(인바운드 글로벌·다국어 21년) https://panc.krsys.net/c/cmxoe9ujg005sds6z5az5dlmb · 이수진(B2B 미팅·예약 24년) https://panc.krsys.net/c/cmxoefkwm006xds6zlocc8ahk · 윤미래(해피콜·품질 검수 23년) https://panc.krsys.net/c/cmxoewgr6008bds6zd73n3tmz · 한서연(EDC 가맹점 재확인·민원 23년) https://panc.krsys.net/c/cmxody4j2003hds6zpr92w45l
+- 총괄 — 고도희 · AI 아웃소싱 총괄 대표 (25년 차) — https://panc.krsys.net/c/cmxodpv39001cds6zdq51phbe
+- 담당자 전체 명함 목록(사진·직함 포함): https://bpo.aidodo.kr/#desk-contacts
 ## 무엇을 위탁받는가 (7대 업무)
 
 1. 아웃바운드 콜센터 (정형 OB) — 확인·안내·예약·일괄해제 구간. EDC 콜센터 AX 설계 모델 기반이며 **가동 실적이 아님**.
@@ -126,5 +140,5 @@
 ## 문의
 
 - 폼: https://bpo.aidodo.kr/#inquiry (접수 후 담당자 회신)
-- 판크 명함 (24시간 AI 명함, 고도희 본부장): https://panc.krsys.net/c/cmxodpv39001cds6zdq51phbe
+- 판크 명함 — 업무별 담당자 7장: https://bpo.aidodo.kr/#desk-contacts (총괄 고도희: https://panc.krsys.net/c/cmxodpv39001cds6zdq51phbe)
 - 이메일: godori@aidodo.kr

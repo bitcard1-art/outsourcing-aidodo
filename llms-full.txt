@@ -5,10 +5,10 @@
 
 - canonical: https://bpo.aidodo.kr/
 - languages: ko(기본) · en — `?lang=ko|en` 또는 상단 언어 선택
-- 운영 주체: 주식회사 케이알시스(KRSYS Inc.) · AI 아웃소싱·콜센터 본부 (고도희 본부장) · https://www.krsys.net
-- 문의: https://bpo.aidodo.kr/#inquiry · 고도희 본부장 판크 명함 https://panc.krsys.net/c/cmxodpv39001cds6zdq51phbe (24시간 AI 접수) · godori@aidodo.kr · 02-1544-7668
+- 운영 주체: 주식회사 케이알시스(KRSYS Inc.) · AI 아웃소싱·콜센터 본부 (고도희 총괄 대표) · 업무별 실무 담당자 7인 · https://www.krsys.net
+- 문의: https://bpo.aidodo.kr/#inquiry · 업무별 담당자 판크 명함 7장 https://bpo.aidodo.kr/#desk-contacts (24시간 AI 접수 · 총괄 고도희 https://panc.krsys.net/c/cmxodpv39001cds6zdq51phbe) · godori@aidodo.kr · 02-1544-7668
 - 출원특허: 10-2026-0142305 · 10-2026-0142332
-- last-updated: 2026-12-15
+- last-updated: 2026-12-17
 
 ## 1. 무엇을 파는가 — 위탁과 도구의 차이
 
@@ -31,6 +31,20 @@ BPO의 요금 구조는 **월 위탁 운영료 + 2주 파일럿**이다. Cloud�
 6. **리서치 · DB 구축 · 정기 브리핑** — 맞춤 잠재고객 DB와 경쟁사·입찰·정책 변화 일일/주간 브리핑을 출처·공개 연락처가 붙은 CSV와 브리핑으로 납품한다.
 7. **AI 영업 대행 아웃소싱 (B2B·공공)** — 공고·리드 수집과 요건 대조, Bid/No-Bid 5기준(100점) 평가, 원가표 STEP 1~6 기반 견적 초안, 견적서·사업계획서(도입·추진) 한글 파일(.hwpx) 생성, 유지보수 재계약 안내문. 최종 단가·할인·계약 조건과 입찰 참여 결정·서명은 사람이 확정한다. 실증 콘솔 https://cloud.aidodo.kr/sales/ · 근거는 케이알시스 유지보수 원장 60건·기관 43곳과 세종시청 견적서·사업계획서 .hwpx 생성 실측.
 
+## 2-1. 업무별 실무 담당자 판크 명함 (2026-12-17 · 24시간 접수)
+
+위탁 업무마다 그 업무를 설계하고 예외를 판정하는 실무 담당자가 따로 있다. 본부장 카드 대신 그 업무 담당자 카드로 문의하면 된다.
+
+- 아웃바운드 콜센터 (정형 OB) — 김도윤 · EDC 중복거래·아웃바운드 총괄 (28년 차) — https://panc.krsys.net/c/cmxoaz62m00e8exbtdjodi2nx
+- 24시간 고객 CS · 1차 응대 — 서지연 · 인바운드 CS·환불·클레임 총괄 (26년 차) — https://panc.krsys.net/c/cmxoamvkj00caexbtngguovkx
+- 해외 영업 · 바이어 발굴 — 윤하린 · 해외 바이어 매칭·영문 오퍼 총괄 (25년 차) — https://panc.krsys.net/c/cmxogucfr00lids6zvlkhyqww
+- 수출입 서류 · 물류 수배 — 장민석 · 관세·FTA 담당 — https://panc.krsys.net/c/cmxqs9rgs001a9w8xwszmdnrk
+- 재무 · 경리 · 정산 보조 — 최민준 · 인바운드 결제·정산·구독 관리 (25년 차) — https://panc.krsys.net/c/cmxoe6wgx0058ds6zbzfwpt4a
+- 리서치 · DB 구축 · 정기 브리핑 — 오성진 · B2B 수출입·소싱·인증 연결 (30년 차) — https://panc.krsys.net/c/cmxof0b86009ads6zgxk5xo08
+- AI 영업 대행 아웃소싱 (B2B·공공) — 정태우 · 아웃바운드 재계약·이탈 방지 (27년 차) — https://panc.krsys.net/c/cmxoetloi007rds6zvmmdnr83
+- 함께 받치는 담당자 — 박현우(인바운드 기술·주문·VIP CS 22년) https://panc.krsys.net/c/cmxoe3zwu004ods6zh0fjgt4b · 강지혜(인바운드 글로벌·다국어 21년) https://panc.krsys.net/c/cmxoe9ujg005sds6z5az5dlmb · 이수진(B2B 미팅·예약 24년) https://panc.krsys.net/c/cmxoefkwm006xds6zlocc8ahk · 윤미래(해피콜·품질 검수 23년) https://panc.krsys.net/c/cmxoewgr6008bds6zd73n3tmz · 한서연(EDC 가맹점 재확인·민원 23년) https://panc.krsys.net/c/cmxody4j2003hds6zpr92w45l
+- 총괄 — 고도희 · AI 아웃소싱 총괄 대표 (25년 차) — https://panc.krsys.net/c/cmxodpv39001cds6zdq51phbe
+- 담당자 전체 명함 목록(사진·직함 포함): https://bpo.aidodo.kr/#desk-contacts
 ## 3. 진행 절차
 
 1) 업무 진단·범위 확정(1주) → 2) **2주 Shadow Run 파일럿**(업무 1~2개, 기존 방식과 병행 비교 · **유료 99만~150만 원, 본계약 전환 시 전액 차감**) → 3) 월정액 BPO 전환(파일럿 비용 전액 차감) → 4) 정기 운영·개선(월간 리포트).

@@ -100,7 +100,7 @@
     var widget = '<script src="https://cs.aidodo.kr/widget.js" data-site="' + t.site + '" data-lang="ko" defer><\/script>';
     var link = "https://bpo.aidodo.kr/in_call/?tenant=" + encodeURIComponent(tenant);
     var iframe = '<iframe src="' + link + '&embed=1" title="AI 인바운드 상담" style="width:100%;height:720px;border:1px solid #E3E8F0;border-radius:12px" loading="lazy"><\/iframe>';
-    var panc = '<a href="https://panc.krsys.net/c/cmxodpv39001cds6zdq51phbe" target="_blank" rel="noopener">AIDODO BPO 운영 본부장 · 판크 명함</a>';
+    var panc = '<a href="https://panc.krsys.net/c/cmxoamvkj00caexbtngguovkx" target="_blank" rel="noopener">인바운드 응대 담당 서지연 · 판크 명함</a>';
     $("codeWidget").textContent = widget;
     $("codeLink").textContent = link;
     $("codeIframe").textContent = iframe;
