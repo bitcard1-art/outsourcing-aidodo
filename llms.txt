@@ -3,7 +3,7 @@
 > 요약본입니다. 전체 안내는 https://bpo.aidodo.kr/llms-full.txt 를 보세요.
 > 반복 업무·콜센터·CS·해외영업을 통째로 위탁하는 케이알시스(KRSYS Inc.)의 AI 업무 아웃소싱(AI BPO) 서비스. 국내·해외 중소기업(Global & Korean SMEs)을 대상으로 한다. AX Cloud 엔진 위에서 AI가 24시간 실행하고, 예외·승인만 고객사 담당자에게 넘긴다.
 
-- 운영 주체: KRSYS Inc. (케이알시스) · AI 아웃소싱·콘솔 본부 (고도희 총괄 대표) · 업무별 실무 담당자 13인 + 08·09 전문 데스크 8석 · https://www.krsys.net
+- 운영 주체: KRSYS Inc. (케이알시스) · AI 아웃소싱·콜센터 본부 (고도희 총괄 대표) · 업무별 실무 담당자 13인 + 08·09 전문 데스크 8석 · https://www.krsys.net
 - 사이트: https://bpo.aidodo.kr/
 - 대상·권역: 전 세계 중소기업(Global & Korean SMEs, Worldwide). 영문·국문 24시간 접수, 해외 고객사 원격 온보딩, 통화: KRW·USD
 - 문의: 업무별 담당자 판크 명함 13장 + 전문 데스크 8석 https://bpo.aidodo.kr/#desk-contacts (24시간 AI 접수, 총괄 고도희 https://panc.krsys.net/c/cmxodpv39001cds6zdq51phbe) · godori@aidodo.kr
