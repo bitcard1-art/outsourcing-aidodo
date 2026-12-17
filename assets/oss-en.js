@@ -781,12 +781,14 @@ window.AX_EN = {
   pnS3P: "Hand the draft to Pickle and it files the task with a delegation token (bpo:submit). Price, contract and payment only leave after the principal approves.",
   pn3K: "🥒 PANC × Pickle — a three-line guide",
   pn3T1: "Ask PANC first",
-  pn3D1: "Curious about scope or cost — ask the desk's AI card first",
+  pn3D1: "Wondering about scope or fees? Ask the lead’s AI card on <a href=\"https://panc.krsys.net\" target=\"_blank\" rel=\"noopener noreferrer\">PANC (panc.krsys.net)</a> first.",
   pn3T2: "Pre-coordinate it",
   pn3D2: "Match the task, volume and material, then get a coordination draft",
   pn3T3: "Hand it to my Pickle",
   pn3D3: "Give the connection key once and Pickle files it for you (a person approves)",
   pn3F: "No Pickle? You can still apply with the general outsourcing inquiry form below.",
+
+  pkSheetLead: "Your Pickle (or another AI assistant) works this BPO desk on your account — intake of outsourcing work, progress checks and pre-coordination.",
 
   pnFormH: "Pre-coordination input",
   pnFormSub: "Pick the task and the volume; included volume, overflow and missing material are calculated on the spot into a draft.",

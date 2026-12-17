@@ -275,6 +275,12 @@ body.has-rail .site-header .nav-inner{height:68px;}
 }
 .pn3-l b{font-size:13.2px;font-weight:750;color:var(--navy);letter-spacing:-.01em;white-space:nowrap;}
 .pn3-d{font-size:12.8px;line-height:1.55;color:var(--muted);}
+.pn3-d a{
+  color:var(--navy);font-weight:700;text-decoration:underline;
+  text-decoration-color:rgba(176,131,68,.6);text-decoration-thickness:1px;text-underline-offset:2.5px;
+  transition:color .14s,text-decoration-color .14s;
+}
+.pn3-d a:hover{color:#8A6430;text-decoration-color:#8A6430;}
 .pn3-f{margin:9px 0 0;padding-top:9px;border-top:1px dashed var(--line);font-size:12.2px;line-height:1.55;color:var(--muted-2);}
 @media (max-width:760px){
   .pn3{padding:13px 15px 12px;margin-bottom:24px;}
