@@ -1776,11 +1776,16 @@ html[lang="en"] .nav-links a { font-size: 12.4px; padding: 8px 7px; letter-spaci
 <!-- 실시간 DB 수치 — api.aidodo.kr/v1/public/stats (KAMF·SHOWCASE·PRO 회원 증가분 포함) -->
 <script>
 (function () {
-  var fmt = function (n) { try { return Number(n).toLocaleString('ko-KR'); } catch (e) { return '–'; } };
+  var isEn = function () { return String(document.documentElement.getAttribute('lang') || 'ko').indexOf('en') === 0; };
+  var fmt = function (n) { try { return Number(n).toLocaleString(isEn() ? 'en-US' : 'ko-KR'); } catch (e) { return '–'; } };
+  var unit = function (kind) {
+    if (isEn()) return kind === 'buyers' ? ' companies' : (kind === 'stores' ? ' places' : ' companies');
+    return kind === 'buyers' ? '개사' : '곳';
+  };
   var stamp = function (iso) {
     try {
       var d = new Date(iso), p = function (x) { return String(x).padStart(2, '0'); };
-      return p(d.getMonth() + 1) + '-' + p(d.getDate()) + ' ' + p(d.getHours()) + ':' + p(d.getMinutes()) + ' 기준';
+      return p(d.getMonth() + 1) + '-' + p(d.getDate()) + ' ' + p(d.getHours()) + ':' + p(d.getMinutes()) + (isEn() ? ' as of' : ' 기준');
     } catch (e) { return ''; }
   };
   function apply() {
@@ -1790,9 +1795,9 @@ html[lang="en"] .nav-links a { font-size: 12.4px; padding: 8px 7px; letter-spaci
         if (!s || s.ok === false) return;
         var db = s.databases || {}, dir = s.directory || {};
         var kr = document.getElementById('statKr'), by = document.getElementById('statBuyers'), st = document.getElementById('statStores');
-        if (kr && db.kr_companies) { kr.textContent = fmt(db.kr_companies) + '곳'; kr.setAttribute('data-live', '1'); }
-        if (by && db.buyers) { by.textContent = fmt(db.buyers) + '개사'; by.setAttribute('data-live', '1'); }
-        if (st && dir.total) { st.textContent = fmt(dir.total) + '곳'; st.setAttribute('data-live', '1'); }
+        if (kr && db.kr_companies) { kr.textContent = fmt(db.kr_companies) + unit('companies'); kr.setAttribute('data-live', '1'); }
+        if (by && db.buyers) { by.textContent = fmt(db.buyers) + unit('buyers'); by.setAttribute('data-live', '1'); }
+        if (st && dir.total) { st.textContent = fmt(dir.total) + unit('stores'); st.setAttribute('data-live', '1'); }
         var when = stamp(s.updated_at || new Date().toISOString());
         ['stampKr', 'stampBuyers', 'stampStores'].forEach(function (id) {
           var el = document.getElementById(id); if (el) el.textContent = when;
