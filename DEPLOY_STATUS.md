@@ -1,5 +1,17 @@
 # 배포 상태 — AIDODO AI 아웃소싱 (AI BPO) · bpo.aidodo.kr
 
+## 2026-12-17 — 콘솔 서브페이지(/callcenter/ · /edc/) ☰ 레일 적용 + 콜센터 RSI 9단계 학습(미답변 결손·보강 등록)
+
+의장 지시(2026-12-17) — 메인에만 있던 전 화면 `☰` 접힘형 좌측 메뉴를 콘솔 서브페이지 두 곳에도 그대로 적용하고, `/callcenter/`에 백엔드 RSI 9단계(미답변 결손 조회 · 사람 보강 등록)를 연결. `work/b2b-aidodo-api`는 **읽기 전용**으로만 확인(수정 0) — `src/callcenterLearningApi.js`가 라이브에 이미 배포돼 있음을 확인하고 그 계약(`GET /v1/admin/callcenter/learning`, `GET …/respond`, `POST …/observe{kind:'script'}`)에 화면을 맞췄다.
+
+- **공용 레일(`assets/bpo-shell.css`·`.js`)** — `bpo-shell.css`는 이제 `index.html`·`callcenter/index.html`·`edc/index.html`이 함께 링크한다(주석의 "index 전용" 문구도 갱신). 추가 규칙 4개: `.nav-cta-end{margin-left:auto}`(상단 메뉴를 레일로 옮긴 뒤 CTA가 남은 자리를 채움), `.rail-a[aria-current="page"]`(지금 보고 있는 콘솔 표시 + 금색 점), `html.is-embed`에서 레일·베일·☰ 숨김(콘솔을 다른 화면에 끼워 넣을 때). 동작 JS는 메인의 `bpo-shell.js`를 **그대로** 쓴다(☰ 토글·✕·베일·ESC·메뉴 클릭 자동 닫힘·스크롤스파이).
+- **`/callcenter/`** — `body.has-rail`, 헤더는 ☰ · 로고 · `AI 아웃소싱` CTA만(상단 7개 메뉴는 레일로 이동). 레일 24항목: 이 콘솔(지표·콜 큐·웹 음성·**미답변·보강 학습**·DNC·상담원) · 9대 위탁 업무(`/#desk-01`~`09`) · 운영 콘솔(콜센터`aria-current=page`·인바운드·아웃바운드·**EDC**·업무 협의) · 구조·요금 · AIDODO 플랫폼 칩 · 위탁 문의 CTA. `<noscript>` 폴백 3단 메뉴 포함.
+- **`#learning` 섹션(신규)** — ① **미답변 결손 목록**: 유형별 `미해결 N건`·우선순위·관측/닫힘·마지막 관측·사유(답 없음/확신 낮음 등)·토큰 칩 + 행마다 `이 결손 보강`(유형·키워드를 폼에 채움). ② **보강 답변 등록**: 고객 질문(원문은 저장 안 함) · 유형(intent, 결손 목록 datalist) · 등록자(감사로그) · 키워드(쉼표 · 2개 이상 권장, `질문에서 키워드 뽑기`) · 보강 답변 · 다음 행동 → `POST /v1/admin/callcenter/learning/observe {kind:"script"}` → 목록 자동 갱신. ③ **응답 미리보기(전/후)**: `GET …/respond?text=`로 학습 전 답과 보강 적용 후 답을 나란히(쓰기 없음) — 등록 직후 자동으로 한 번 확인. ④ **지금 적용 중인 보강 스크립트**(적용/해결 횟수·등록자). 문구에 "승인선(환불·야간·DNC)은 바뀌지 않는다" 명시.
+- **관리자 인증** — 원장·보강은 관리자 전용이라 ① 저장된 브라우저 키(`localStorage aidodo.cc.adminKey`, `🔑 관리자 키`로 입력·`키 삭제`) ② aidodo 통합 로그인 관리자 쿠키(`credentials:include` + `cache:no-store`) 순으로 쓴다. **키가 없으면 원장을 부르지 않고** "관리자 연결이 필요합니다" 카드(키 입력 / 통합 로그인으로 시도)를 낸다 — 첫 방문에서 401이 콘솔에 남지 않게 하기 위함. 연결되면 키 입력칸은 자동으로 접힌다.
+- **`/edc/`** — 같은 방식으로 레일 25항목(이 콘솔: 지표·AI 상담원 6명·1,200건 배치·PPR 협의함·16분기 스크립트·보안·모의 상담 체험 샌드박스 + 9대 업무·운영 콘솔(`/edc/` `aria-current=page`)·구조·요금·플랫폼·CTA). EDC 화면 기능·JSON·스크립트는 그대로.
+- **기능 보존** — 메인 `index.html`은 **손대지 않았다**(diff 0). 콜센터의 KPI·큐·상세 승인/반려·웹 음성(Gemini TTS)·DNC/발신 가드·상담원 라우팅, EDC의 테넌트·6명 병렬·1,200건 배치·PPR 협의함·16분기 스크립트·보안 전부 유지.
+- **검증(로컬 `127.0.0.1:8124` + mock `:8819`/`:3140`, 라이브 `https://bpo.aidodo.kr`)** — Playwright: 1440×900 · 390×844 × 두 페이지 모두 기본 `left:-320px`·`visibility:hidden`·베일 숨김·`aria-expanded=false`, ☰ 클릭 → `left:0`·베일 표시·`aria-expanded=true`(폭 264/300), ✕·ESC·메뉴 클릭(`#kpi`) 모두 닫힘·앵커 착지, **가로 넘침 0px**(드로어 열림/닫힘 모두), **콘솔·페이지 오류 0건**, HTTP 4xx/5xx 0건. 학습 UI: 폼·미리보기·등록 버튼·상태 배지 표시, 로컬 mock에서 `이 결손 보강`→유형·키워드 채움→등록→`보강 스크립트` 목록 반영·미리보기 '학습 후' 답 교체까지 확인. 라이브에서는 저장된 관리자 키로 원장 연결(`연결됨 · 저장소 · 0행`, 결손 0·스크립트 0 — **현재 라이브 원장이 비어 있다**), CORS 프리플라이트(OPTIONS, `Origin: https://bpo.aidodo.kr`)가 `X-Admin-Key`를 허용함을 확인. **라이브 원장 쓰기는 하지 않았다**(검증은 mock에서만). 캡처 `downloads/bpo-subpages-cc-1440.png`·`downloads/bpo-subpages-edc-1440.png`(+ `bpo-sub-{cc,edc}-{1440x900,390x844}-{closed,open}.png`, `-learning.png`, `-registered.png`), 리포트 `downloads/bpo_subpages_qa_{local,live}.json`.
+
 ## 2026-12-17 — 좌측 레일 ☰ 접힘형 통일 (데스크톱 포함 기본 접힘)
 
 의장 지시(2026-12-17) — `bpo.aidodo.kr` 좌측 사이드메뉴(264px 고정 레일)를 **데스크톱에서도 기본 접힘**으로 두고, 헤더 좌상단 `☰` 로만 드로어를 열도록 바꿨다. `aidodo.kr`·`axc`·`b2b`·`cs` 와 같은 문법.
