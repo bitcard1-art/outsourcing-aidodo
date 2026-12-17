@@ -207,8 +207,24 @@
     };
   }
 
+  var checkedDocs = {};
+
+  function renderChecks(t) {
+    var box = document.getElementById("pnChecks");
+    if (!box) return;
+    var ko = t.docs.ko, en = t.docs.en;
+    var html = "";
+    for (var i = 0; i < ko.length; i++) {
+      var key = ko[i];
+      html += '<label><input type="checkbox" data-doc="' + esc(ko[i]) + '" data-doc-en="' + esc(en[i] || ko[i]) + '"' +
+        (checkedDocs[key] ? " checked" : "") + '><span>' + esc(lang() === "ko" ? ko[i] : (en[i] || ko[i])) + '</span></label>';
+    }
+    box.innerHTML = html;
+  }
+
   function renderBoard() {
     var t = current();
+    if (!document.querySelector("#pnChecks input")) renderChecks(t);
     var vol = Math.max(0, parseInt(volEl.value || "0", 10) || 0);
     var c = calc(t, vol);
 
@@ -274,11 +290,15 @@
     if (window.bpoPickleCopy) window.bpoPickleCopy(text, btn);
   }
 
-  taskSel.addEventListener("change", renderBoard);
+  taskSel.addEventListener("change", function () { renderChecks(current()); renderBoard(); });
   volEl.addEventListener("input", renderBoard);
   if (startEl) startEl.addEventListener("change", renderBoard);
   board.addEventListener("change", function (e) {
-    if (e.target && e.target.closest(".pn-checks")) renderBoard();
+    if (e.target && e.target.closest(".pn-checks")) {
+      var cb = e.target;
+      checkedDocs[cb.getAttribute("data-doc")] = cb.checked;
+      renderBoard();
+    }
   });
   var copyBtn = document.getElementById("pnCopy");
   if (copyBtn) copyBtn.addEventListener("click", function () { copyDraft(copyBtn); });
@@ -287,9 +307,10 @@
     if (window.bpoPickleOpen) window.bpoPickleOpen();
   });
 
-  document.addEventListener("bpo:lang", renderBoard);
-  var mo2 = new MutationObserver(renderBoard);
+  document.addEventListener("bpo:lang", function () { renderChecks(current()); renderBoard(); });
+  var mo2 = new MutationObserver(function () { renderChecks(current()); renderBoard(); });
   mo2.observe(document.documentElement, { attributes: true, attributeFilter: ["lang"] });
 
+  renderChecks(current());
   renderBoard();
 })();
