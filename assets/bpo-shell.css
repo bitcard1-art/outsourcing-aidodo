@@ -260,6 +260,30 @@ body.has-rail .site-header .nav-inner{height:68px;}
 }
 @media (max-width:900px){ .pn-board{grid-template-columns:1fr;} .pn-row2{grid-template-columns:1fr;} }
 
+/* ============ 판크 × 피클 3줄 사용 가이드 (사전 조율 바로 위) ============ */
+.pn3{
+  border:1px solid var(--line);border-left:3px solid var(--gold);border-radius:12px;
+  background:#fff;padding:14px 18px 13px;margin:0 0 30px;box-shadow:var(--shadow-sm);
+}
+.pn3-k{margin:0 0 9px;font-size:10.8px;font-weight:800;letter-spacing:.09em;color:var(--gold);}
+.pn3-l{display:grid;gap:6px;margin:0;padding:0;list-style:none;}
+.pn3-l li{display:grid;grid-template-columns:18px 146px minmax(0,1fr);align-items:baseline;gap:10px;}
+.pn3-n{
+  grid-column:1;align-self:center;width:18px;height:18px;border-radius:50%;
+  display:inline-flex;align-items:center;justify-content:center;
+  background:var(--gold-soft);color:var(--gold);font-size:10.6px;font-weight:800;line-height:1;
+}
+.pn3-l b{font-size:13.2px;font-weight:750;color:var(--navy);letter-spacing:-.01em;white-space:nowrap;}
+.pn3-d{font-size:12.8px;line-height:1.55;color:var(--muted);}
+.pn3-f{margin:9px 0 0;padding-top:9px;border-top:1px dashed var(--line);font-size:12.2px;line-height:1.55;color:var(--muted-2);}
+@media (max-width:760px){
+  .pn3{padding:13px 15px 12px;margin-bottom:24px;}
+  .pn3-l li{grid-template-columns:16px minmax(0,1fr);row-gap:1px;gap:7px;}
+  .pn3-n{width:16px;height:16px;font-size:10px;}
+  .pn3-l b{grid-column:2;font-size:12.8px;white-space:normal;}
+  .pn3-d{grid-column:2;font-size:12.2px;}
+}
+
 /* 총괄 카드 이름 옆 영문 표기 간격 */
 .staff-exec b span{margin-left:6px;font-size:9.6px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#64748B;}
 
