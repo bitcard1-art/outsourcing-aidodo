@@ -14,12 +14,88 @@
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <link rel="stylesheet" href="/assets/oss.css?v=20261217staff">
-<link rel="stylesheet" href="/edc/edc-live.css?v=2026121601">
+<link rel="stylesheet" href="/assets/bpo-shell.css?v=20261217crail">
+<link rel="stylesheet" href="/edc/edc-live.css?v=2026121702">
 </head>
-<body class="el-body">
+<body class="el-body has-rail">
+
+<!-- 좌측 레일 — 메인(bpo.aidodo.kr)과 같은 ☰ 접힘형. 이 콘솔 안 이동 + 9대 업무·다른 콘솔로 바로 간다. -->
+<aside class="bpo-rail" id="bpoRail" aria-label="AI BPO 메뉴 · AI BPO menu">
+  <div class="rail-top">
+    <a class="rail-brand" href="/" aria-label="AIDODO AI 아웃소싱 — 홈">
+      <svg class="brand-mark" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="13" fill="#0F172A"/><path d="M18 45 32 18l14 27" stroke="#fff" stroke-width="4.2" fill="none"/><rect x="42" y="43" width="8" height="8" fill="#B08344"/></svg>
+      <span><b>AIDODO</b><i>AI Outsourcing · BPO</i></span>
+    </a>
+    <button class="rail-x" type="button" data-rail-close aria-label="닫기 · Close">✕</button>
+  </div>
+  <nav class="rail-nav">
+    <div class="rail-grp">
+      <p class="rail-h">이 콘솔<i>EDC console</i></p>
+      <a class="rail-a" href="#kpi"><span>오늘의 지표</span><i>KPIs</i></a>
+      <a class="rail-a" href="#agents"><span>AI 상담원 6명</span><i>Agents</i></a>
+      <a class="rail-a" href="#batch"><span>1,200건 배치</span><i>Batch</i></a>
+      <a class="rail-a" href="#ppr"><span>PPR 협의함</span><i>Approvals</i></a>
+      <a class="rail-a" href="#script"><span>16분기 스크립트</span><i>Script</i></a>
+      <a class="rail-a" href="#security"><span>보안</span><i>Security</i></a>
+      <a class="rail-a" href="/edc/sandbox/"><span>모의 상담 체험</span><i>Sandbox</i></a>
+    </div>
+    <div class="rail-grp">
+      <p class="rail-h">9대 위탁 업무<i>Nine desks</i></p>
+      <a class="rail-a" href="/#desk-01"><b>01</b><span>아웃바운드 콜센터</span><i>Outbound</i></a>
+      <a class="rail-a" href="/#desk-02"><b>02</b><span>24시간 고객 CS</span><i>24h CS</i></a>
+      <a class="rail-a" href="/#desk-03"><b>03</b><span>해외 영업·바이어</span><i>Global sales</i></a>
+      <a class="rail-a" href="/#desk-04"><b>04</b><span>수출입 서류·물류</span><i>Trade docs</i></a>
+      <a class="rail-a" href="/#desk-05"><b>05</b><span>재무·경리·정산</span><i>Finance</i></a>
+      <a class="rail-a" href="/#desk-06"><b>06</b><span>리서치·DB·브리핑</span><i>Research</i></a>
+      <a class="rail-a" href="/#desk-07"><b>07</b><span>AI 영업 대행</span><i>Sales BPO</i></a>
+      <a class="rail-a" href="/#desk-08"><b>08</b><span>수출입 규제·인증</span><i>Regulatory</i></a>
+      <a class="rail-a" href="/#desk-09"><b>09</b><span>해외 공공조달·입찰</span><i>Procurement</i></a>
+    </div>
+    <div class="rail-grp">
+      <p class="rail-h">운영 콘솔<i>Consoles</i></p>
+      <a class="rail-a" href="/callcenter/"><span>콜센터 콘솔</span><i>Queue · DNC</i></a>
+      <a class="rail-a" href="/in_call/"><span>인바운드 콘솔</span><i>in_call</i></a>
+      <a class="rail-a" href="/out_call/"><span>아웃바운드 콘솔</span><i>out_call</i></a>
+      <a class="rail-a" href="/edc/" aria-current="page"><span>EDC AI 콘솔</span><i>edc</i></a>
+      <a class="rail-a" href="/consult/"><span>업무 협의·견적</span><i>Consult</i></a>
+    </div>
+    <div class="rail-grp">
+      <p class="rail-h">구조 · 요금<i>How · pricing</i></p>
+      <a class="rail-a" href="/#compare"><span>무엇을 사는가</span><i>What you buy</i></a>
+      <a class="rail-a" href="/#price"><span>요금 구조</span><i>Rates</i></a>
+      <a class="rail-a" href="/#tracks"><span>해외영업 계약 트랙</span><i>Tracks</i></a>
+      <a class="rail-a" href="/#desk-contacts"><span>업무별 담당자</span><i>Contacts</i></a>
+    </div>
+    <div class="rail-grp">
+      <p class="rail-h">AIDODO 플랫폼<i>Platforms</i></p>
+      <div class="rail-plat">
+        <span class="rail-plat-k">AI 운영·거래<i>Ops &amp; trade</i></span>
+        <span class="rail-plat-l"><a href="https://cloud.aidodo.kr/">AX Cloud</a><a href="https://b2b.aidodo.kr/">B2B</a><a href="https://pay.aidodo.kr/">Pay</a><a href="https://cs.aidodo.kr/">CS</a></span>
+      </div>
+      <div class="rail-plat">
+        <span class="rail-plat-k">매장·검색·기록<i>Places · records</i></span>
+        <span class="rail-plat-l"><a href="https://kamf.aidodo.kr/">KAMF</a><a href="https://geo.aidodo.kr/">GEO</a><a href="https://pro.aidodo.kr/">PRO</a><a href="https://showcase.aidodo.kr/">Showcase</a></span>
+      </div>
+    </div>
+    <a class="rail-cta" href="/#inquiry"><span>위탁 문의<i>Send an inquiry</i></span><b aria-hidden="true">→</b></a>
+  </nav>
+</aside>
+<div class="rail-veil" id="railVeil" data-rail-close hidden></div>
+<noscript><style>
+  .bpo-rail{position:static;left:0;width:auto;visibility:visible;box-shadow:none;border-right:0;border-bottom:1px solid var(--line);overflow:visible;}
+  .bpo-rail .rail-top{position:static;}
+  .bpo-rail .rail-nav{display:block;columns:3;column-gap:22px;padding:12px 18px 12px;}
+  .bpo-rail .rail-grp{margin:0 0 12px;break-inside:avoid;}
+  .bpo-rail .rail-cta{margin-top:0;break-inside:avoid;}
+  .rail-x,.rail-toggle,.rail-veil{display:none !important;}
+  @media (max-width:760px){ .bpo-rail .rail-nav{columns:1;} }
+</style></noscript>
 
 <header class="site-header">
   <div class="nav-inner">
+    <button class="rail-toggle" type="button" data-rail-open aria-controls="bpoRail" aria-expanded="false" aria-label="메뉴 열기 · Open menu">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+    </button>
     <a class="brand" href="/" aria-label="AIDODO AI 아웃소싱 — 홈">
       <svg class="brand-mark" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="13" fill="#0F172A"/><path d="M18 45 32 18l14 27" stroke="#fff" stroke-width="4.2" fill="none"/><rect x="42" y="43" width="8" height="8" fill="#B08344"/></svg>
       <span class="brand-txt">
@@ -27,15 +103,7 @@
         <span class="brand-sub">KRSYS Inc. · EDC Demo Console</span>
       </span>
     </a>
-    <nav class="nav-links" aria-label="콘솔 메뉴">
-      <a href="#kpi">지표</a>
-      <a href="#agents">AI 상담원 6명</a>
-      <a href="#batch">1,200건 배치</a>
-      <a href="#ppr">PPR 협의함</a>
-      <a href="#script">16분기 스크립트</a>
-      <a href="#security">보안</a>
-    </nav>
-    <a class="btn btn-outline btn-sm nav-cta" href="/">AI 아웃소싱</a>
+    <a class="btn btn-outline btn-sm nav-cta nav-cta-end" href="/">AI 아웃소싱</a>
   </div>
 </header>
 
@@ -303,7 +371,8 @@
   </div>
 </footer>
 
-<script src="/edc/edc-live.js?v=2026121601"></script>
+<script src="/assets/bpo-shell.js?v=20261217crail" defer></script>
+<script src="/edc/edc-live.js?v=2026121702"></script>
 <script src="https://cs.aidodo.kr/widget.js" data-site="bpo" defer></script>
 </body>
 </html>

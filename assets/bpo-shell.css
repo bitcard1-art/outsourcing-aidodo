@@ -1,6 +1,6 @@
-/* AIDODO AI 아웃소싱 (bpo.aidodo.kr) — 좌측 테마 레일 · 🥒 피클 연동 · 판크 × 피클 사전 조율
+/* AIDODO AI 아웃소싱 (bpo.aidodo.kr) — 좌측 레일 · 콘솔 서브페이지(☰ 드로어) · 판크 × 피클 사전 조율
    2026-12-17. b2b.aidodo.kr 과 같은 문법(레일 + 단순 헤더 + 피클 시트)을 BPO 에 맞춘 파일.
-   index.html 에서만 링크한다(콘솔 페이지는 기존 헤더 유지). */
+   index.html · callcenter/index.html · edc/index.html 에서 링크한다(콘솔도 같은 레일·☰ 를 쓴다, 2026-12-17). */
 
 /* ============ 좌측 레일 ============ */
 /* 기본은 접힘 — 데스크톱에서도 레일은 화면 밖에 두고 ☰ 로만 연다(2026-12-17).
@@ -54,6 +54,10 @@ body.rail-open{overflow:hidden;}
 .rail-a:hover > i{color:var(--muted-2);}
 .rail-a[aria-current="true"]{background:#EEF3FB;color:var(--navy);font-weight:800;}
 .rail-a[aria-current="true"] > i{color:var(--accent);}
+/* 지금 보고 있는 콘솔 — 메인에서 §앵커로 표시되는 항목과 같은 톤, 오른쪽에 점 하나 */
+.rail-a[aria-current="page"]{background:#EEF3FB;color:var(--navy);font-weight:800;}
+.rail-a[aria-current="page"] > i{color:var(--accent);}
+.rail-a[aria-current="page"]::after{content:"";margin-left:auto;align-self:center;width:5px;height:5px;border-radius:50%;background:var(--gold);flex:0 0 auto;}
 .rail-a.rail-a--pickle{background:#F2F9F2;border:1px solid #CFE3D0;color:#14532D;}
 .rail-a.rail-a--pickle:hover{background:#E9F6EA;border-color:#22A447;}
 .rail-a.rail-a--pickle > i{color:#4B7A57;}
@@ -107,6 +111,12 @@ body.rail-open #aidodoAccount{display:none;}
 .pickle-btn .pickle-l{display:inline-flex;align-items:baseline;gap:4px;}
 .pickle-btn .pickle-l i{font-style:normal;font-size:9.6px;font-weight:700;color:#4B7A57;letter-spacing:.04em;text-transform:uppercase;}
 body.has-rail .site-header .nav-inner{height:68px;}
+/* 콘솔 서브페이지(/callcenter/ · /edc/) — 상단 메뉴를 레일로 옮겼으므로 오른쪽 CTA 가 남은 자리를 채운다 */
+body.has-rail .site-header .nav-cta-end{margin-left:auto;}
+/* 임베드(?embed=1)에서는 헤더와 함께 레일도 감춘다 — 다른 콘솔 안에 끼워 넣는 화면 */
+html.is-embed .bpo-rail,
+html.is-embed .rail-veil,
+html.is-embed .rail-toggle{display:none !important;}
 
 /* 모바일 헤더 — ☰ + 로고 + 🥒 + 🌐 + 계정만 남기고 CTA 는 레일 안으로 넘긴다 */
 @media (max-width:1119px){

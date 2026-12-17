@@ -14,12 +14,87 @@
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <link rel="stylesheet" href="/assets/oss.css?v=20261217staff">
-<link rel="stylesheet" href="/callcenter/callcenter.css?v=20261215a">
+<link rel="stylesheet" href="/assets/bpo-shell.css?v=20261217crail">
+<link rel="stylesheet" href="/callcenter/callcenter.css?v=20261217learn">
 </head>
-<body class="cc-body">
+<body class="cc-body has-rail">
+
+<!-- 좌측 레일 — 메인(bpo.aidodo.kr)과 같은 ☰ 접힘형. 이 콘솔 안 이동 + 9대 업무·다른 콘솔로 바로 간다. -->
+<aside class="bpo-rail" id="bpoRail" aria-label="AI BPO 메뉴 · AI BPO menu">
+  <div class="rail-top">
+    <a class="rail-brand" href="/" aria-label="AIDODO AI 아웃소싱 — 홈">
+      <svg class="brand-mark" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="13" fill="#0F172A"/><path d="M18 45 32 18l14 27" stroke="#fff" stroke-width="4.2" fill="none"/><rect x="42" y="43" width="8" height="8" fill="#B08344"/></svg>
+      <span><b>AIDODO</b><i>AI Outsourcing · BPO</i></span>
+    </a>
+    <button class="rail-x" type="button" data-rail-close aria-label="닫기 · Close">✕</button>
+  </div>
+  <nav class="rail-nav">
+    <div class="rail-grp">
+      <p class="rail-h">이 콘솔<i>Call centre console</i></p>
+      <a class="rail-a" href="#kpi"><span>오늘의 지표</span><i>KPIs</i></a>
+      <a class="rail-a" href="#queue"><span>콜 큐</span><i>Queue</i></a>
+      <a class="rail-a" href="#voice"><span>웹 음성</span><i>Voice</i></a>
+      <a class="rail-a" href="#learning"><span>미답변·보강 학습</span><i>Learning</i></a>
+      <a class="rail-a" href="#dnc"><span>DNC·발신 가드</span><i>DNC</i></a>
+      <a class="rail-a" href="#agents"><span>상담원</span><i>Agents</i></a>
+    </div>
+    <div class="rail-grp">
+      <p class="rail-h">9대 위탁 업무<i>Nine desks</i></p>
+      <a class="rail-a" href="/#desk-01"><b>01</b><span>아웃바운드 콜센터</span><i>Outbound</i></a>
+      <a class="rail-a" href="/#desk-02"><b>02</b><span>24시간 고객 CS</span><i>24h CS</i></a>
+      <a class="rail-a" href="/#desk-03"><b>03</b><span>해외 영업·바이어</span><i>Global sales</i></a>
+      <a class="rail-a" href="/#desk-04"><b>04</b><span>수출입 서류·물류</span><i>Trade docs</i></a>
+      <a class="rail-a" href="/#desk-05"><b>05</b><span>재무·경리·정산</span><i>Finance</i></a>
+      <a class="rail-a" href="/#desk-06"><b>06</b><span>리서치·DB·브리핑</span><i>Research</i></a>
+      <a class="rail-a" href="/#desk-07"><b>07</b><span>AI 영업 대행</span><i>Sales BPO</i></a>
+      <a class="rail-a" href="/#desk-08"><b>08</b><span>수출입 규제·인증</span><i>Regulatory</i></a>
+      <a class="rail-a" href="/#desk-09"><b>09</b><span>해외 공공조달·입찰</span><i>Procurement</i></a>
+    </div>
+    <div class="rail-grp">
+      <p class="rail-h">운영 콘솔<i>Consoles</i></p>
+      <a class="rail-a" href="/callcenter/" aria-current="page"><span>콜센터 콘솔</span><i>Queue · DNC</i></a>
+      <a class="rail-a" href="/in_call/"><span>인바운드 콘솔</span><i>in_call</i></a>
+      <a class="rail-a" href="/out_call/"><span>아웃바운드 콘솔</span><i>out_call</i></a>
+      <a class="rail-a" href="/edc/"><span>EDC AI 콘솔</span><i>edc</i></a>
+      <a class="rail-a" href="/consult/"><span>업무 협의·견적</span><i>Consult</i></a>
+    </div>
+    <div class="rail-grp">
+      <p class="rail-h">구조 · 요금<i>How · pricing</i></p>
+      <a class="rail-a" href="/#compare"><span>무엇을 사는가</span><i>What you buy</i></a>
+      <a class="rail-a" href="/#price"><span>요금 구조</span><i>Rates</i></a>
+      <a class="rail-a" href="/#tracks"><span>해외영업 계약 트랙</span><i>Tracks</i></a>
+      <a class="rail-a" href="/#desk-contacts"><span>업무별 담당자</span><i>Contacts</i></a>
+    </div>
+    <div class="rail-grp">
+      <p class="rail-h">AIDODO 플랫폼<i>Platforms</i></p>
+      <div class="rail-plat">
+        <span class="rail-plat-k">AI 운영·거래<i>Ops &amp; trade</i></span>
+        <span class="rail-plat-l"><a href="https://cloud.aidodo.kr/">AX Cloud</a><a href="https://b2b.aidodo.kr/">B2B</a><a href="https://pay.aidodo.kr/">Pay</a><a href="https://cs.aidodo.kr/">CS</a></span>
+      </div>
+      <div class="rail-plat">
+        <span class="rail-plat-k">매장·검색·기록<i>Places · records</i></span>
+        <span class="rail-plat-l"><a href="https://kamf.aidodo.kr/">KAMF</a><a href="https://geo.aidodo.kr/">GEO</a><a href="https://pro.aidodo.kr/">PRO</a><a href="https://showcase.aidodo.kr/">Showcase</a></span>
+      </div>
+    </div>
+    <a class="rail-cta" href="/#inquiry"><span>위탁 문의<i>Send an inquiry</i></span><b aria-hidden="true">→</b></a>
+  </nav>
+</aside>
+<div class="rail-veil" id="railVeil" data-rail-close hidden></div>
+<noscript><style>
+  .bpo-rail{position:static;left:0;width:auto;visibility:visible;box-shadow:none;border-right:0;border-bottom:1px solid var(--line);overflow:visible;}
+  .bpo-rail .rail-top{position:static;}
+  .bpo-rail .rail-nav{display:block;columns:3;column-gap:22px;padding:12px 18px 12px;}
+  .bpo-rail .rail-grp{margin:0 0 12px;break-inside:avoid;}
+  .bpo-rail .rail-cta{margin-top:0;break-inside:avoid;}
+  .rail-x,.rail-toggle,.rail-veil{display:none !important;}
+  @media (max-width:760px){ .bpo-rail .rail-nav{columns:1;} }
+</style></noscript>
 
 <header class="site-header">
   <div class="nav-inner">
+    <button class="rail-toggle" type="button" data-rail-open aria-controls="bpoRail" aria-expanded="false" aria-label="메뉴 열기 · Open menu">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+    </button>
     <a class="brand" href="/" aria-label="AIDODO AI 아웃소싱 — 홈">
       <svg class="brand-mark" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="13" fill="#0F172A"/><path d="M18 45 32 18l14 27" stroke="#fff" stroke-width="4.2" fill="none"/><rect x="42" y="43" width="8" height="8" fill="#B08344"/></svg>
       <span class="brand-txt">
@@ -27,16 +102,7 @@
         <span class="brand-sub">KRSYS Inc. · AI CALL CENTER</span>
       </span>
     </a>
-    <nav class="nav-links" aria-label="콘솔 메뉴">
-      <a href="#kpi">지표</a>
-      <a href="#queue">콜 큐</a>
-      <a href="#voice">웹 음성</a>
-      <a href="#dnc">DNC·발신 가드</a>
-      <a href="#agents">상담원</a>
-      <a href="/in_call/?tenant=krsys">인바운드 콘솔</a>
-      <a href="/out_call/?tenant=krsys">아웃바운드 콘솔</a>
-    </nav>
-    <a class="btn btn-outline btn-sm nav-cta" href="/">AI 아웃소싱</a>
+    <a class="btn btn-outline btn-sm nav-cta nav-cta-end" href="/">AI 아웃소싱</a>
   </div>
 </header>
 
@@ -222,6 +288,87 @@
   </div>
 </section>
 
+<!-- ======================= LEARNING (RSI 9단계) ======================= -->
+<section class="sec" id="learning">
+  <div class="container">
+    <div class="cc-sec-head">
+      <div>
+        <span class="kicker">AI 응대 학습 · RSI 9단계</span>
+        <h2 class="sec-h">AI가 못 답한 질문을,<br>사람이 한 번만 보강합니다</h2>
+      </div>
+      <div class="ln-conn">
+        <span class="ln-state" id="lnPill" data-state="idle"><b>학습 원장</b> 확인 중…</span>
+        <button class="btn btn-outline btn-sm" id="lnRefresh" type="button">↻ 원장 새로고침</button>
+        <button class="btn btn-outline btn-sm" id="lnKeyBtn" type="button" aria-expanded="false" aria-controls="lnKeyForm">🔑 관리자 키</button>
+      </div>
+    </div>
+    <p class="ln-lead">통화에서 AI가 답하지 못한 질문은 <b>문장이 아니라 토큰(2자 이상 단어)으로만</b> 원장에 쌓입니다. 사람이 보강 답을 한 번 넣으면 다음 통화부터 같은 질문에 그 답이 우선 적용되고, 같은 유형의 열린 결손은 닫힙니다. <b>승인선(환불·야간·DNC)은 바뀌지 않습니다.</b></p>
+
+    <form class="ln-key" id="lnKeyForm" hidden autocomplete="off">
+      <label class="fld"><span>관리자 키 (X-Admin-Key · 이 브라우저에만 저장)</span>
+        <input type="password" id="lnKey" placeholder="platform admin key" autocomplete="off" spellcheck="false">
+      </label>
+      <button class="btn btn-primary btn-sm" type="submit">연결</button>
+      <button class="btn btn-outline btn-sm" type="button" id="lnKeyForget">키 삭제</button>
+      <p class="cc-mini" id="lnKeyMsg">aidodo 통합 로그인(관리자) 세션이 있으면 키 없이도 열립니다. 원장 조회·보강 기록은 관리자만 가능합니다.</p>
+    </form>
+
+    <div class="cc-learn">
+      <div class="card ln-gaps">
+        <div class="ln-card-h">
+          <h3 class="card-h">미답변 결손 <span class="ln-count" id="lnOpenGaps">–</span></h3>
+          <span class="ln-meta" id="lnGapMeta">불러오는 중…</span>
+        </div>
+        <ul class="ln-gap-list" id="lnGapList"><li class="cc-empty">불러오는 중…</li></ul>
+        <p class="cc-mini">행의 <b>이 결손 보강</b>을 누르면 오른쪽 등록 폼에 유형·키워드가 채워집니다. 우선순위는 반복·최근 결손일수록 높습니다.</p>
+      </div>
+
+      <div class="card ln-form">
+        <h3 class="card-h">보강 답변 등록</h3>
+        <form id="lnForm" autocomplete="off">
+          <label class="fld"><span>고객 질문 (원문은 저장하지 않고 키워드만 남깁니다)</span>
+            <input type="text" id="lnQ" maxlength="200" placeholder="예: 카드 결제가 두 번 됐는데 언제 환불되나요?">
+          </label>
+          <div class="row2">
+            <label class="fld"><span>유형(intent)</span>
+              <input type="text" id="lnIntent" maxlength="40" list="lnIntents" placeholder="비우면 ‘일반 문의’">
+              <datalist id="lnIntents"></datalist>
+            </label>
+            <label class="fld"><span>등록자 (감사로그에 남습니다)</span>
+              <input type="text" id="lnBy" maxlength="40" placeholder="예: 서지연">
+            </label>
+          </div>
+          <label class="fld"><span>키워드 (쉼표 구분 · 2개 이상 권장)</span>
+            <input type="text" id="lnKw" maxlength="160" placeholder="예: 환불, 중복결제">
+          </label>
+          <button class="ln-mini-btn" type="button" id="lnKwAuto">질문에서 키워드 뽑기</button>
+          <label class="fld"><span>보강 답변 (고객에게 그대로 읽힐 문장)</span>
+            <textarea id="lnA" rows="3" maxlength="600" placeholder="예: 중복 결제는 카드사 취소 접수 후 영업일 기준 3~5일 안에 자동 취소됩니다."></textarea>
+          </label>
+          <label class="fld"><span>다음 행동 (선택)</span>
+            <input type="text" id="lnNext" maxlength="120" placeholder="예: 5일 이후 미취소 시 담당자 이관">
+          </label>
+          <div class="ln-acts">
+            <button class="btn btn-primary btn-sm" type="submit" id="lnSubmit">보강 답변 등록</button>
+            <button class="btn btn-outline btn-sm" type="button" id="lnPreviewBtn">응답 미리보기 (전/후)</button>
+          </div>
+          <p class="cc-mini" id="lnMsg" role="status"></p>
+        </form>
+        <div class="ln-preview" id="lnPreviewBox" hidden></div>
+      </div>
+    </div>
+
+    <div class="card ln-scripts">
+      <div class="ln-card-h">
+        <h3 class="card-h">지금 적용 중인 보강 스크립트</h3>
+        <span class="ln-meta" id="lnScriptMeta">–</span>
+      </div>
+      <ul class="ln-script-list" id="lnScriptList"><li class="cc-empty">불러오는 중…</li></ul>
+      <p class="cc-mini">“적용/해결”은 이 스크립트가 실제 통화에서 쓰인 횟수와 그중 1차 해결된 횟수입니다. 지우지 않고 내리는 기능(비활성)은 관리자 API에서만 합니다.</p>
+    </div>
+  </div>
+</section>
+
 <!-- ======================= DNC ======================= -->
 <section class="sec soft" id="dnc">
   <div class="container">
@@ -294,6 +441,7 @@
   </div>
 </footer>
 
-<script src="/callcenter/callcenter.js?v=20261215a" defer></script>
+<script src="/assets/bpo-shell.js?v=20261217crail" defer></script>
+<script src="/callcenter/callcenter.js?v=20261217learn" defer></script>
 </body>
 </html>
