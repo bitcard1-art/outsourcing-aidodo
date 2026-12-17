@@ -669,6 +669,7 @@ window.AX_EN = {
   dcRegH: "Supporting working leads",
   dcExecRole: "Managing Director, AI Outsourcing (25 yrs) — overall coordination and approval line",
   dcGo: "Open the PANC card ↗",
+  dcFine: "The working leads on this page are AIDODO's AI personas; their photographs are AI-generated images of people who do not exist. Contracts, payments and legal matters are approved by the chair.",
   dc1k: "① Outbound contact centre", dc1r: "EDC duplicate-review &amp; outbound lead (28 yrs)",
   dc2k: "② 24/7 customer CS", dc2r: "Inbound CS, refunds &amp; claims lead (26 yrs)",
   dc3k: "③ Global sales &amp; buyers", dc3r: "Global buyer matching &amp; English offers (25 yrs)",
