@@ -728,7 +728,7 @@ table.tbl.pilot-tbl td{font-variant-numeric:tabular-nums;}
 .staff-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(224px,1fr));gap:16px;}
 .staff-card{display:flex;flex-direction:column;background:#fff;border:1px solid #E2E8F0;border-radius:16px;overflow:hidden;text-decoration:none;color:inherit;box-shadow:0 14px 34px -30px rgba(15,23,42,.45);transition:border-color .18s ease, box-shadow .18s ease, transform .18s ease;}
 .staff-card:hover{border-color:#C6D1E0;box-shadow:0 24px 44px -30px rgba(15,23,42,.42);transform:translateY(-1px);}
-.staff-card-photo{display:block;width:100%;aspect-ratio:3/4;object-fit:cover;background:#EEF2F7;}
+.staff-card-photo{display:block;width:100%;height:auto;aspect-ratio:3/4;object-fit:cover;background:#EEF2F7;}
 .staff-card-body{display:flex;flex-direction:column;gap:3px;padding:13px 15px 14px;flex:1;}
 .staff-card-kicker{font-size:10.2px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:#B08344;}
 .staff-card-name{font-size:16.5px;font-weight:800;letter-spacing:-.02em;color:#0F172A;line-height:1.2;}
