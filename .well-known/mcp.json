@@ -2,9 +2,9 @@
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "kr.aidodo/aidodo-mcp",
   "title": "AIDODO AI 아웃소싱 (AI BPO) — AI 업무 위탁 (공용 서버 도도 · Dodo)",
-  "description": "AIDODO AI Outsourcing (AI BPO, bpo.aidodo.kr) is KRSYS Inc.'s AI business outsourcing for Korean and global SMEs: 24/7 CS, scripted outbound call center, global sales and buyer discovery, trade documents and freight comparison, finance/settlement support, research and DB, AI sales agency, a regulatory & certification desk and an overseas public-procurement desk. It uses the single AIDODO MCP server at https://api.aidodo.kr/mcp: aidodo_list_services (platform bpo), aidodo_get_requirements (target bpo), aidodo_submit_request (platform bpo), bpo_submit_task (delegation token, scope bpo:submit) and aidodo_check_status. 29 tools in total. Payments, transfers, contract signing, statutory filing and final pricing stay with the customer's staff. Not a general-purpose AI chatbot.",
-  "description_ko": "bpo.aidodo.kr은 케이알시스의 AI 업무 아웃소싱(AI BPO)입니다. 공용 MCP 서버 https://api.aidodo.kr/mcp(도도)의 aidodo_list_services·aidodo_get_requirements·aidodo_submit_request(target/platform: bpo)·bpo_submit_task(위임 토큰 bpo:submit)·aidodo_check_status로 위탁 범위 조회·문의 접수를 합니다. 전체 29개 도구. 결제·계약·법정 신고·최종 가격은 사람이 확정합니다.",
-  "version": "1.7.0",
+  "description": "AIDODO AI Outsourcing (AI BPO, bpo.aidodo.kr) is KRSYS Inc.'s AI business outsourcing for Korean and global SMEs: 24/7 CS, scripted outbound call center, global sales and buyer discovery, trade documents and freight comparison, finance/settlement support, research and DB, AI sales agency, a regulatory & certification desk and an overseas public-procurement desk. It uses the single AIDODO MCP server at https://api.aidodo.kr/mcp: aidodo_list_services (platform bpo), aidodo_get_requirements (target bpo), aidodo_submit_request (platform bpo), bpo_submit_task (delegation token, scope bpo:submit) and aidodo_check_status. 34 tools in total. Payments, transfers, contract signing, statutory filing and final pricing stay with the customer's staff. Not a general-purpose AI chatbot.",
+  "description_ko": "bpo.aidodo.kr은 케이알시스의 AI 업무 아웃소싱(AI BPO)입니다. 공용 MCP 서버 https://api.aidodo.kr/mcp(도도)의 aidodo_list_services·aidodo_get_requirements·aidodo_submit_request(target/platform: bpo)·bpo_submit_task(위임 토큰 bpo:submit)·aidodo_check_status로 위탁 범위 조회·문의 접수를 합니다. 전체 34개 도구. 결제·계약·법정 신고·최종 가격은 사람이 확정합니다.",
+  "version": "1.8.0",
   "protocolVersion": "2025-06-18",
   "supportedProtocolVersions": [
     "2025-06-18",
@@ -43,7 +43,7 @@
     "role_en": "AI business outsourcing (AI BPO) — call center, CS, global sales, trade documents, finance/settlement and research; outsourcing scope lookup and inquiry intake."
   },
   "tools": {
-    "count": 29,
+    "count": 34,
     "countVerifiedAt": "2026-12-18",
     "site_relevant": [
       "aidodo_list_services",
@@ -82,8 +82,15 @@
       "g2b_notices_search",
       "aidodo_db_overview",
       "b2b_upload_document",
-      "b2b_list_documents"
-    ]
+      "b2b_list_documents",
+      "panc_card_lookup",
+      "panc_consult",
+      "panc_pre_negotiate",
+      "panc_meeting_request",
+      "panc_check_status"
+    ],
+    "readOnly": 19,
+    "write": 15
   },
   "authentication": {
     "required": false,
@@ -105,11 +112,17 @@
       "trade_compliance_check",
       "trade_verify_entity",
       "g2b_notices_search",
-      "aidodo_db_overview"
+      "aidodo_db_overview",
+      "panc_card_lookup",
+      "panc_consult",
+      "panc_pre_negotiate",
+      "panc_meeting_request",
+      "panc_check_status"
     ],
     "guest_tools": [
       "b2b_request_quote",
-      "b2b_pre_negotiate"
+      "b2b_pre_negotiate",
+      "panc_pre_negotiate"
     ],
     "case_key_tools": [
       "b2b_upload_document",
@@ -147,9 +160,10 @@
   "instructions": "Read-only tools need no token unless noted. Intake tools file an inquiry only: price, lead time, booking confirmation, contract and payment are confirmed by a human reply. Never promise price, lead time, booking confirmation, contract, AI ranking or revenue. Money, legal and contract matters need human PPR approval; this server never pays, signs, sends email, deletes or publishes.",
   "registry": {
     "id": "kr.aidodo/aidodo-mcp",
-    "url": "https://registry.modelcontextprotocol.io/?q=kr.aidodo"
+    "url": "https://registry.modelcontextprotocol.io/?q=kr.aidodo",
+    "note": "Official MCP Registry latest is None (published 2026-12-18); the live server is 1.8.0 with 34 tools (23 no-token = 19 public incl. 5 PANC + 2 guest + 2 case-key, 10 delegation-token, 1 admin). Registry re-publication of 1.8.0 is pending."
   },
-  "updatedAt": "2026-12-18T00:00:00Z",
+  "updatedAt": "2026-12-18",
   "hubCatalog": "https://aidodo.kr/ai-catalog.json",
   "ard": "https://bpo.aidodo.kr/.well-known/ard.json"
 }
