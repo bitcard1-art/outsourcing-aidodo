@@ -1,5 +1,14 @@
 # 배포 상태 — AIDODO AI 아웃소싱 (AI BPO) · bpo.aidodo.kr
 
+## 2026-12-18 — 🧭 GEO 보강 — hreflang 보강 · FAQ 절 · AI 크롤러 규칙
+
+- **요청**: 핸드오프 `🚀 aidodo.kr 1단계 GEO 보강 실행`(패밀리 하위 도메인 감점 해소).
+- **hreflang**: 기존 `ko`·`en`에 `ko-KR`·`en-US`·`x-default` 추가(실제 제공 언어 KO/EN만 — 없는 언어 선언 없음).
+- **llms.txt**: FAQPage 8문항을 `## 자주 묻는 질문 (FAQ)` 절로 추가 + `최종 갱신: 2026-12-18`.
+- **robots.txt**: GPTBot · OAI-SearchBot · PerplexityBot · ClaudeBot · Google-Extended 명시 허용.
+- **검증(라이브)**: `scripts/geo-monitor.mjs` **96 → 100/100 A** · 미통과 0 · 제안 0.
+- **커밋**: `ebe60ba feat(geo): …` → main push · Pages built.
+
 ## 2026-12-17 — 콘솔 서브페이지(/callcenter/ · /edc/) ☰ 레일 적용 + 콜센터 RSI 9단계 학습(미답변 결손·보강 등록)
 
 의장 지시(2026-12-17) — 메인에만 있던 전 화면 `☰` 접힘형 좌측 메뉴를 콘솔 서브페이지 두 곳에도 그대로 적용하고, `/callcenter/`에 백엔드 RSI 9단계(미답변 결손 조회 · 사람 보강 등록)를 연결. `work/b2b-aidodo-api`는 **읽기 전용**으로만 확인(수정 0) — `src/callcenterLearningApi.js`가 라이브에 이미 배포돼 있음을 확인하고 그 계약(`GET /v1/admin/callcenter/learning`, `GET …/respond`, `POST …/observe{kind:'script'}`)에 화면을 맞췄다.
