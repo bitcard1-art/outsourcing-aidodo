@@ -123,7 +123,7 @@ BPO의 요금 구조는 **월 위탁 운영료 + 2주 파일럿**이다. Cloud�
 ## 13. MCP 서버 — AI 비서가 위탁 범위 확인 후 문의 접수
 
 - MCP 주소: **https://api.aidodo.kr/mcp** (Streamable HTTP · JSON-RPC 2.0 · 서버 1.9.1 · 도구 44개 — PANC 5종(공개·무토큰, 설명 첫머리 AIDODO(아이도도) PANC: panc_card_lookup·panc_consult·panc_pre_negotiate·panc_meeting_request·panc_check_status) 포함)
-- 슬림 무토큰 엔드포인트 3종(AI 디렉토리 제출용): https://api.aidodo.kr/mcp/public (10도구 · Claude Connectors·ChatGPT 디렉토리) · https://api.aidodo.kr/mcp/playmcp/desk (7도구 · PlayMCP 상담·B2B 데스크) · https://api.aidodo.kr/mcp/playmcp/kamf (1도구 · PlayMCP KAMF 매장 검색) — 전체 서버 https://api.aidodo.kr/mcp(44도구)는 그대로이며 셋 다 로그인·토큰 없이 동작합니다. 고객지원: https://aidodo.kr/support
+- 슬림 무토큰 엔드포인트 3종(AI 디렉토리 제출용): https://api.aidodo.kr/mcp/public (10도구 · Claude Connectors·ChatGPT 디렉토리) · https://api.aidodo.kr/mcp/playmcp/desk (7도구 · PlayMCP 상담·B2B 데스크) · https://api.aidodo.kr/mcp/playmcp/kamf (1도구 · PlayMCP KAMF 매장 검색) — 전체 서버 https://api.aidodo.kr/mcp(44도구)는 그대로이며 셋 다 로그인·토큰 없이 동작합니다. 고객지원: https://aidodo.kr/support — Registry 설명: AIDODO by KRSYS: 11 core platforms, 13 domains, 44 tools - GEO, trade, KAMF, PANC, Job, Pay.
 - 연결(Claude Code): `claude mcp add --transport http aidodo https://api.aidodo.kr/mcp`
 - 위임 토큰: `POST https://api.aidodo.kr/v1/delegation/tokens` — scope `bpo:submit`, BPO 화면 「🥒 피클 연동」에서 한 줄 연결 문구 복사
 - 도구: `aidodo_get_requirements`(target: "bpo") · `aidodo_submit_request`(platform: "bpo", 접수번호 반환) · `bpo_submit_task`(위임 토큰 scope bpo:submit, 위탁 업무 접수) · `aidodo_list_services`(9대 업무·요금) · `aidodo_check_status`
