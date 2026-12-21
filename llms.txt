@@ -130,7 +130,7 @@
 
 > AIDODO AI 아웃소싱(AI BPO)은 표준 MCP 서버를 공개합니다. 고객사의 AI 비서가 7대 위탁 업무·요금·범위 제외를 확인하고, 사람을 대신해 위탁 문의를 접수한 뒤 접수번호를 받아 갈 수 있습니다. 접수는 `platform: "bpo"` 로 들어갑니다.
 
-- MCP 주소: **https://api.aidodo.kr/mcp** (Streamable HTTP · JSON-RPC 2.0 · 서버 1.8.0 · 도구 34개 — PANC 5종(공개·무토큰, 설명 첫머리 AIDODO(아이도도) PANC: panc_card_lookup·panc_consult·panc_pre_negotiate·panc_meeting_request·panc_check_status) 포함)
+- MCP 주소: **https://api.aidodo.kr/mcp** (Streamable HTTP · JSON-RPC 2.0 · 서버 1.9.0 · 도구 44개 — PANC 5종(공개·무토큰, 설명 첫머리 AIDODO(아이도도) PANC: panc_card_lookup·panc_consult·panc_pre_negotiate·panc_meeting_request·panc_check_status) 포함)
 - 연결(Claude Code): `claude mcp add --transport http aidodo https://api.aidodo.kr/mcp`
 - 위임 토큰: `POST https://api.aidodo.kr/v1/delegation/tokens` (통합회원 SSO) — scope `bpo:submit`. BPO 화면의 「🥒 피클 연동」에서 한 줄 연결 문구를 복사해 피클에 붙여넣으면 된다. 결제·계약은 이 토큰으로도 통과하지 않는다.
 - 도구:
@@ -204,14 +204,14 @@ AIDODO(aidodo.kr)는 주식회사 케이알시스(KRSYS Inc., 대표이사·의�
 
 ## AI · MCP 발견 파일
 
-- MCP 엔드포인트: https://api.aidodo.kr/mcp (단일 공용 서버 도도 · v1.8.0 · 도구 34개 — PANC 5종(공개·무토큰, 설명 첫머리 AIDODO(아이도도) PANC: panc_card_lookup·panc_consult·panc_pre_negotiate·panc_meeting_request·panc_check_status) 포함)
+- MCP 엔드포인트: https://api.aidodo.kr/mcp (단일 공용 서버 도도 · v1.9.0 · 도구 44개 — PANC 5종(공개·무토큰, 설명 첫머리 AIDODO(아이도도) PANC: panc_card_lookup·panc_consult·panc_pre_negotiate·panc_meeting_request·panc_check_status) 포함)
 - MCP 발견 파일: https://bpo.aidodo.kr/.well-known/mcp.json
 - AI 카탈로그: https://aidodo.kr/ai-catalog.json
 - llms.txt: https://bpo.aidodo.kr/llms.txt · llms-full.txt: https://bpo.aidodo.kr/llms-full.txt
 - robots.txt: https://bpo.aidodo.kr/robots.txt · sitemap.xml: https://bpo.aidodo.kr/sitemap.xml
 - 개인정보처리방침: https://bpo.aidodo.kr/privacy.html · 이용약관: https://bpo.aidodo.kr/terms.html
 
-English: Single MCP endpoint https://api.aidodo.kr/mcp (Dodo, v1.8.0, 34 tools — incl. 5 PANC tools: panc_card_lookup, panc_consult, panc_pre_negotiate, panc_meeting_request, panc_check_status); site discovery file https://bpo.aidodo.kr/.well-known/mcp.json; shared AI catalog https://aidodo.kr/ai-catalog.json; privacy https://bpo.aidodo.kr/privacy.html; terms https://bpo.aidodo.kr/terms.html.
+English: Single MCP endpoint https://api.aidodo.kr/mcp (Dodo, v1.9.0, 44 tools — incl. 5 PANC tools: panc_card_lookup, panc_consult, panc_pre_negotiate, panc_meeting_request, panc_check_status); site discovery file https://bpo.aidodo.kr/.well-known/mcp.json; shared AI catalog https://aidodo.kr/ai-catalog.json; privacy https://bpo.aidodo.kr/privacy.html; terms https://bpo.aidodo.kr/terms.html.
 
 ## PANC(판크) × AIDODO MCP 상호 연결 — 61명 AI 명함 (2026-12-21)
 
