@@ -842,4 +842,10 @@ window.AX_EN = {
   dcR3: "B2B meetings &amp; bookings (24 yrs)",
   dcR4: "Outbound happy-calls &amp; QA (23 yrs)",
   dcR5: "EDC merchant re-verification &amp; complaints (23 yrs)",
+  salesH: "Specialist sales · enterprise solutions (BPO) — added 2026-12-21",
+  salesLead: "A front-line specialist sales card that finds hospitals and franchise chains for 24/7 AI customer-service BPO, makes the first proposal and connects the meeting. BPO operations, contracts and pricing stay with the division head → Dohee Go, General Director → the chair's PPR approval line.",
+  salesK: "Specialist sales · BPO",
+  salesN1: "Shin Yura",
+  salesR1: "Hospital & franchise 24/7 AI CS BPO Sales Lead",
+  salesDir: "AIDODO PANC AI name cards — 100 cards (chair + 99 AI staff incl. 39 specialist sales) — <a href=\"https://panc.krsys.net\" target=\"_blank\" rel=\"noopener\">panc.krsys.net full directory ↗</a>"
 };
