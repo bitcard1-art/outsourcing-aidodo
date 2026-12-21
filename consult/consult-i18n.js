@@ -106,7 +106,7 @@ window.CONSULT_EN = {
   cfSla3: "24/7/365",
   cfSla4: "Daily batch",
   cfS2note: "If you do not know the volume, leave it empty. The draft will plan to measure it in the first pilot week.",
-  cfPilotNote: "<b>The two-week pilot is paid: KRW 990k–1.5M (VAT excluded)</b>. If you move to a monthly contract, the full pilot fee is credited against the monthly outsourcing fee. The estimate above covers the monthly fee only.",
+  cfPilotNote: "<b>The two-week pilot is paid: KRW 990k–1.5M (VAT excluded)</b> during regular pricing. If you move to a monthly contract, the full pilot fee is credited against the monthly outsourcing fee. The estimate above covers the monthly fee only. During the launch 3-months-free period (Jan–Mar 2027) you start with a KRW 0 platform fee, a free consultation and a 10-minute demo; regular fees apply from 2027-04-01 (explained before any payment).",
   cfPrev: "Back",
   cfNext2: "Next · materials",
 
