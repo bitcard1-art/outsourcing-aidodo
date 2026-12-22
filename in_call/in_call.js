@@ -132,7 +132,7 @@
       $("stTurns").textContent = num(LAST.turns);
       $("stTickets").textContent = num(LAST.tickets);
       $("barDot").className = "dot ok";
-      var mode = h.mode === "realtime" ? "Realtime" : "지식팩 RAG(폴백)";
+      var mode = h.mode === "realtime" ? "Realtime" : "지식베이스(폴백)";
       pill("pill-llm", h.llm && h.llm.key === "set" ? "ok" : "warn", (h.llm && h.llm.provider ? h.llm.provider : "–"));
       $("modeChip").textContent = "모드 " + mode;
       $("kpiStamp").textContent = "실서버 " + hhmm(new Date().toISOString());
@@ -237,10 +237,10 @@
       if (C.mode === "realtime") {
         logTurn("sys", "Realtime 세션 개설 — 마이크 음성이 양방향으로 오갑니다.");
       } else {
-        logTurn("sys", "Realtime 세션 없음(" + ((s && s.reason) || "에이전트 키 미구성") + ") → 브라우저 음성인식 + 지식팩 RAG(voice-turn)로 통화합니다.");
+        logTurn("sys", "Realtime 세션 없음(" + ((s && s.reason) || "에이전트 키 미구성") + ") → 브라우저 음성인식 + 지식베이스(voice-turn)로 통화합니다.");
       }
       $("modeNow").hidden = false;
-      $("modeNow").textContent = C.mode === "realtime" ? "Realtime" : "RAG 폴백";
+      $("modeNow").textContent = C.mode === "realtime" ? "Realtime" : "지식베이스 폴백";
       setState("🎙 듣는 중 — 말씀하세요", "live");
       if (SR && C.mode !== "realtime") startListening();
       else if (!SR) logTurn("sys", "이 브라우저는 음성인식을 지원하지 않습니다 — 아래 입력창으로 같은 통화를 할 수 있습니다.");
@@ -413,7 +413,7 @@
       '<div><dt>의도</dt><dd>' + esc(s.intent || "–") + '</dd></div>' +
       '<div><dt>긴급도 · 감정</dt><dd>' + esc((s.urgency || "–") + " · " + (s.sentiment || "–")) + '</dd></div>' +
       '<div><dt>처리</dt><dd>' + esc(s.result || s.deal_with || "–") + '</dd></div>' +
-      '<div><dt>RAG 근거</dt><dd>' + esc(rag) + '</dd></div>' +
+      '<div><dt>지식베이스 근거</dt><dd>' + esc(rag) + '</dd></div>' +
       '<div class="wide"><dt>후속조치</dt><dd>' + esc(s.next_action || "–") + '</dd></div>' +
       '</dl>' +
       '<p class="txt">' + esc(s.summary || "") + '</p>';
@@ -532,7 +532,7 @@
     $("sumBox").innerHTML = '<h4>' + esc(s.intent || r.intent) + (r.ticket ? '<span class="chip ok">' + esc(r.ticket) + '</span>' : "") + '</h4>' +
       '<dl><div><dt>의도</dt><dd>' + esc(s.intent || r.intent || "–") + '</dd></div>' +
       '<div><dt>긴급도 · 감정</dt><dd>' + esc((s.urgency || "–") + " · " + (s.sentiment || "–")) + '</dd></div>' +
-      '<div><dt>RAG 근거</dt><dd>' + esc(rag) + '</dd></div>' +
+      '<div><dt>지식베이스 근거</dt><dd>' + esc(rag) + '</dd></div>' +
       '<div class="wide"><dt>후속조치</dt><dd>' + esc(s.next_action || "–") + '</dd></div></dl>' +
       '<p class="txt">' + esc(s.summary || "") + '</p>';
     $("btnTicket").disabled = !!r.ticket;
