@@ -141,6 +141,6 @@ window.EDC_EN = {
   edcFootLegal: "For pilot review · wording to be confirmed before external release",
   edcBizName: "KRSYS Inc. · CEO Youngdo Lee",
   edcBizReg: "Business registration 214-87-82859 · Mail-order licence 2014-Gyeonggi-Gwangmyeong-0064",
-  edcBizAddr: "Bldg. B, #1008, 60 Haan-ro, Gwangmyeong-si, Gyeonggi-do, Korea (Gwangmyeong Techno Park)",
+  edcBizAddr: "47-70, Hanbora 2-ro, Giheung-gu, Yongin-si, Gyeonggi-do 17082, Republic of Korea",
   edcBizTel: "Tel. +82-2-1544-7668 · godori@aidodo.kr"
 };

@@ -894,7 +894,7 @@
     "- 회사명: 주식회사 케이알시스 / KRSYS Inc.",
     "- 대표이사: 이영도 (Founder & Chairman)",
     "- 설립: 2006년 · 임직원 35명(개발자 25명) · 연매출 80억 원 규모",
-    "- 주소: 경기도 광명시 하안로 60 (소하동) 광명테크노파크 B동 7층/10층",
+    "- 주소: 경기도 용인특례시 기흥구 한보라2로 47-70",
     "- 대표전화: 1544-7668 · 이메일: cs@krsys.net · 상담: 평일 09:00~18:00 (KST)",
     "- 웹: https://www.krsys.net (국문 /ko · 영문 /en)",
     "- 사업 분야: ① 공공세금 원스톱 ② 전자문서(신뢰스캔) ③ AI 민원·업무 소통 ④ 금융정산(카드 EDC)",
@@ -954,8 +954,8 @@
         founder: { "@type": "Person", name: "이영도", jobTitle: "Founder & Chairman" },
         address: {
           "@type": "PostalAddress",
-          streetAddress: "하안로 60 (소하동) 광명테크노파크 B동 7층/10층",
-          addressLocality: "광명시",
+          streetAddress: "용인특례시 기흥구 한보라2로 47-70",
+          addressLocality: "용인특례시",
           addressRegion: "경기도",
           addressCountry: "KR"
         },

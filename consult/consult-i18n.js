@@ -215,7 +215,7 @@ window.CONSULT_EN = {
   cfFootLegal: "No use of information beyond handling this enquiry",
   cfBizName: "KRSYS Inc. · CEO Youngdo Lee",
   cfBizReg: "Business registration 214-87-82859 · Mail-order licence 2014-Gyeonggi-Gwangmyeong-0064",
-  cfBizAddr: "Bldg. B, #1008, 60 Haan-ro, Gwangmyeong-si, Gyeonggi-do, Korea (Gwangmyeong Techno Park)",
+  cfBizAddr: "47-70, Hanbora 2-ro, Giheung-gu, Yongin-si, Gyeonggi-do 17082, Republic of Korea",
   cfBizTel: "Tel. +82-2-1544-7668 · godori@aidodo.kr",
 
   /* 동적 문구(데스크 상태 칩 초기값) */

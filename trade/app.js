@@ -8,8 +8,8 @@
   var API = (new URLSearchParams(location.search).get("api") || "https://api.aidodo.kr").replace(/\/+$/, "");
   var TKEY = "bpo.ops.tenant";
   var TENANTS = {
-    krsys: { label: "케이알시스", sub: "주식회사 케이알시스", exporter: "주식회사 케이알시스 (KRSYS Inc.)\nB-1008, 60 Haan-ro, Gwangmyeong-si, Gyeonggi-do, Republic of Korea\nTel: +82-1544-7668 · www.krsys.net" },
-    aidodo: { label: "AIDODO", sub: "AIDODO 자사 운영", exporter: "AIDODO\nB-1008, 60 Haan-ro, Gwangmyeong-si, Gyeonggi-do, Republic of Korea" },
+    krsys: { label: "케이알시스", sub: "주식회사 케이알시스", exporter: "주식회사 케이알시스 (KRSYS Inc.)\n47-70, Hanbora 2-ro, Giheung-gu, Yongin-si, Gyeonggi-do 17082, Republic of Korea\nTel: +82-1544-7668 · www.krsys.net" },
+    aidodo: { label: "AIDODO", sub: "AIDODO 자사 운영", exporter: "AIDODO\n47-70, Hanbora 2-ro, Giheung-gu, Yongin-si, Gyeonggi-do 17082, Republic of Korea" },
     new: { label: "신규 위탁사", sub: "신규 위탁사 (로컬 워크벤치)", exporter: "" }
   };
   var tenant = (new URLSearchParams(location.search).get("tenant") || "").trim();

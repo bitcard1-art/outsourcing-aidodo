@@ -8,8 +8,8 @@
   var API = (new URLSearchParams(location.search).get("api") || "https://api.aidodo.kr").replace(/\/+$/, "");
   var TKEY = "bpo.ops.tenant";
   var TENANTS = {
-    krsys: { label: "케이알시스", sub: "주식회사 케이알시스", supplier: "주식회사 케이알시스 (KRSYS Inc.)\n대표이사 이영도 · 사업자등록번호 214-87-82859\n경기도 광명시 하안로 60, B동 1008호\nTel 1544-7668 · godori@aidodo.kr" },
-    aidodo: { label: "AIDODO", sub: "AIDODO 자사 운영", supplier: "AIDODO\nB-1008, 60 Haan-ro, Gwangmyeong-si, Gyeonggi-do" },
+    krsys: { label: "케이알시스", sub: "주식회사 케이알시스", supplier: "주식회사 케이알시스 (KRSYS Inc.)\n대표이사 이영도 · 사업자등록번호 214-87-82859\n경기도 용인특례시 기흥구 한보라2로 47-70\nTel 1544-7668 · godori@aidodo.kr" },
+    aidodo: { label: "AIDODO", sub: "AIDODO 자사 운영", supplier: "AIDODO\n47-70, Hanbora 2-ro, Giheung-gu, Yongin-si, Gyeonggi-do 17082, Republic of Korea" },
     new: { label: "신규 위탁사", sub: "신규 위탁사 (로컬 워크벤치)", supplier: "" }
   };
   var tenant = (new URLSearchParams(location.search).get("tenant") || "").trim();
