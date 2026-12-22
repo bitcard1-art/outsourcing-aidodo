@@ -158,7 +158,7 @@
     }
     var u = state.me.user;
     note.innerHTML = "데모 세션 <b>" + esc(u.displayName) + "</b> · " + esc(u.role) + " · 테넌트 <b>" + esc(u.tenantId || state.tenant) +
-      "</b> — 비밀번호 없는 시연 계정이며, 판정·승인은 시연 테넌트에만 남습니다. 실제 발신은 하지 않습니다(mock).";
+      "</b> — 비밀번호 없는 시연 계정이며, 판정·승인은 시연 테넌트에만 남습니다. 실제 발신은 하지 않습니다.";
   }
 
   function loadMe() {

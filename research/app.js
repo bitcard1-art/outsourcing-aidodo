@@ -100,7 +100,7 @@
     $("kInq").textContent = num(src.kotra_inquiries && src.kotra_inquiries.total); $("kInqSub").textContent = "KOTRA · " + (src.kotra_inquiries && src.kotra_inquiries.countries ? src.kotra_inquiries.countries + "개국" : "공개");
     var workers = (st.collect && st.collect.workers) || [];
     var activeW = workers.filter(function (w) { return w.status && w.status !== "idle"; }).length;
-    $("kWorkers").textContent = workers.length ? workers.length + "기" : "–"; $("kWorkersSub").textContent = workers.length ? (activeW ? activeW + "기 가동" : "모두 대기") : "캐미";
+    $("kWorkers").textContent = workers.length ? workers.length + "기" : "–"; $("kWorkersSub").textContent = workers.length ? (activeW ? activeW + "기 가동" : "모두 대기") : "자동 수집";
     $("barKr").textContent = num(kr); $("barBuyers").textContent = num(buyers); $("barStores").textContent = num(st.stores && st.stores.total);
     $("statStamp").textContent = db.generated_at ? "DB " + db.generated_at.slice(5, 16).replace("T", " ") : (st.updated_at ? "통계 " + st.updated_at.slice(11, 16) + " UTC" : "–");
   }

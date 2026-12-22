@@ -3,16 +3,16 @@
    that oss.js swaps in when the visitor chooses EN. */
 window.AX_EN = {
 
-  pbTag: "Demo (Mock)",
-  pbCcTag: "Demo (Mock)",
+  pbTag: "Demo",
+  pbCcTag: "Demo",
   pbCcT: "AI contact center console (demo)",
-  pbCcS: " — demo (Mock) · no real calls sent · inbound/outbound queue, DNC, PANC agents, natural-voice web call",
+  pbCcS: " — demo · no real calls sent · inbound/outbound queue, DNC, PANC agents, natural-voice web call",
   pbPilotTag: "Public terms",
   pbPilotT: "2-week pilot · Track A/B · EDC security",
   pbPilotS: " — open test KRW 0 · no auto-billing · 24h tier-1 AI response → human price approval · 5 languages",
   pbPilotGo: "See 2-week pilot & pricing terms →",
   pbT: "EDC AI contact center console",
-  pbS: " — demo (Mock) · no real calls sent · six AI agents in parallel · 1,200-case batch · PANC PPR desk",
+  pbS: " — demo · no real calls sent · six AI agents in parallel · 1,200-case batch · PANC PPR desk",
   pbGo: "bpo.aidodo.kr/edc →",
   footEdc: "EDC AI console",
   opsStripT: "🏢 BPO operations room",
@@ -113,7 +113,7 @@ window.AX_EN = {
   dt3w: "Collected and enriched in-house",
   dt3b: "121 countries",
   dt4v: "3,184,227",
-  dt4p: "Store database: 2,753,778 records across every Korean district (247 categories) plus 430,449 across 95 overseas cities — the KAMF directory, loaded as of 13 December 2026. AI answering per store opens only after the owner opts in.",
+  dt4p: "KAMF store information covering 2,753,778 places across every Korean district (247 categories) plus 430,449 across 95 overseas cities. AI answering per store opens free as soon as the owner signs in.",
   dt4w: "Linked to KAMF",
   dt4b: "Loaded Dec 2026",
   du1h: "CS · first response",
@@ -170,7 +170,7 @@ window.AX_EN = {
   svAi: "AI does",
   svHuman: "People confirm",
   svOut: "Leaves behind",
-  svGuard: "Guardrail",
+  svGuard: "Safeguard",
 
   sv1h: "Outbound call center (scripted OB)",
   sv1sub: "Confirmation · notices · appointments · batch releases",
@@ -178,7 +178,7 @@ window.AX_EN = {
   sv1hu: "Exception handling, sensitive cases, final check of required notices",
   sv1out: "Call outcome report, unfinished list, reasons by category",
   sv1gu: "Limited to scripted work, blocks missing mandatory notices, recording and retention terms stated in the contract",
-  sv1pf: "<b>Basis</b> demo (Mock) console (/out_call/) — dial attempts stop at the six-guard check and connection simulation, with no real call or billing · pilot queue and DB connection in operation",
+  sv1pf: "<b>Basis</b> demo console (/out_call/) — dial attempts stop at the six-safety-check verdict and connection simulation, with no real call or billing · pilot queue and data connection in operation",
 
   sv2h: "24-hour customer CS · first response",
   sv2sub: "Inquiries · orders · delivery · bookings and escalation",
@@ -196,7 +196,7 @@ window.AX_EN = {
   sv3ai: "Shortlists buyers from the pool we hold by country and sector, sends English and local-language outreach, watches replies and follows up — the contact itself is executed, not just listed",
   sv3hu: "Unit price, exclusivity, credit terms, contract signature",
   sv3gu: "No invented track record, no made-up price or MOQ, quotes outside the approved range are blocked",
-  sv3pf: "<b>Basis</b> 21 KAMI collection workers (5 store, 16 regional) and the 1–5 BONAEMI multilingual dispatch engines running (api /v1/public/stats) · 32,379 overseas buyers and 40,230 import inquiries on file",
+  sv3pf: "<b>Basis</b> store and regional collection and multilingual dispatch automation running 24 hours · 32,379 overseas buyers and 40,230 import inquiries",
 
   sv4h: "Trade documents · logistics sourcing",
   sv4sub: "Invoice · packing list · certificate of origin · freight comparison",
@@ -554,7 +554,7 @@ window.AX_EN = {
   ecoBpoName: "AIDODO AI Outsourcing",
   ecoBpoRole: "Call centre, CS, trade documents and settlement — AI BPO",
   ecoPayName: "AIDODO Pay · Non-Custodial Global Settlement",
-  ecoPayRole: "Non-custodial payment orchestration — Korea and Hong Kong settlement entities",
+  ecoPayRole: "Non-custodial payment routing — single Korean entity settlement",
   ecoProName: "AIDODO PRO · Expert twin market",
   ecoProRole: "Verified experts’ PANC twins take the first consultation and pre-arrangement, 24/7 — 5 languages, PWA",
   ecoShowcaseName: "AIDODO Showcase · Life and judgement record",
@@ -688,9 +688,9 @@ window.AX_EN = {
   /* ---------- 2026-12-17 좌측 레일 · 08·09 데스크 · 🥒 피클 · 판크 × 피클 사전 조율 ---------- */
 
   /* 2026-12-17 — 상태 배지·실시간 라벨·담당자 이름 로마자 표기 */
-  sv1badge: "Demo (Mock) · no real calls — outbound AI console",
+  sv1badge: "Demo · no real calls — outbound AI console",
   sv2badge: "Live · run in-house — inbound AI console",
-  sv3badge: "Live · run in-house — 21 collection workers · 1–5 multilingual dispatch engines",
+  sv3badge: "Live · run in-house — store and regional collection, multilingual dispatch automation",
   sv4badge: "Live · run in-house — CI/PL matching and forwarder comparison engine",
   sv5badge: "Live · run in-house — finance and settlement matching engine",
   sv6badge: "Live · run in-house — live database and scheduled briefings",
@@ -762,7 +762,7 @@ window.AX_EN = {
   sv8hu: "The applicant and signature (local importer or distributor), choice and contracting of the certification body, payment of certification fees",
   sv8out: "Country requirement tables, document checklist, gap report, comparison of certification-body candidates",
   sv8gu: "No approval or certification is guaranteed. AIDODO is not the applicant or a custodian of funds; certification-body and agent fees are paid directly by the client.",
-  sv8pf: "<b>Desk</b> Global regulatory &amp; certification desk, four seats — Choe Dohyeon (regulatory documents) · Trần Minh Thư (Vietnam DAV) · Putri Wulandari (Indonesia BPOM) · Jang Minseok (customs &amp; FTA)",
+  sv8pf: "<b>Desk</b> Global regulatory &amp; certification desk, four people — Choe Dohyeon (regulatory documents) · Trần Minh Thư (Vietnam DAV) · Putri Wulandari (Indonesia BPOM) · Jang Minseok (customs &amp; FTA)",
 
   sv9h: "Global public procurement &amp; tender desk",
   sv9sub: "Analysis of overseas and public tender notices · eligibility checks · proposal drafts (not bidding and not legal advice)",
@@ -771,7 +771,7 @@ window.AX_EN = {
   sv9hu: "Decision to bid, final bid price, submission and signature",
   sv9out: "Notice summary table, eligibility checklist, proposal draft, schedule and risk table",
   sv9gu: "No award or selection is guaranteed. AIDODO does not bid on your behalf or replace legal advice; the submitting party is the client.",
-  sv9pf: "<b>Desk</b> Global public procurement &amp; tender desk, four seats — Park Junyoung (notices and programmes) · Nguyen Minh Anh (eligibility and documents) · Lim Chaewon (proposals) · Daniel Miller (schedule and risk)",
+  sv9pf: "<b>Desk</b> Global public procurement &amp; tender desk, four people — Park Junyoung (notices and programmes) · Nguyen Minh Anh (eligibility and documents) · Lim Chaewon (proposals) · Daniel Miller (schedule and risk)",
 
   ds8m1: "Regulatory document review",
   ds8m2: "Vietnam cosmetics DAV notification &amp; certification lead",
@@ -849,7 +849,7 @@ window.AX_EN = {
   dcR3: "B2B meetings &amp; bookings (24 yrs)",
   dcR4: "Outbound happy-calls &amp; QA (23 yrs)",
   dcR5: "EDC merchant re-verification &amp; complaints (23 yrs)",
-  salesH: "Specialist sales · enterprise solutions (BPO) — added 2026-12-21",
+  salesH: "Specialist sales · enterprise solutions (BPO)",
   salesLead: "A front-line specialist sales card that finds hospitals and franchise chains for 24/7 AI customer-service BPO, makes the first proposal and connects the meeting. BPO operations, contracts and pricing stay with the division head → Dohee Go, General Director → the chair's PPR approval line.",
   salesK: "Specialist sales · BPO",
   salesN1: "Shin Yura",

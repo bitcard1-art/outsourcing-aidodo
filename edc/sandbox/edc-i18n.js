@@ -16,7 +16,7 @@ window.EDC_EN = {
 
   edcKicker: "EDC pilot workspace · duplicate-transaction hold check",
   edcH1: "Duplicate-transaction holds,<br><em>run the check yourself</em>",
-  edcLead: "The three pages of the 2026-12-11 process are turned into rules this screen actually applies. Upload a CSV to see the masked version, answer the confirmation call from the merchant's chair, and watch an invalid or unclear case stop in front of a human approval.",
+  edcLead: "The merchant duplicate-transaction hold procedure is turned into rules this screen actually applies. Upload a CSV to see the masked version, answer the confirmation call from the merchant's chair, and watch an invalid or unclear case stop in front of a human approval.",
   edcStatePill: "Front-end sandbox · uploaded text is never sent out · before carrier CID line hookup",
   edcBg1: "Common: within 1 min · over KRW 10,000",
   edcBg2: "KB card: within 30 s · over KRW 20,000",
@@ -32,7 +32,7 @@ window.EDC_EN = {
 
   edcCriKicker: "Process reflected",
   edcCriH: "The rules on those three pages,<br>as rules this screen applies",
-  edcCriLead: "Selection criteria, handling flow, calling-hour guards, failure rules, required questions and the handling of non-consented numbers are split out below. Verdict keywords and priorities come straight from the <b>edc-duplicate-hold.ko v1.0.0</b> script.",
+  edcCriLead: "Selection criteria, handling flow, calling-hour guards, failure rules, required questions and the handling of non-consented numbers are split out below. Verdict keywords and priorities follow the same procedure.",
   edcC1h: "What counts as a duplicate hold",
   edcC1a: "Same merchant number · same card number · same amount",
   edcC1b: "Transactions within 1 minute — within 30 seconds for KB cards",
@@ -65,7 +65,7 @@ window.EDC_EN = {
   edcC6d: "A genuine-transaction answer releases the hold → D+1 purchase submission",
   edcCriNoteB: "The gap this pilot fills.",
   edcCriNote: "Eight agents check about 1,200 held items a day. On Mondays and the business day after a holiday two days' volume piles up, and roughly 30% of the total (about 360 items a day), mostly under KRW 50,000, is released without calling the merchant. This screen carries the procedure for turning that gap into a full check.",
-  edcSource: "Source: duplicate-transaction hold process (2026-12-11, EDC research team, Deputy Manager Jeon Hyeyun) · edc-duplicate-hold.ko.json v1.0.0 · sharing summary 2026-12-11",
+  edcSource: "Source: duplicate-transaction hold process (2026-12-11) · sharing summary",
 
   edcUpKicker: "① Upload · masking",
   edcUpH: "Upload a CSV and see<br>what would leave the browser first",

@@ -279,7 +279,7 @@
       note(out, "가드 6종 판정 중…", "warn");
       api("/calls/" + encodeURIComponent(c.id) + "/attempt", { method: "POST", body: {} })
         .then(function (r) {
-          note(out, "✅ 발신 가드 통과 — " + esc((r.call && r.call.status) || "IN_CALL") + " · 음성 세션 " + esc((r.voice && (r.voice.mode || r.voice.sessionId)) || "mock") + "<br>" + guardList(r.guards), "ok");
+          note(out, "✅ 발신 안전 기준 통과 — " + esc((r.call && r.call.status) || "IN_CALL") + " · 음성 세션 " + esc((r.voice && (r.voice.mode || r.voice.sessionId)) || "mock") + "<br>" + guardList(r.guards), "ok");
           pushGuard({ at: new Date().toISOString(), ref: c.customerRef, result: "가드 통과 → 연결", guards: r.guards });
           refreshAll();
         })

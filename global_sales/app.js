@@ -140,13 +140,13 @@
       var total = Math.max(0, Math.min(20, Number(send.total) || 0));
       var active = Number(send.active) || 0;
       var dots = "";
-      for (var i = 0; i < total; i++) dots += '<span class="wdot' + (i < active ? " on" : "") + '" title="보내미 워커 ' + (i + 1) + (i < active ? " 가동" : " 대기") + '"></span>';
-      $("sendWorkers").innerHTML = '<b style="font-size:12px">보내미 워커 ' + total + '기</b>' + dots +
+      for (var i = 0; i < total; i++) dots += '<span class="wdot' + (i < active ? " on" : "") + '" title="자동 발송 ' + (i + 1) + (i < active ? " 가동" : " 대기") + '"></span>';
+      $("sendWorkers").innerHTML = '<b style="font-size:12px">자동 발송 ' + total + '기</b>' + dots +
         '<span class="hint">' + (active ? active + "기 가동 중" : "모두 대기") + (send.next_run_at ? " · 다음 " + hhmm(send.next_run_at) : "") + "</span>";
     } else {
       $("pill-send").className = "op-pill bad"; $("sendVer").textContent = "확인 불가";
       $("barSend").textContent = "확인 불가";
-      $("sendWorkers").innerHTML = '<span class="hint">보내미 워커 상태를 받지 못했습니다.</span>';
+      $("sendWorkers").innerHTML = '<span class="hint">자동 발송 상태를 받지 못했습니다.</span>';
     }
 
     /* 국가·업종 bar */

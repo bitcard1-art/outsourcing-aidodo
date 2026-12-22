@@ -61,7 +61,7 @@
     <div class="edc-hero-grid">
       <div>
         <h1 class="edc-h1" data-i18n="edcH1">중복거래 보류 확인,<br><em>직접 돌려 보십시오</em></h1>
-        <p class="edc-lead" data-i18n="edcLead">2026-12-11 「중복거래 보류 처리 프로세스」 3쪽을 화면 규칙으로 그대로 옮겼습니다. CSV를 올려 마스킹본을 확인하고, 가맹점 사장님 자리에서 확인 전화를 받아 보고, 무효·모호 건이 사람 승인 앞에서 멈추는지까지 눌러 볼 수 있습니다.</p>
+        <p class="edc-lead" data-i18n="edcLead">가맹점 중복거래 보류 처리 절차를 화면 규칙으로 옮겼습니다. CSV를 올려 마스킹본을 확인하고, 가맹점 사장님 자리에서 확인 전화를 받아 보고, 무효·모호 건이 사람 승인 앞에서 멈추는지까지 눌러 볼 수 있습니다.</p>
         <p class="edc-state"><span class="edc-state-dot" aria-hidden="true"></span><span data-i18n="edcStatePill">프런트엔드 샌드박스 · 업로드 원문 외부 전송 없음 · 통신사 CID 회선 연결 전 단계</span></p>
         <ul class="edc-badges">
           <li data-i18n="edcBg1">공통 1분 · 1만 원 초과</li>
@@ -99,7 +99,7 @@
     <div class="sec-head">
       <span class="kicker" data-i18n="edcCriKicker">반영한 프로세스</span>
       <h2 class="sec-h" data-i18n="edcCriH">원문 3쪽의 기준을,<br>화면에서 판정되는 규칙으로</h2>
-      <p class="sec-lead" data-i18n="edcCriLead">선정 기준·처리 흐름·발신 가드·실패 룰·필수 문항·미동의 번호 처리를 나눠 두었습니다. 판정 키워드와 우선순위는 <b>edc-duplicate-hold.ko v1.0.0</b> 스크립트를 그대로 씁니다.</p>
+      <p class="sec-lead" data-i18n="edcCriLead">선정 기준·처리 흐름·발신 가드·실패 룰·필수 문항·미동의 번호 처리를 나눠 두었습니다. 판정 키워드와 우선순위는 같은 절차를 그대로 따릅니다.</p>
     </div>
     <div class="crit-grid">
       <article class="crit-card">
@@ -167,7 +167,7 @@
       <b data-i18n="edcCriNoteB">파일럿이 채우려는 구간.</b>
       <span data-i18n="edcCriNote">하루 평균 중복보류 약 1,200건을 상담사 8명이 확인합니다. 월요일·연휴 다음 영업일에는 2일치 이상이 몰려, 승인금액 5만 원 이하를 중심으로 전체의 약 30%(하루 360건 규모)를 가맹점 확인 없이 일괄 보류해제하고 있습니다. 이 화면은 그 구간을 전수 확인으로 바꿀 때의 절차를 담았습니다.</span>
     </div>
-    <p class="edc-source" data-i18n="edcSource">출처: 중복거래 보류 처리 프로세스(2026-12-11, EDC연구팀 전혜윤 차장) · edc-duplicate-hold.ko.json v1.0.0 · 공유용 요약 2026-12-11</p>
+    <p class="edc-source" data-i18n="edcSource">출처: 중복거래 보류 처리 프로세스(2026-12-11) · 공유용 요약</p>
   </div>
 </section>
 
@@ -289,7 +289,7 @@
 <section class="sec" id="cloud-voice" style="border-top:1px solid var(--line,#e2e8f0)">
   <div class="container">
     <div class="sec-head">
-      <span class="kicker">CLOUD WEB VOICE · 시범(Mock)</span>
+      <span class="kicker">CLOUD WEB VOICE · 시범</span>
       <h2 class="sec-h">070 회선 없이 바로 테스트하는<br>클라우드 웹 음성 상담</h2>
       <p class="sec-lead">브라우저 마이크(또는 텍스트)로 말하면 <code>api.aidodo.kr/v1/bpo/voice/session</code> 실서버가 개인정보를 즉시 마스킹한 뒤 AI 응답과 판크(PANC) 상담원 전환 여부를 판정합니다.</p>
     </div>

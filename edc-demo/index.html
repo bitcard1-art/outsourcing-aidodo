@@ -5,7 +5,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>KREP 실스크립트 AI 상담 시뮬레이터 — 중복거래 확인 | AIDODO AI 아웃소싱</title>
-<meta name="description" content="KREP 고객센터 실제 중복거래 스크립트(2026.09 상세본)를 그대로 옮긴 AI 상담 시뮬레이터. 정상·무효·1건 취소 예외·보이스피싱 방어 4개 시나리오를 눌러 보고 귀로 듣고, 전산 처리결과·상담메모·가드레일 체크까지 자동 생성합니다. 가상 가맹점 데이터만 사용합니다.">
+<meta name="description" content="KREP 고객센터 실제 중복거래 스크립트(2026.09 상세본)를 그대로 옮긴 AI 상담 시뮬레이터. 정상·무효·1건 취소 예외·보이스피싱 방어 4개 시나리오를 눌러 보고 귀로 듣고, 전산 처리결과·상담메모·안전장치 체크까지 자동 생성합니다. 가상 가맹점 데이터만 사용합니다.">
 <meta name="author" content="KRSYS Inc. · 고도희 (Head of AI Outsourcing &amp; Contact Center)">
 <meta name="robots" content="noindex,nofollow">
 <meta name="theme-color" content="#0F172A">
@@ -30,7 +30,7 @@
     <nav class="nav-links" aria-label="페이지 메뉴">
       <a href="#sim">시뮬레이터</a>
       <a href="#scenarios">4개 시나리오</a>
-      <a href="#rules">가드레일</a>
+      <a href="#rules">안전장치</a>
       <a href="#source">스크립트 근거</a>
       <a href="#honest">검토 안내</a>
       <a href="/edc/">EDC AI 콘솔</a>
@@ -49,13 +49,13 @@
     <p class="lead">
       받으신 <b>「KREP고객센터 중복거래 스크립트 (2026.12)」</b>의 가장 최신 상세 시트 <b>「(상세)중복거래스크립트_20260917」</b>을 화면 규칙으로 옮겼습니다.
       카드사·결제수단을 바꿔 가며 4개 시나리오를 직접 눌러 보고, 음성으로도 들어 보십시오.
-      통화가 끝나면 <b>캠페인 처리결과 · 전산 상담메모 · 가드레일 체크</b>가 원문 규칙대로 자동 생성됩니다.
+      통화가 끝나면 <b>캠페인 처리결과 · 전산 상담메모 · 안전장치 체크</b>가 원문 규칙대로 자동 생성됩니다.
     </p>
-    <div role="note" aria-label="시범 운영 안내" style="margin-top:14px;background:#FEF3C7;border:1px solid #F59E0B;color:#78350F;padding:9px 14px;border-radius:10px;font-size:12.5px;font-weight:700;line-height:1.5">시범(Mock) · 실제 발신 없음 — 이 화면은 시뮬레이터입니다. 실제 전화 발신·녹취·전산 연동은 없습니다.</div>
+    <div role="note" aria-label="시범 운영 안내" style="margin-top:14px;background:#FEF3C7;border:1px solid #F59E0B;color:#78350F;padding:9px 14px;border-radius:10px;font-size:12.5px;font-weight:700;line-height:1.5">시범 · 실제 발신 없음 — 이 화면은 시뮬레이터입니다. 실제 전화 발신·녹취·전산 연동은 없습니다.</div>
     <div class="hero-cta">
       <a class="btn btn-dark" href="#sim">시뮬레이터 바로 열기</a>
       <a class="btn btn-out" href="#s2" data-goto="s2">② 카드사 분기부터 보기</a>
-      <a class="btn btn-out" href="#rules">가드레일 기준</a>
+      <a class="btn btn-out" href="#rules">안전장치 기준</a>
     </div>
     <div class="meta-row">
       <span class="meta-chip"><span class="dot"></span>원문 <b>3개 시트</b> 대조</span>
@@ -176,7 +176,7 @@
             <div class="result-strip" id="resultStrip"></div>
             <div class="act-foot">
               <p class="act-note" id="actNote">버튼은 원문 분기 그대로입니다. 직접 입력하면 센터 소개·개인정보·승인취소 같은 반론 응대가 먼저 나갑니다.</p>
-              <a href="#rules" class="btn btn-out btn-sm">가드레일 기준 보기</a>
+              <a href="#rules" class="btn btn-out btn-sm">안전장치 기준 보기</a>
             </div>
           </div>
         </div>
@@ -186,7 +186,7 @@
           <div class="mon-head">
             <b>실시간 관제</b>
             <span class="sub">통화 종료 시 자동 확정</span>
-            <span class="live" style="background:var(--warn-bg);color:var(--warn)"><i style="background:var(--warn)"></i>시범(Mock)</span>
+            <span class="live" style="background:var(--warn-bg);color:var(--warn)"><i style="background:var(--warn)"></i>시범</span>
           </div>
           <div class="mon-body">
             <div class="mcard">
@@ -198,7 +198,7 @@
               <div class="body" id="monMemo"><p class="camp-empty">성함 확인 후 자동 작성</p></div>
             </div>
             <div class="mcard">
-              <h3><span class="n">3</span>KREP 가드레일 체크</h3>
+              <h3><span class="n">3</span>KREP 안전장치 체크</h3>
               <div class="body"><ul class="guard-list" id="monGuards"></ul></div>
             </div>
             <div class="mcard">
@@ -283,7 +283,7 @@
     <div class="sec-head">
       <div>
         <p class="sec-no">03 · GUARDRAILS</p>
-        <h2>가드레일과 금지 멘트 (원문 근거)</h2>
+        <h2>안전장치과 금지 멘트 (원문 근거)</h2>
         <p>시뮬레이터가 실제 발화문에서 검사하는 항목과, 원문이 명시한 사용 금지 멘트입니다.</p>
       </div>
     </div>
@@ -416,7 +416,7 @@
         <ul>
           <li>실제 스크립트 <b>4개 분기</b>를 눌러 보는 통화 흐름과, 카드사·결제수단별 문구 차이</li>
           <li>통화 종료 시 <b>캠페인 코드·상담메모 자동 생성</b>(원문 표기 규칙)</li>
-          <li>발화문 기반 <b>가드레일 자동 검사</b>(금지어·권한 고지·성함 거부 멘트)</li>
+          <li>발화문 기반 <b>안전장치 자동 검사</b>(금지어·권한 고지·성함 거부 멘트)</li>
           <li>브라우저 TTS로 <b>귀로 확인</b> — 링크 하나로 PC·휴대폰 모두</li>
         </ul>
       </div>

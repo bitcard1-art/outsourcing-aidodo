@@ -6,7 +6,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>EDC AI 콜센터 콘솔 — AI 상담원 6명 병렬·1,200건 배치·판크 PPR | AIDODO AI 아웃소싱</title>
-<meta name="description" content="EDC 중복거래 확인 콜센터의 시범(Mock) 운영 콘솔. AI 상담원 6명 병렬 1라운드, 일일 1,200건 배치 인입·최종처리·카드사 반환 CSV 취합, 판크 PPR 팀장 협의함, 16개 분기 원본 스크립트, 기업 테넌트 전환·복제를 실서버 api.aidodo.kr/v1/edc 로 확인합니다. 시연 테넌트·합성 데이터입니다.">
+<meta name="description" content="EDC 중복거래 확인 콜센터의 시범 운영 콘솔. AI 상담원 6명 병렬 1라운드, 일일 1,200건 배치 인입·최종처리·카드사 반환 CSV 취합, 판크 PPR 팀장 협의함, 16개 분기 원본 스크립트, 기업 테넌트 전환·복제를 실시간 연동으로 확인합니다. 시연 테넌트·합성 데이터입니다.">
 <meta name="author" content="KRSYS Inc. · 고도희 (Head of AI Outsourcing &amp; Contact Center)">
 <meta name="robots" content="noindex,follow">
 <meta name="theme-color" content="#0F172A">
@@ -110,14 +110,14 @@
   </div>
 </header>
 
-<div role="note" aria-label="시범 운영 안내" style="background:#FEF3C7;border-bottom:1px solid #F59E0B;color:#78350F;padding:10px 16px;font-size:12.5px;font-weight:700;text-align:center;line-height:1.5">시범(Mock) · 실제 발신 없음 — 이 콘솔은 시연 테넌트입니다. 음성은 mock(통신사 CID 회선 연결 전)이며 실제 전화 발신·과금은 없습니다. 실제 가맹점 개인정보를 넣지 마십시오.</div>
+<div role="note" aria-label="시범 운영 안내" style="background:#FEF3C7;border-bottom:1px solid #F59E0B;color:#78350F;padding:10px 16px;font-size:12.5px;font-weight:700;text-align:center;line-height:1.5">시범 · 실제 발신 없음 — 이 콘솔은 시연 테넌트입니다. 음성은 시범(통신사 CID 회선 연결 전)이며 실제 전화 발신·과금은 없습니다. 실제 가맹점 개인정보를 넣지 마십시오.</div>
 
 <main id="top">
 
 <!-- ======================= HERO ======================= -->
 <section class="el-hero">
   <div class="container">
-    <p class="el-eyebrow"><span class="dot"></span>시범(Mock) 운영 콘솔 · bpo.aidodo.kr/edc</p>
+    <p class="el-eyebrow"><span class="dot"></span>시범 운영 콘솔 · bpo.aidodo.kr/edc</p>
     <h1 class="el-h1">중복거래 확인은<br><em>AI 여섯 명이 동시에</em> 겁니다</h1>
     <p class="el-lead">AI 상담원 6명이 각자 담당 큐에서 <b>동시에</b> 연결·응대·후처리까지 한 라운드를 돌고, 판크 PPR 기준을 넘는 건만 팀장 협의함에서 멈춥니다. 일일 <b>1,200건</b> 배치는 인입·최종처리·카드사 반환 CSV까지 한 화면에서 끝납니다.</p>
     <div class="el-status" id="statusPills">
@@ -260,7 +260,7 @@
       </label>
       <span class="el-batch-msg" id="batchMsg"></span>
     </div>
-    <p class="el-note">업로드한 CSV는 이 브라우저에서 읽혀 <code>api.aidodo.kr/v1/edc</code> 시연 테넌트로 전송되고, 인입 즉시 마스킹됩니다. 실제 고객 목록을 올릴 때는 담당자와 먼저 협의하십시오.</p>
+    <p class="el-note">업로드한 CSV는 이 브라우저에서 읽혀 시연 테넌트로 전송되고, 인입 즉시 마스킹됩니다. 실제 고객 목록을 올릴 때는 담당자와 먼저 협의하십시오.</p>
 
     <div class="el-batch-grid">
       <div class="el-batch-card">
@@ -367,7 +367,7 @@
   <div class="container el-foot-in">
     <div>
       <p class="el-foot-brand">AIDODO AI 아웃소싱 · EDC AI 콜센터 콘솔</p>
-      <p class="el-foot-sub">실서버: <code>api.aidodo.kr/v1/edc</code> · 저장: 테넌트 격리(SQLite/Supabase) · 음성: mock(통신사 CID 회선 연결 전) · 개인정보 비식별화 v1.2</p>
+      <p class="el-foot-sub">실시간 연동 · 저장: 고객사별 분리 보관 · 음성: 시범(통신사 CID 회선 연결 전) · 개인정보 비식별화 적용</p>
       <p class="el-foot-sub"><a href="/edc/sandbox/">모의 상담 체험(샌드박스)</a> · <a href="https://cloud.aidodo.kr/sales/">AI 영업 대행 콘솔</a> · <a href="/callcenter/">AI 콜센터 콘솔</a> · <a href="/">AI 아웃소싱 홈</a></p>
     </div>
     <p class="el-foot-copy">© 2026 KRSYS Inc. · 문의 고도희 본부장 <a href="mailto:godori@aidodo.kr">godori@aidodo.kr</a></p>

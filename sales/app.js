@@ -238,7 +238,7 @@
   function approvalLines() { return (LIVE.criteria && LIVE.criteria.approvalLines) || (LIVE.catalog && LIVE.catalog.approvalLines) || DEFAULT_APPROVALS; }
   function renderBidCriteria() {
     var cs = criteria();
-    $("bidSub").textContent = (LIVE.criteria ? "api.aidodo.kr/v1/sales-suite · axis/bid-criteria" : "기본 기준 (오프라인)") + " · 5기준 100점";
+    $("bidSub").textContent = (LIVE.criteria ? "실시간 기준" : "기본 기준 (오프라인)") + " · 5기준 100점";
     $("bidBody").innerHTML = cs.map(function (c) {
       var cur = Number(ST.bidScores[c.key] || 3);
       var opts = [1, 2, 3, 4, 5].map(function (n) { return '<option value="' + n + '"' + (n === cur ? " selected" : "") + ">" + n + "점</option>"; }).join("");

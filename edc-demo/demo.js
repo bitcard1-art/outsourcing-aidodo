@@ -871,7 +871,7 @@
     if (EL.actLabel) EL.actLabel.textContent = '통화 종료';
     if (EL.freeInput) EL.freeInput.disabled = true;
     if (EL.btnSend) EL.btnSend.disabled = true;
-    if (EL.actNote) EL.actNote.textContent = '통화가 끝났습니다. 관제 패널에서 캠페인 코드·상담메모·가드레일을 확인하거나, “처음부터”로 다른 분기를 시험하세요.';
+    if (EL.actNote) EL.actNote.textContent = '통화가 끝났습니다. 관제 패널에서 캠페인 코드·상담메모·안전장치를 확인하거나, “처음부터”로 다른 분기를 시험하세요.';
 
     if (res) {
       /* campaign */
@@ -974,7 +974,7 @@
     if (EL.monCampaign) EL.monCampaign.innerHTML = '<p class="camp-empty">통화 진행 중 — 확정 전</p>';
     if (EL.monMemo) EL.monMemo.innerHTML = '<p class="camp-empty">성함 확인 후 자동 작성</p>';
     var lb = document.querySelector('.mon-head .live');
-    if (lb) { lb.innerHTML = '<i></i>시범(Mock)'; lb.style.color = ''; lb.style.background = ''; }
+    if (lb) { lb.innerHTML = '<i></i>시범'; lb.style.color = ''; lb.style.background = ''; }
     document.querySelectorAll('.check-strip li').forEach(function (li) { li.classList.remove('on'); });
     setLive(false);
     state.stop = false;
