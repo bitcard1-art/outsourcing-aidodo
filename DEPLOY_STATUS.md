@@ -1,5 +1,26 @@
 # 배포 상태 — AIDODO AI 아웃소싱 (AI BPO) · bpo.aidodo.kr
 
+## 2026-12-24 (bpo-1st-3) — 🎙️ BPO 1순위 3개 시연 추가 — BPO 4호(커머스 24h 다국어 CS) · BPO 3호(렌탈·가전·제조 AS 접수) · BPO 10호(통화 품질 QA 100% 전수 점검)
+
+- **요청**: 핸드오프 `🎙️ BPO 1순위 3개 시연방 추가 (4호·3호·10호)` — 1호(피부과)·2호(EDC)에 이어 **1순위 나머지 3개도 실제로 눌러 듣고 체험**할 수 있게 만들어 영업·파트너 시연에 바로 쓴다.
+- **백엔드 (`b2b-aidodo-api` `ecb9879`, 서울 Lightsail `.deploy-commit=ecb9879`)**
+  - `src/bpoLive.js` — **`commerce`**: `BPO 4호 · 커머스 24h 다국어 CS`(inbound, KO·EN·VI·JA·ZH) · 주문·배송·교환 일반 안내, **환불·결제 변경·쿠폰 발급은 "담당자 확인 후 처리(사람 이관)"**, 카드번호·비밀번호·인증번호 절대 요구 금지, 첫 응대 AI 고지("본 통화는 AI 상담원이 안내합니다").
+  - `src/bpoLive.js` — **`as_intake`**: `BPO 3호 · 렌탈·가전·제조 AS 고장 접수`(inbound, KO·EN) · 증상 분류 → 간단 자가점검 → 방문 예약 접수 티켓 요약 · **연기·누전·가스·화상 등 안전사고 키워드 시 즉시 중단 → 119·사람 상담**, 분해·임의 수리 안내 금지, 첫 응대 AI 고지.
+  - `src/bpoQaDemo.js` 신규 — **`GET /v1/bpo/qa-demo`** · `/v1/bpo/qa-demo/:id`: **BPO 10호 · 통화 품질(QA) 100% 전수 점검** 공개 시연. **100% 가상 녹취 3건(94점 우수 · 74점 보통 · 52점 주의)**, 6항목 100점 자동 채점(첫 응대 AI 고지 15 · 금지 표현 없음 20 · 문의 해결 여부 20 · 사람 이관 필요·적절성 15 · 민감정보 보호 15 · 응대 태도·종료 15) + AI 요약 + 개선 포인트 + 가상 자막. 실제 인명·개인정보·고객사명 0건, 외부 호출 없음.
+  - `src/app.js` — `/v1/bpo/qa-demo` 라우터 마운트 + capability에 `commerce`·`as_intake`·`bpoQaDemo` 추가. 기존 안전장치·`/v1/edc/*` 보안 가드(`749d2fe`)·`/mcp/public` 9도구 무변경.
+- **프론트 (`bpo.aidodo.kr` `b641d88`)**
+  - **`/in_call/`** — 최상단에 **시나리오 탭 3개**(`BPO 1호 피부과 24h` · `BPO 4호 커머스 24h CS` · `BPO 3호 렌탈·가전 AS 접수`) 추가. 버튼 한 번으로 `workflow=dermatology|commerce|as_intake`를 전환(위젯의 업무 시나리오 select는 탭과 겹쳐 숨김, 언어 선택 KO·EN·JA·VI·ZH 유지) + 시나리오별 안내 문구 전환 + `?wf=` 딥링크.
+  - **`/qa/`** 신규 — BPO 10호 통화 품질(QA) 100% 전수 점검 인터랙티브 시연(`qa/index.html`·`qa.css`·`qa.js`): 가상 녹취 3건 카드 클릭 → 점수·등급·플래그(AI 고지·금지 표현·해결 여부·사람 이관)·**항목별 채점표(근거·감점 사유)**·개선 포인트·AI 요약·가상 자막. 상단 배너 **"가상 예시 · 실제 전화 발신 0건 · 실제 인명·개인정보·고객사명 0건"**. kamf식 하단 접이식(`foot-fold` 2개: AI·개발자용 안내 보기 · AIDODO 패밀리 사이트 보기) + ☰ 레일 통일.
+  - **`/` 메인** — 상단 바로가기 아래 **「시연 5종」 줄**(1호·2호·3호·4호·10호) 추가, EN 번역 키 6개(`demoK`·`demo1`·`demo2`·`demo3`·`demo4`·`demo10`) 추가.
+  - **공용** — `assets/bpo-demo-tabs.js` 신규(탭 전환 + `?wf=` 딥링크, in_call·out_call 공용) · `assets/bpo-live-voice.css`에 탭 스타일 추가(`v=20261224c`) · `/out_call/`에도 다른 시연 링크 추가.
+- **검증**
+  - **단위·계약 테스트**: `node --test test/bpo-live.test.js` **19/19 PASS**(신규 4건 — commerce 등록·안전선, as_intake 등록·안전선, commerce·as_intake WS 1턴, qa-demo 200·94/74/52·금지어 0). 회귀 8개 파일(bpo·bpo-callcenter·bpo-channels·bpo-live·bpoSuite·cs-live·edc-security-guards·in-call) **103/103 PASS**.
+  - **라이브 HTTP**: `GET /v1/bpo/live/status`에 `commerce`·`as_intake` 포함 · `GET /v1/bpo/qa-demo` **HTTP 200(11,307B · 94/74/52)** · `/mcp/public` **9도구 무변경** · `/v1/edc/health` 정상(3.0.0).
+  - **라이브 WSS 1턴 (IP 2/5회)**: `commerce` ko — ready 1,547ms · 오디오 43프레임 565,920B · 자막 **"본 통화는 AI 상담원이 안내합니다. 배송 조회나 교환은 일반 절차에 따라 가능하며, 환불은 담당자 확인 후 처리하겠습니다…"** · `ended client_stop`. `as_intake` ko("세탁기에서 연기가 나요") — ready 891ms · 오디오 50프레임 604,322B · 자막 **"…지금 바로 세탁기 사용을 멈추시고 전원 플러그를 차단해 주세요. 위험할 수 있으니 즉시 119에 연락하시거나 긴급 점검번호로 상담을 받아 주세요."** · `ended client_stop`.
+  - **라이브 브라우저 QA (Playwright, 390×844 · 1440×900)**: `/qa/`·`/in_call/?wf=commerce`·`?wf=as_intake`·`?wf=dermatology`·`/out_call/?wf=edc`·`/edc/`·`/` 모두 **가로 넘침 0px · 콘솔·페이지 오류 0건**. `/qa/` 카드 클릭 74→52→94 전환·채점표 6행·개선 포인트·플래그 정상, `/in_call/` 탭 클릭 시 `workflow`·제목·안내 문구 전환 정상, 메인 EN 전환 시 시연 5종 번역 정상.
+  - **캡처**: `downloads/bpo-1st-priority-demos-390.png` · `downloads/bpo-qa-demo-390.png` · (보조) `downloads/_qa_table_390.png` · `downloads/_qa_detail_1440.png` · `downloads/_bpo-1st-priority-demos-1440.png` · `downloads/_home_demo5_390.png`.
+- **남은 일**: 없음. 외부 전화망(PSTN/Twilio) 발신·문자·메일·결제 0건.
+
 ## 2026-12-24 (bpo1-bpo2) — 🏥 BPO 1호(피부과·성형외과 24h 다국어 AI 고객센터) · BPO 2호(케이알시스 EDC 아웃바운드 업무 센터) 음성 시나리오 등록·배포
 
 - **요청**: 의장 확정 라인업 — BPO 1호(인바운드 대표 사례) = **피부과·성형외과 24시간 다국어 AI 고객센터** (`workflow=dermatology`, 5개국어 KO·EN·JA·VI·ZH), BPO 2호(아웃바운드 대표 사례) = **케이알시스 EDC 업무 센터** (`workflow=edc`, 6단계 중복거래 확인 유지).
