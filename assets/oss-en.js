@@ -682,9 +682,21 @@ window.AX_EN = {
   ul7: "Outbound renewals &amp; churn prevention (27 yrs)",
   dcKicker: "Working leads by task",
   dcH: "Nine tasks, a named lead for each.",
-  dcLead: "Each task has the working lead who designs what the AI does and decides the exceptions. Open that lead's PANC card below — the cards stay open 24 hours. The 08 and 09 desks are staffed by four people each, and Dohee Go, the managing director, coordinates the whole outsourcing line at the bottom.",
+  dcLead: "Each task has the working lead who designs what the AI does and decides the exceptions. Open that lead's PANC card below — the cards stay open 24 hours. The 08 and 09 desks are staffed by four people each, and Dohee Go, the managing director, coordinates the whole outsourcing line — open her card from the division-head card in the contact finder above.",
   dcRegH: "Supporting working leads",
   dcExecRole: "Managing Director, AI Outsourcing (25 yrs) — overall coordination and approval line",
+  dcExecNote: "Overall coordination and approval line — Dohee Go, Managing Director, AI Outsourcing (25 yrs) · open her PANC card from the division-head card in the contact finder above.",
+  dcT8note: "Minseok Jang (customs &amp; FTA) uses the same PANC card as the ④ trade documents &amp; logistics lead — one card per person.",
+  trPancNote: "<b>PANC · 24-hour outsourcing desk</b> — <b>Dohee Go · Head of AI Outsourcing &amp; Contact Center, AIDODO</b>. The AI on the card takes inquiries 24 hours and explains what can be outsourced and what you need to prepare. Only what needs a person's judgement reaches the managing director. The card opens from the division-head card in the contact finder above, and each task's working lead is linked from the working-lead cards above.",
+  svLead1: "Lead: Doyun Kim — open the PANC card →",
+  svLead2: "Lead: Jiyeon Seo — open the PANC card →",
+  svLead3: "Lead: Harin Yoon — open the PANC card →",
+  svLead4: "Lead: Minseok Jang — open the PANC card →",
+  svLead5: "Lead: Minjun Choi — open the PANC card →",
+  svLead6: "Lead: Seongjin Oh — open the PANC card →",
+  svLead7: "Lead: Taeu Jeong — open the PANC card →",
+  svLead8: "Regulatory &amp; certification desk of four — PANC cards →",
+  svLead9: "Public procurement desk of four — PANC cards →",
 
   /* ---------- 2026-12-17 좌측 레일 · 08·09 데스크 · 🥒 피클 · 판크 × 피클 사전 조율 ---------- */
 
@@ -763,7 +775,7 @@ window.AX_EN = {
   sv8hu: "The applicant and signature (local importer or distributor), choice and contracting of the certification body, payment of certification fees",
   sv8out: "Country requirement tables, document checklist, gap report, comparison of certification-body candidates",
   sv8gu: "No approval or certification is guaranteed. AIDODO is not the applicant or a custodian of funds; certification-body and agent fees are paid directly by the client.",
-  sv8pf: "<b>Desk</b> Global regulatory &amp; certification desk, four people — Choe Dohyeon (regulatory documents) · Trần Minh Thư (Vietnam DAV) · Putri Wulandari (Indonesia BPOM) · Jang Minseok (customs &amp; FTA)",
+  sv8pf: "<b>Desk</b> Global regulatory &amp; certification desk, four people — Choe Dohyeon (regulatory documents) · Trần Minh Thư (Vietnam DAV) · Putri Wulandari (Indonesia BPOM) · Jang Minseok (customs &amp; FTA · card under 04)",
 
   sv9h: "Global public procurement &amp; tender desk",
   sv9sub: "Analysis of overseas and public tender notices · eligibility checks · proposal drafts (not bidding and not legal advice)",
