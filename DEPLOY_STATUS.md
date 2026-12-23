@@ -1,5 +1,23 @@
 # 배포 상태 — AIDODO AI 아웃소싱 (AI BPO) · bpo.aidodo.kr
 
+## 2026-12-24 (bpo-3ho-safety) — 🔧 BPO 3호(as_intake) 모순 수정 — 안전 3분기(119 과잉 안내 제거) · 명칭 통일 · 첫 고지 기록 안내 · 요금표 정합
+
+- **요청**: 핸드오프 `🔧 BPO 3호 모순 수정 (초과 단가·문구·누수 119 분리)` — 조사미 `TRACE-950`(`2026-12-24-bpo3-as-intake-deep-research.md`) 발견 핵심 모순 수정·배포.
+- **백엔드 (`b2b-aidodo-api` `a61f9bc`, 서울 Lightsail `.deploy-commit=a61f9bc`)**
+  - `src/bpoLive.js` **`as_intake` 안전 3분기**: ① 가스·CO 의심·연기·불꽃·화재·감전·누전·합선·화상·부상 → 즉시 접수 중단·전원(가스 밸브) 차단/환기 + **119** ② 단순 누수·동파·냉동(`물이 샌다` 등) → **전원·급수 밸브(급수 콕) 차단 + 사람 콜백 접수 (119 아님)** ③ 누수가 콘센트·분전반·차단기·전선·전기 기기에 닿으면 **즉시 119 승격**. "젖은 손"은 119 키워드에서 빼고 전기 안전 안내로만 사용.
+  - 첫 고지에 `"상담 내용은 처리·품질 확인을 위해 기록됩니다."` 추가(AI 고지 + 기록 안내). 명칭을 **`BPO 3호 · 렌탈·가전·제조 AS 고장 접수·방문 예약 접수`**로 통일하고 "기사 배정·방문 확정·수리비 판정은 담당자·기사(고객사) 권한" 명시. 언어 표기 5개국어(KO·EN·JA·VI·ZH)로 정리.
+  - `classifyAsIntakeSafety()`·`AS_INTAKE_SAFETY_DIRECTIVES` — 같은 3분기를 코드로도 분류(WS 텍스트 턴 앞에 3분기 지시 부착). **`AIDODO Voice 1·2·3` 라벨·허용 목록·`/mcp/public` 9도구·`AiEgressGuard`·120초 상한·IP 시간당 5회 무변경.**
+  - `test/bpo-live.test.js` — 안전 3분기 분류 단위 테스트·WS 텍스트 턴 3분기 지시 테스트 추가.
+- **프론트 (`bpo.aidodo.kr` `cbc5941`)**
+  - `/in_call/` 시나리오 탭·위젯 라벨, `/` 메인 시연 5종, `/qa/`, `/out_call/` 표기를 **`AS 고장 접수·방문 예약 접수`**로 통일(EN `demo3` 키 포함). `assets/bpo-demo-tabs.js` 안내문을 3분기 + 기록 안내 + 권한 경계로 교체(`v=20261224b`, `oss-en.js v=20261224demo2`).
+- **요금표 정합** (`work/agents/shared/bpo-mg-benchmark-product-plan-20261224.md` §3-1·§0-3·§5-1·§7·§8-2) — 초과 접수 **350원 → 600원/건**(2,500건: 라이트 79만+1,700×600=181만 > 스탠다드 149만, 잠식 해소), 파일럿 **99만 → 79만**, **"접수 = 웹·메시지 1건, 음성은 포함 분(60/300/600분) 기준"** 명시.
+- **검증**
+  - **단위·회귀**: `node --test test/bpo-live.test.js` **22/22 PASS** · BPO·CS·EDC·in-call 회귀 8파일 **106/106 PASS** · MCP 5파일 **53/53 PASS**.
+  - **라이브**: `GET https://api.aidodo.kr/v1/bpo/live/status` — `as_intake` 라벨 `BPO 3호 · 렌탈·가전·제조 AS 고장 접수·방문 예약 접수`·`max_seconds 120`·`rate_limit_per_hour 5` · 내부 엔진·보이스 코드명 0 · `/health` 200 · `/mcp/public` **9도구 무변경**.
+  - **라이브 브라우저 QA (Playwright, 360×800 · 390×844 · 1440×900)**: `/in_call/?wf=as_intake`·`/in_call/?wf=commerce`·`/?lang=ko`·`/qa/`·`/out_call/?wf=edc` 모두 **가로 넘침 0px · 콘솔·페이지 오류 0건**, 탭 왕복 전환(`commerce`↔`as_intake`)·안내문 갱신 정상.
+  - **캡처**: `downloads/bpo3-safety-in_call-390.png` · `downloads/bpo3-safety-in_call-1440.png`.
+- **남은 일**: 없음. 실제 전화망 발신·과금 0건.
+
 ## 2026-12-24 (bpo-1st-3) — 🎙️ BPO 1순위 3개 시연 추가 — BPO 4호(커머스 24h 다국어 CS) · BPO 3호(렌탈·가전·제조 AS 접수) · BPO 10호(통화 품질 QA 100% 전수 점검)
 
 - **요청**: 핸드오프 `🎙️ BPO 1순위 3개 시연방 추가 (4호·3호·10호)` — 1호(피부과)·2호(EDC)에 이어 **1순위 나머지 3개도 실제로 눌러 듣고 체험**할 수 있게 만들어 영업·파트너 시연에 바로 쓴다.
