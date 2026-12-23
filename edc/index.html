@@ -16,6 +16,7 @@
 <link rel="stylesheet" href="/assets/oss.css?v=20261217staff">
 <link rel="stylesheet" href="/assets/bpo-shell.css?v=20261217crail">
 <link rel="stylesheet" href="/edc/edc-live.css?v=2026121702">
+<link rel="stylesheet" href="/assets/bpo-live-voice.css?v=20261224a">
 <link rel="icon" type="image/png" sizes="64x64" href="/assets/aidodo-favicon-64.png">
 <link rel="icon" type="image/png" sizes="192x192" href="/assets/aidodo-favicon-192.png">
 <link rel="apple-touch-icon" sizes="180x180" href="/assets/aidodo-apple-touch-180.png">
@@ -35,6 +36,7 @@
     <div class="rail-grp">
       <p class="rail-h">이 콘솔<i>EDC console</i></p>
       <a class="rail-a" href="#kpi"><span>오늘의 지표</span><i>KPIs</i></a>
+      <a class="rail-a" href="#live-voice"><span>실시간 음성 시연</span><i>Gemini Live</i></a>
       <a class="rail-a" href="#agents"><span>AI 상담원 6명</span><i>Agents</i></a>
       <a class="rail-a" href="#batch"><span>1,200건 배치</span><i>Batch</i></a>
       <a class="rail-a" href="#ppr"><span>PPR 협의함</span><i>Approvals</i></a>
@@ -110,7 +112,7 @@
   </div>
 </header>
 
-<div role="note" aria-label="시범 운영 안내" style="background:#FEF3C7;border-bottom:1px solid #F59E0B;color:#78350F;padding:10px 16px;font-size:12.5px;font-weight:700;text-align:center;line-height:1.5">시범 · 실제 발신 없음 — 이 콘솔은 시연 테넌트입니다. 음성은 시범(통신사 CID 회선 연결 전)이며 실제 전화 발신·과금은 없습니다. 실제 가맹점 개인정보를 넣지 마십시오.</div>
+<div role="note" aria-label="시범 운영 안내" style="background:#FEF3C7;border-bottom:1px solid #F59E0B;color:#78350F;padding:10px 16px;font-size:12.5px;font-weight:700;text-align:center;line-height:1.5">시범 · 실제 발신 없음 — 이 콘솔은 시연 테넌트입니다. 실시간 음성은 <b>Gemini Live 1 · Aoede</b>(웹 시연 · 실제 전화망 미연결)이며 실제 전화 발신·과금은 없습니다. 실제 가맹점 개인정보를 넣지 마십시오.</div>
 
 <main id="top">
 
@@ -124,6 +126,7 @@
       <span class="pill" id="pillApi"><b>API</b> 확인 중…</span>
       <span class="pill" id="pillDb"><b>DB</b> 확인 중…</span>
       <span class="pill" id="pillTenant"><b>테넌트</b> 확인 중…</span>
+      <span class="pill" id="pillVoice"><b>음성</b> 확인 중…</span>
       <span class="pill" id="pillPpr"><b>PPR</b> 확인 중…</span>
     </div>
     <ul class="el-badges">
@@ -138,6 +141,21 @@
       <a class="btn btn-ghost-light" href="/edc/sandbox/">모의 상담 체험(샌드박스)</a>
     </div>
     <p class="el-hero-note" id="sessionNote">시연 세션 준비 중…</p>
+  </div>
+</section>
+
+<!-- ======================= LIVE VOICE (Gemini Live 1 · Aoede) ======================= -->
+<section class="sec soft" id="live-voice">
+  <div class="container">
+    <div class="el-sec-head">
+      <div>
+        <span class="kicker">실시간 음성 시연 — BPO 공용 엔진</span>
+        <h2 class="sec-h">EDC 업무 시나리오를<br>Gemini Live 1 · Aoede로 들어 봅니다</h2>
+      </div>
+      <p class="el-sec-side">workflow=edc · 실제 전화망 미연결 웹 시연 · 최대 2분</p>
+    </div>
+    <div data-bpo-live data-direction="outbound" data-workflow="edc" data-title="EDC 중복거래 확인 — 아웃바운드 체험 통화" data-sub="AI가 먼저 인사하고 EDC 6단계 스크립트로 진행합니다 · 실제 전화망 미연결" data-tenant="krsys"></div>
+    <p class="el-note">이 시연은 <b>bpo.aidodo.kr 공용 실시간 음성 엔진</b>(<code>/v1/bpo/live/ws?direction=outbound&amp;workflow=edc</code>)을 사용합니다. 실제 전화 발신·과금은 없으며, 실제 가맹점 개인정보를 말하지 마십시오.</p>
   </div>
 </section>
 
@@ -367,7 +385,7 @@
   <div class="container el-foot-in">
     <div>
       <p class="el-foot-brand">AIDODO AI 아웃소싱 · EDC AI 콜센터 콘솔</p>
-      <p class="el-foot-sub">실시간 연동 · 저장: 고객사별 분리 보관 · 음성: 시범(통신사 CID 회선 연결 전) · 개인정보 비식별화 적용</p>
+      <p class="el-foot-sub">실시간 연동 · 저장: 고객사별 분리 보관 · 음성: Gemini Live 1 · Aoede (웹 시연 · 실제 전화망 미연결) · 개인정보 비식별화 적용</p>
       <p class="el-foot-sub"><a href="/edc/sandbox/">모의 상담 체험(샌드박스)</a> · <a href="https://cloud.aidodo.kr/sales/">AI 영업 대행 콘솔</a> · <a href="/callcenter/">AI 콜센터 콘솔</a> · <a href="/">AI 아웃소싱 홈</a></p>
     </div>
     <p class="el-foot-copy">© 2026 KRSYS Inc. · 문의 고도희 본부장 <a href="mailto:godori@aidodo.kr">godori@aidodo.kr</a></p>
@@ -375,7 +393,8 @@
 </footer>
 
 <script src="/assets/bpo-shell.js?v=20261217crail" defer></script>
-<script src="/edc/edc-live.js?v=20261222terms1"></script>
+<script src="/edc/edc-live.js?v=20261224live1"></script>
+<script src="/assets/bpo-live-voice.js?v=20261224a" defer></script>
 <script src="https://cs.aidodo.kr/widget.js" data-site="bpo" defer></script>
 <script src="/assets/aidodo-brand.js?v=20261221b" defer></script>
 </body>

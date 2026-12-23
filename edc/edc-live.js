@@ -141,6 +141,9 @@
         pill($("pillApi"), "API", "연결됨 v" + (h.version || "–"), "ok");
         pill($("pillDb"), "DB", (h.db && h.db.status === "up" ? "정상" : "확인 필요") + " · " + ((h.db && h.db.driver) || "–"), h.db && h.db.status === "up" ? "ok" : "warn");
         pill($("pillTenant"), "테넌트", h.tenant || state.tenant, "ok");
+        var vl = h.voice && h.voice.live;
+        if (vl && vl.label) pill($("pillVoice"), "음성", vl.label + (vl.pstn === false ? " · 웹 시연" : ""), "ok");
+        else pill($("pillVoice"), "음성", (h.voice && h.voice.mode) || "시연", "warn");
         return h;
       })
       .catch(function (err) {

@@ -135,7 +135,9 @@
         pill("pill-api", "ok", "v" + (x.version || "–"));
         pill("pill-db", x.db && x.db.status === "up" ? "ok" : "warn", (x.db && x.db.status === "up" ? "정상" : "확인") + " · " + ((x.db && x.db.driver) || "–"));
         pill("pill-ai", "ok", ((x.agents && x.agents.aiAutonomousRunning) || 0) + "명");
-        pill("pill-voice", (x.voice && x.voice.mode === "live") ? "ok" : "warn", (x.voice && x.voice.mode) || "mock");
+        var vl = x.voice && x.voice.live;
+        if (vl && vl.label) pill("pill-voice", "ok", vl.label + (vl.pstn === false ? " · 웹 시연" : ""));
+        else pill("pill-voice", (x.voice && x.voice.mode === "live") ? "ok" : "warn", (x.voice && x.voice.mode) || "mock");
         $("barDot").className = "dot ok";
       }).catch(function () {
         pill("pill-api", "bad", "연결 실패"); $("barDot").className = "dot bad";
