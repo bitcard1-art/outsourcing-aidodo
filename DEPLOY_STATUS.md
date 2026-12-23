@@ -4,7 +4,7 @@
 
 - **요청**: 핸드오프 `🧹 bpo.aidodo.kr 판크 명함 중복 구조 정리` — 전 사이트 판크 명함 전수 점검(`work/agents/shared/panc-card-dedup-audit-20261223.md`)에서 b2b와 같은 구조 중복 발견 → 의장 지시("다 해놔")에 따라 정리.
 - **원칙**: 1인 1카드 대표 노출. **대표 카드 = `#desk-contacts`(업무별 담당자) 섹션의 실무 담당 카드 1장**, 본부장은 담당 찾기(`.agent-finder`) 기본 본부장 카드(정적 폴백 겸용). 9대 업무(`#svc`) 안에 겹쳐 있던 인라인 판크 카드 블록만 제거하고, 그 자리에 `담당 ○○○ · 판크 명함 보기 →` 링크(`#desk-contacts`, 08·09는 `… 4명 명함 보기 →`)를 남겨 동선·문구 유지.
-- **Before → After** (`index.html` 판크 링크 **40 → 22**, 고유 22명[정적 21 + 위젯 동적 1], 정적 카드 블록 중복 **0**)
+- **Before → After** (`index.html` 판크 링크 **40 → 22**, 고유 21명 — 라이브 DOM은 담당 찾기 동적 1장 포함 23링크·고유 22명, 정적 카드 블록 중복 **0**)
 
   | 인물 | card_id | Before (위치) | After |
   |---|---|---|---|
@@ -22,7 +22,7 @@
   | 박준영 | `cmxqtbje600cl9w8xcltdm3i6` | 2회 — desk-09 `desk-mem`(svc) + 09팀 `desk-mem` | **1회** — 09팀 `desk-mem` |
   | Nguyen Minh Anh | `cmxqtpptk00do9w8xtvdkzebv` | 2회 — desk-09 `desk-mem`(svc) + 09팀 `desk-mem` | **1회** — 09팀 `desk-mem` |
   | 임채원 | `cmxqtxy7f00ei9w8ub54fyc2` | 2회 — desk-09 `desk-mem`(svc) + 09팀 `desk-mem` | **1회** — 09팀 `desk-mem` |
-  | Daniel Miller | `cmxqu7ptx00fh9w8xs5o4r1uj` | 2회 — desk-08/09 (`desk-mem` svc) | **1회** — 09팀 `desk-mem` |
+  | Daniel Miller | `cmxqu7ptx00fh9w8xs5o4r1uj` | 2회 — desk-09 `desk-mem`(svc) + 09팀 `desk-mem` | **1회** — 09팀 `desk-mem` |
 
   - 변화 없음(원래 1회): 실무 지원 5인 `staff-mini`(박현우·강지혜·이수진·윤미래·한서연), 전문 영업 신유라 `staff-card` 1장.
   - `dcLead` 문구 동기화("총괄(고도희 대표)은 위 담당 찾기의 본부장 카드에서"), `sv8pf`에 장민석 "(④ 담당 카드)" 병기, `dcExecNote`·`dcT8note`·`trPancNote` 신설(KO/EN).
