@@ -869,6 +869,8 @@ window.AX_EN = {
   salesR1: "Hospital & franchise 24/7 AI CS BPO Sales Lead",
   salesDir: "AIDODO PANC AI name cards — 100 cards (chair + 99 AI staff incl. 39 specialist sales) — <a href=\"https://panc.krsys.net\" target=\"_blank\" rel=\"noopener\">panc.krsys.net full directory ↗</a>",
   aiDevSummary: "Show notes for AI &amp; developers",
+  footOrg276: "Full 276-agent org chart ↗",
+  footPilot2: "2-week pilot — public terms",
   famSummary: "AIDODO family sites",
   ariaFootNav: "Footer links",
   bizTel: "Tel 1544-7668",
