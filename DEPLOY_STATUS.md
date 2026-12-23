@@ -1,5 +1,14 @@
 # 배포 상태 — AIDODO AI 아웃소싱 (AI BPO) · bpo.aidodo.kr
 
+## 2026-12-24 (bpo1-bpo2) — 🏥 BPO 1호(피부과·성형외과 24h 다국어 AI 고객센터) · BPO 2호(케이알시스 EDC 아웃바운드 업무 센터) 음성 시나리오 등록·배포
+
+- **요청**: 의장 확정 라인업 — BPO 1호(인바운드 대표 사례) = **피부과·성형외과 24시간 다국어 AI 고객센터** (`workflow=dermatology`, 5개국어 KO·EN·JA·VI·ZH), BPO 2호(아웃바운드 대표 사례) = **케이알시스 EDC 업무 센터** (`workflow=edc`, 6단계 중복거래 확인 유지).
+- **백엔드 (`b2b-aidodo-api` `ad5df6b`, 서울 Lightsail `.deploy-commit=ad5df6b`)** — `src/bpoLive.js` 워크플로 레지스트리에 `dermatology` 공식 등록(`direction: inbound`, 표시명 `BPO 1호 · 피부과·성형외과 24시간 다국어 AI 고객센터`) · `edc` 표시명 `BPO 2호 · 케이알시스 EDC 아웃바운드 업무 센터`로 정리 · `dermatology` 프롬프트에 의료법 안전선(진단·처방·수술 결과 보장 금지, 응급 시 119·병원 직접 연락, AI 기본법 고지 "본 통화는 AI 상담원이 안내합니다", 민감정보 금지, 내부 원가·키·tenant_id 비노출) · `inbound` 외 인바운드 업무에 케이알시스 지식팩 미혼입 · 안전장치 무변경(`gemini-live-1` 고정, duplex 차단, 120초, IP당 시간당 5회, `/mcp/public` 9도구 무변경).
+- **프론트 (`bpo.aidodo.kr` `b049ad6`)** — 공용 위젯 `assets/bpo-live-voice.js·css`(`v=20261224b`)에 선택형 업무 시나리오·언어 상자 추가(2개 이상일 때만 표시) · `/in_call/` 최상단 = **BPO 1호 피부과·성형외과 24h 다국어 AI 고객센터** 기본 + 언어 5개(KO·EN·JA·VI·ZH) + 기존 케이알시스 지식팩 인바운드 선택 · `/out_call/`·`/edc/` = **BPO 2호 · 케이알시스 EDC 아웃바운드 업무 센터** 표기 통일(기능 무손상).
+- **검증** — `node --test test/bpo-live.test.js` **15/15 PASS**(dermatology 등록·표시명·5개국어·의료법 안전선·지식팩 미혼입·WS 1턴) · 회귀 cs-live 9/9·in-call 14/14·edcSuite 5/5 · 라이브 `GET /v1/bpo/live/workflows`에 `dermatology`·`edc` 표시명 확인 · 라이브 WSS 실측 `workflow=dermatology` ko 1턴(자막 "본 통화는 AI 상담원이 안내합니다…" · 오디오 56프레임 686,880B · ready 943ms · ended client_stop) · en 1턴("Hello, this call is guided by an AI agent…" · 48프레임) · 라이브 Playwright 3화면×360/390/1440 **가로 넘침 0px · 콘솔 오류 0**.
+- **캡처**: `downloads/bpo1-dermatology-390.png` · `downloads/bpo1-dermatology-1440.png` · QA `work/_bpo1_live_qa.py`.
+- 외부 전화망 발신·문자·메일·결제 0건.
+
 ## 2026-12-23 (panc-dedup) — 🧹 판크 명함 중복 정리 — 1인 1카드 (b2b `7062cf9` 동일 원칙)
 
 - **요청**: 핸드오프 `🧹 bpo.aidodo.kr 판크 명함 중복 구조 정리` — 전 사이트 판크 명함 전수 점검(`work/agents/shared/panc-card-dedup-audit-20261223.md`)에서 b2b와 같은 구조 중복 발견 → 의장 지시("다 해놔")에 따라 정리.
