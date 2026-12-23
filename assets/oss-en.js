@@ -885,7 +885,7 @@ window.AX_EN = {
   demoK: "5 demos",
   demo1: "No.1 · Dermatology &amp; plastic surgery 24h",
   demo2: "No.2 · EDC outbound",
-  demo3: "No.3 · Rental &amp; appliance AS intake",
+  demo3: "No.3 · Rental &amp; appliance AS intake &amp; visit booking",
   demo4: "No.4 · Commerce 24h CS",
   demo10: "No.10 · Call quality QA",
   ecoTradeName: "AIDODO Trade · AI trade market",
