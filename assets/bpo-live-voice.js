@@ -1,11 +1,13 @@
-/* BPO 공용 실시간 음성 엔진 위젯 — Gemini Live 1 + Aoede (bpo.aidodo.kr · cloud.aidodo.kr)
+/* BPO 공용 실시간 음성 엔진 위젯 — AIDODO Voice 1·2 (bpo.aidodo.kr · cloud.aidodo.kr)
  *
- * 서버: wss://api.aidodo.kr/v1/bpo/live/ws?direction=inbound|outbound&workflow=<id>&lang=ko&tenant=krsys
+ * 서버: wss://api.aidodo.kr/v1/bpo/live/ws?direction=inbound|outbound&workflow=<id>&lang=ko&tenant=krsys&voice=voice_1|voice_2
  *   - direction=inbound  : 고객(사용자)이 먼저 말을 걸면 AI가 응대
  *   - direction=outbound : 연결 직후 AI가 먼저 인사·안건 발화(서버 선제 발화 트리거)
- *   - workflow: dermatology(BPO 1호) | inbound | outbound | edc(BPO 2호) | (서버에 등록된 다른 업무 시나리오)
+ *   - workflow: dermatology(BPO 1호) | inbound | outbound | edc(BPO 2호) | commerce(BPO 4호) | as_intake(BPO 3호) | (서버에 등록된 다른 업무 시나리오)
+ *   - voice: voice_1(AIDODO Voice 1 · 경쾌한 여성 · 빠른 응대) | voice_2(AIDODO Voice 2 · 부드러운 여성 · 병원·뷰티/CS) | voice_3(AIDODO Voice 3 · 또렷한 여성 · 커머스·기업/안내)
  * 안전장치: 1회 최대 120초(서버 강제 종료 + 화면 카운트다운) · IP당 시간당 5회(서버) · API 키는 서버에만.
  * 실제 전화망(PSTN) 발신 아님 — 웹 음성 시연. 실제 발신·과금 없음.
+ * 내부 엔진/보이스 코드명은 화면에 절대 노출하지 않는다 — 자체 브랜드 AIDODO Voice 라벨만 쓴다.
  *
  * 쓰는 법 (자동 마운트):
  *   <div data-bpo-live data-direction="outbound" data-workflow="edc" data-title="EDC 아웃바운드 체험 통화"></div>
@@ -26,9 +28,30 @@
     workflow: "",
     lang: "ko",
     tenant: "krsys",
+    voice: "",
     maxSeconds: 120
   };
   var LANG_LABELS = { ko: "한국어", en: "English", ja: "日本語", vi: "Tiếng Việt", zh: "中文" };
+  // 자체 브랜드 음성만 노출한다. 화면에 내부 엔진·보이스 코드명을 쓰지 않는다.
+  var VOICE_OPTIONS = [
+    { id: "voice_1", label: "AIDODO Voice 1", detail: "경쾌한 여성 · 빠른 응대" },
+    { id: "voice_2", label: "AIDODO Voice 2", detail: "부드러운 여성 · 병원·뷰티/CS" },
+    { id: "voice_3", label: "AIDODO Voice 3", detail: "또렷한 여성 · 커머스·기업/안내" }
+  ];
+  var WORKFLOW_DEFAULT_VOICE = {
+    dermatology: "voice_2",
+    commerce: "voice_3",
+    as_intake: "voice_3",
+    edc: "voice_3",
+    inbound: "voice_1",
+    outbound: "voice_1"
+  };
+  function isKnownVoice(id) { return id === "voice_1" || id === "voice_2" || id === "voice_3"; }
+  function defaultVoiceFor(wf) { return WORKFLOW_DEFAULT_VOICE[String(wf || "").toLowerCase()] || "voice_1"; }
+  function voiceLabel(id) {
+    for (var i = 0; i < VOICE_OPTIONS.length; i++) if (VOICE_OPTIONS[i].id === id) return VOICE_OPTIONS[i].label;
+    return "AIDODO Voice 1";
+  }
 
   function b64(buf) {
     var bytes = new Uint8Array(buf), bin = "", chunk = 0x8000;
@@ -61,7 +84,7 @@
     var onEvent = typeof o.onEvent === "function" ? o.onEvent : function () {};
     var E = {
       active: false, ready: false, finalized: false, model: "", direction: o.direction, workflow: o.workflow,
-      voice: o.voice || "Aoede", maxSec: o.maxSeconds, remain: o.maxSeconds, deadline: 0,
+      voice: o.voice || defaultVoiceFor(o.workflow), voiceLabel: "", maxSec: o.maxSeconds, remain: o.maxSeconds, deadline: 0,
       ws: null, stream: null, captureCtx: null, captureSrc: null, captureProc: null,
       playCtx: null, playAt: 0, sources: [], uiTimer: null, speaking: false, rateRemaining: null, rateLimit: null,
       error: null
@@ -167,6 +190,7 @@
         E.direction = m.direction || E.direction;
         E.workflow = m.workflow || E.workflow;
         E.voice = m.voice || E.voice;
+        E.voiceLabel = m.voice_label || voiceLabel(E.voice);
         E.maxSec = Number(m.max_seconds) || o.maxSeconds; E.remain = E.maxSec;
         E.deadline = Date.now() + E.maxSec * 1000;
         E.rateRemaining = m.rate_remaining; E.rateLimit = m.rate_limit_per_hour;
@@ -239,6 +263,7 @@
         if (o.direction) q.push("direction=" + encodeURIComponent(o.direction));
         if (o.workflow) q.push("workflow=" + encodeURIComponent(o.workflow));
         if (o.tenant) q.push("tenant=" + encodeURIComponent(o.tenant));
+        if (o.voice) q.push("voice=" + encodeURIComponent(o.voice));
         var url = wsBase(o.api) + "/v1/bpo/live/ws?" + q.join("&");
         var ws;
         try { ws = new WebSocket(url); } catch (e) {
@@ -320,16 +345,30 @@
     var langList = (el.getAttribute("data-langs") || "").split(",").map(function (s) { return s.trim().toLowerCase(); }).filter(Boolean);
     if (langList.indexOf(lang) < 0) langList.unshift(lang);
     var multiWf = wfOpts.length > 1, multiLang = langList.length > 1;
+    // 음성 선택 — AIDODO Voice 1·2·3 자체 브랜드만 보여준다(data-voices 로 일부만 제한 가능).
+    var voiceAttr = (el.getAttribute("data-voice") || "").trim();
+    var voiceOptions = VOICE_OPTIONS.slice();
+    var voiceListAttr = el.getAttribute("data-voices") || "";
+    if (voiceListAttr) {
+      var vIds = voiceListAttr.split(",").map(function (s) { return s.trim().toLowerCase(); }).filter(isKnownVoice);
+      if (vIds.length) voiceOptions = VOICE_OPTIONS.filter(function (o) { return vIds.indexOf(o.id) >= 0; });
+    }
+    var defaultVoice = isKnownVoice(voiceAttr) ? voiceAttr : defaultVoiceFor(workflow);
+    if (!voiceOptions.some(function (o) { return o.id === defaultVoice; })) defaultVoice = voiceOptions.length ? voiceOptions[0].id : "voice_1";
+    var multiVoice = voiceOptions.length > 1;
     var curWfLabel = title;
     for (var wj = 0; wj < wfOpts.length; wj++) { if (wfOpts[wj].id === workflow) { curWfLabel = multiWf ? wfOpts[wj].label : title; break; } }
     var pickHtml = "";
-    if (multiWf || multiLang) {
+    if (multiWf || multiLang || multiVoice) {
       pickHtml = '<div class="blv-pick">' +
         (multiWf ? '<label class="blv-f"><span>업무 시나리오</span><select class="blv-sel" data-b="wf">' +
           wfOpts.map(function (o) { return '<option value="' + esc(o.id) + '"' + (o.id === workflow ? ' selected' : '') + '>' + esc(o.label) + '</option>'; }).join("") +
           '</select></label>' : "") +
         (multiLang ? '<label class="blv-f"><span>언어</span><select class="blv-sel" data-b="lang">' +
           langList.map(function (l) { return '<option value="' + esc(l) + '"' + (l === lang ? ' selected' : '') + '>' + esc(LANG_LABELS[l] || l.toUpperCase()) + '</option>'; }).join("") +
+          '</select></label>' : "") +
+        (multiVoice ? '<label class="blv-f"><span>음성 (AIDODO Voice)</span><select class="blv-sel" data-b="voice">' +
+          voiceOptions.map(function (o) { return '<option value="' + esc(o.id) + '"' + (o.id === defaultVoice ? ' selected' : '') + '>' + esc(o.label + ' · ' + o.detail) + '</option>'; }).join("") +
           '</select></label>' : "") +
         '</div>';
     }
@@ -338,7 +377,7 @@
       '<div class="blv" id="' + idp + '">' +
       '  <div class="blv-head">' +
       '    <div class="blv-ht"><b data-b="title">' + esc(curWfLabel) + '</b>' +
-      '      <span class="blv-badge">Gemini Live 1 · Aoede</span>' +
+      '      <span class="blv-badge" data-b="vbadge">' + esc(voiceLabel(defaultVoice)) + '</span>' +
       '      <span class="blv-badge soft">웹 시연 · 실제 전화망 미연결</span>' +
       '    </div>' +
       '    <p class="blv-sub">' + esc(sub) + ' · 최대 2분 · IP당 시간당 5회</p>' +
@@ -365,17 +404,23 @@
     var q = function (k) { return el.querySelector('[data-b="' + k + '"]'); };
     var panel = q("panel"), tx = q("tx"), st = q("state"), timer = q("timer"), err = q("err"), meta = q("meta");
     var startBtn = q("start"), sendBtn = q("send"), textIn = q("text"), endBtn = q("end"), closeBtn = q("close");
-    var wfSel = q("wf"), langSel = q("lang"), titleEl = q("title");
+    var wfSel = q("wf"), langSel = q("lang"), voiceSel = q("voice"), titleEl = q("title"), vbadge = q("vbadge");
     var eng = null, curLine = null, uiTick = null;
 
     function curWorkflow() { return wfSel ? wfSel.value : workflow; }
     function curLang() { return langSel ? langSel.value : lang; }
-    function setPickers(disabled) { if (wfSel) wfSel.disabled = !!disabled; if (langSel) langSel.disabled = !!disabled; }
+    function curVoice() { return voiceSel ? voiceSel.value : defaultVoice; }
+    function syncVoiceBadge() { if (vbadge) vbadge.textContent = voiceLabel(curVoice()); }
+    function setPickers(disabled) { if (wfSel) wfSel.disabled = !!disabled; if (langSel) langSel.disabled = !!disabled; if (voiceSel) voiceSel.disabled = !!disabled; }
     if (wfSel) wfSel.addEventListener("change", function () {
       if (titleEl) titleEl.textContent = wfSel.options[wfSel.selectedIndex] ? wfSel.options[wfSel.selectedIndex].textContent : title;
+      var dflt = defaultVoiceFor(wfSel.value);
+      if (voiceSel && isKnownVoice(dflt) && voiceOptions.some(function (o) { return o.id === dflt; })) voiceSel.value = dflt;
+      syncVoiceBadge();
       setState("대기 — 시작을 누르면 연결합니다"); showError("");
     });
     if (langSel) langSel.addEventListener("change", function () { setState("대기 — 시작을 누르면 연결합니다"); showError(""); });
+    if (voiceSel) voiceSel.addEventListener("change", function () { syncVoiceBadge(); setState("대기 — 시작을 누르면 연결합니다"); showError(""); });
 
     function setState(text) { if (st) st.textContent = text || ""; }
     function showError(msg) { if (!err) return; err.hidden = !msg; err.textContent = msg ? ("⚠️ " + msg) : ""; }
@@ -395,14 +440,15 @@
     }
     function setTimer(sec) { if (timer) { timer.textContent = fmt(sec); timer.className = "blv-timer" + (sec <= 15 ? " soon" : ""); } }
 
-    function buildEngine(wf, lng) {
+    function buildEngine(wf, lng, vce) {
       return window.BpoLiveVoice.createEngine({
-        api: api, direction: direction, workflow: wf, lang: lng, tenant: tenant,
+        api: api, direction: direction, workflow: wf, lang: lng, tenant: tenant, voice: vce,
         onEvent: function (ev) {
           if (ev.type === "connecting") { setState("연결 중…"); showError(""); panel.hidden = false; tx.innerHTML = ""; curLine = null; startBtn.disabled = true; setPickers(true); endBtn.hidden = false; }
           else if (ev.type === "ready") {
             setTimer(ev.max_seconds || 120);
-            meta.textContent = "model: " + (ev.model || "–") + " · 방향 " + (ev.direction || "–") + " · 워크플로 " + (ev.workflow || "–") + " · 언어 " + (ev.lang || lng || "–") +
+            if (vbadge && ev.voice_label) vbadge.textContent = ev.voice_label;
+            meta.textContent = "음성: " + (ev.voice_label || voiceLabel(ev.voice)) + " · 방향 " + (ev.direction || "–") + " · 워크플로 " + (ev.workflow || "–") + " · 언어 " + (ev.lang || lng || "–") +
               (ev.rate_remaining !== undefined ? " · 남은 횟수 " + ev.rate_remaining + "/" + ev.rate_limit_per_hour : "");
             setState(ev.first_speaker === "ai" ? "AI가 먼저 인사합니다 — 잠시만요" : "듣고 있어요 — 말씀해 주세요");
           } else if (ev.type === "opening") {
@@ -421,7 +467,7 @@
           } else if (ev.type === "mic_denied") {
             showError("마이크를 쓸 수 없어 입력창으로 이어갑니다 (" + (ev.code || "mic") + "). 주소창의 마이크 권한에서 허용하면 음성으로 대화할 수 있습니다.");
           } else if (ev.type === "model_fallback") {
-            if (meta) meta.textContent += " · 모델 전환 " + ev.from + " → " + ev.to;
+            if (meta) meta.textContent += " · 음성 엔진 자동 전환(백업)";
           } else if (ev.type === "notice") {
             setState(ev.message || "");
           } else if (ev.type === "error") {
@@ -441,7 +487,7 @@
     startBtn.addEventListener("click", function () {
       showError("");
       if (eng) { try { eng.stop(); } catch (e) {} eng = null; }
-      eng = buildEngine(curWorkflow(), curLang());
+      eng = buildEngine(curWorkflow(), curLang(), curVoice());
       eng.start();
     });
     endBtn.addEventListener("click", function () { if (eng) eng.stop(); });
@@ -458,7 +504,7 @@
     for (var i = 0; i < els.length; i++) mount(els[i]);
   }
 
-  window.BpoLiveVoice = { createEngine: createEngine, mount: mount, mountAll: mountAll, version: "1.1.0" };
+  window.BpoLiveVoice = { createEngine: createEngine, mount: mount, mountAll: mountAll, voiceOptions: VOICE_OPTIONS, version: "1.2.0" };
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", mountAll);
   else mountAll();
 })();

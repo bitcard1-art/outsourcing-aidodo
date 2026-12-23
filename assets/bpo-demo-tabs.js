@@ -4,7 +4,7 @@
  *  - 페이지에 .bpo-demo-tab[data-demo-wf] 버튼이 있으면 클릭으로 시나리오를 바로 전환(탭).
  *  - ?wf=<id> 로 들어오면 그 시나리오로 시작한다(in_call · out_call 공용).
  *  - 탭이 있으면 위젯 자체의 업무 시나리오 select 는 숨기고 언어 select 는 그대로 둔다.
- * 서버·키·발신 없음 — 위젯의 기존 WebSocket(Gemini Live 1 · Aoede) 연결만 그대로 쓴다.
+ * 서버·키·발신 없음 — 위젯의 기존 WebSocket(AIDODO Voice 1·2·3) 연결만 그대로 쓴다.
  */
 (function () {
   "use strict";

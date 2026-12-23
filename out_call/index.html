@@ -13,7 +13,7 @@
 <link rel="preconnect" href="https://api.aidodo.kr" crossorigin>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <link rel="stylesheet" href="/assets/console.css?v=20261217staff">
-<link rel="stylesheet" href="/assets/bpo-live-voice.css?v=20261224c">
+<link rel="stylesheet" href="/assets/bpo-live-voice.css?v=20261224d">
 <link rel="icon" type="image/png" sizes="64x64" href="/assets/aidodo-favicon-64.png">
 <link rel="icon" type="image/png" sizes="192x192" href="/assets/aidodo-favicon-192.png">
 <link rel="apple-touch-icon" sizes="180x180" href="/assets/aidodo-apple-touch-180.png">
@@ -55,7 +55,7 @@
   </div>
 </div>
 
-<div role="note" aria-label="시범 운영 안내" style="background:#FEF3C7;border-bottom:1px solid #F59E0B;color:#78350F;padding:9px 16px;font-size:12.5px;font-weight:700;text-align:center;line-height:1.5">시범 · 실제 발신 없음 — 이 콘솔은 시연 테넌트입니다. 실시간 음성은 <b>Gemini Live 1 · Aoede</b>(웹 시연 · 실제 전화망 미연결)이며 발신 시도는 6가지 발신 안전 기준 판정과 연결 시뮬레이션까지입니다. 실제 전화 발신·과금은 없습니다.</div>
+<div role="note" aria-label="시범 운영 안내" style="background:#FEF3C7;border-bottom:1px solid #F59E0B;color:#78350F;padding:9px 16px;font-size:12.5px;font-weight:700;text-align:center;line-height:1.5">시범 · 실제 발신 없음 — 이 콘솔은 시연 테넌트입니다. 실시간 음성은 <b>AIDODO Voice 1·2·3</b>(웹 시연 · 실제 전화망 미연결)이며 발신 시도는 6가지 발신 안전 기준 판정과 연결 시뮬레이션까지입니다. 실제 전화 발신·과금은 없습니다.</div>
 
 
 <div class="op-owner">
@@ -68,10 +68,10 @@
   <div class="op-col">
 
     <section class="card" id="live-voice">
-      <div class="card-h"><h2>🎙️ BPO 2호 · 케이알시스 EDC 아웃바운드 업무 센터</h2><span class="sub">아웃바운드 대표 사례 · Gemini Live 1 · Aoede · BPO 공용 엔진(/v1/bpo/live/ws)</span></div>
+      <div class="card-h"><h2>🎙️ BPO 2호 · 케이알시스 EDC 아웃바운드 업무 센터</h2><span class="sub">아웃바운드 대표 사례 · AIDODO Voice 1·2·3 · 공용 실시간 음성 엔진(/v1/bpo/live/ws)</span></div>
       <div class="card-b">
         <div data-bpo-live data-direction="outbound" data-workflow="outbound"
-             data-workflows="outbound|아웃바운드 일반 안내;edc|BPO 2호 · 케이알시스 EDC 아웃바운드 업무 센터"
+             data-workflows="outbound|아웃바운드 일반 안내;edc|BPO 2호 · 케이알시스 EDC 아웃바운드 업무 센터" data-voices="voice_1,voice_2,voice_3" data-voice="voice_1"
              data-title="아웃바운드 체험 통화"
              data-sub="AI가 먼저 인사하고 안내를 시작합니다 · 업무 시나리오에서 BPO 2호(케이알시스 EDC 중복거래 확인 6단계)를 고를 수 있습니다"
              data-tenant="krsys"></div>
@@ -195,7 +195,7 @@
 </main>
 
 <script src="/out_call/out_call.js?v=20261224live1"></script>
-<script src="/assets/bpo-live-voice.js?v=20261224b" defer></script>
+<script src="/assets/bpo-live-voice.js?v=20261224c" defer></script>
 <script src="/assets/bpo-demo-tabs.js?v=20261224a" defer></script>
 <script src="/assets/aidodo-brand.js?v=20261221b" defer></script>
 </body>

@@ -277,7 +277,7 @@
         b.rag && b.rag[0] ? "근거 " + b.rag[0].doc + " · " + b.rag[0].section : (b.reply ? null : "")].filter(Boolean).join(" · ");
       logTurn("ai", b.reply || "(답변 없음)", meta);
       $("srcChip").hidden = false;
-      $("srcChip").textContent = (b.source === "gemini" ? "Gemini" : "규칙 폴백") + (b.elapsed_ms ? " · " + b.elapsed_ms + "ms" : "");
+      $("srcChip").textContent = (b.source === "gemini" ? "AI 응답" : "규칙 폴백") + (b.elapsed_ms ? " · " + b.elapsed_ms + "ms" : "");
       C.history.push({ role: "ai", text: b.reply || "" });
       setState("🎙 듣는 중 — 말씀하세요", "live");
       if (C.ttsOn) speak(b.reply || "");
