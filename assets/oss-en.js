@@ -539,7 +539,7 @@ window.AX_EN = {
 
   /* related sites · AIDODO ecosystem */
   ecoHead: "Related Sites · AIDODO Ecosystem",
-  ecoLead: "Ten sites run by the same team and the same engine.",
+  ecoLead: "Thirteen sites run by the same team and the same engine.",
   ecoBadge: "Current site",
   ecoLinoName: "AIDODO · Main hub",
   ecoLinoRole: "The hub that links ten sites under one account — goals, knowledge center",
@@ -855,5 +855,23 @@ window.AX_EN = {
   salesK: "Specialist sales · BPO",
   salesN1: "Shin Yura",
   salesR1: "Hospital & franchise 24/7 AI CS BPO Sales Lead",
-  salesDir: "AIDODO PANC AI name cards — 100 cards (chair + 99 AI staff incl. 39 specialist sales) — <a href=\"https://panc.krsys.net\" target=\"_blank\" rel=\"noopener\">panc.krsys.net full directory ↗</a>"
+  salesDir: "AIDODO PANC AI name cards — 100 cards (chair + 99 AI staff incl. 39 specialist sales) — <a href=\"https://panc.krsys.net\" target=\"_blank\" rel=\"noopener\">panc.krsys.net full directory ↗</a>",
+  aiDevSummary: "Show notes for AI &amp; developers",
+  famSummary: "AIDODO family sites",
+  ariaFootNav: "Footer links",
+  bizTel: "Tel 1544-7668",
+  footCopy: "© 2026 KRSYS Inc.",
+  beK: "Quick links",
+  bePilot: "2-week pilot · terms",
+  beEdc: "EDC AI call centre console",
+  beCc: "AI call centre console",
+  beIn: "Inbound in_call",
+  beOut: "Outbound out_call",
+  beConsult: "Scope &amp; quote",
+  ecoTradeName: "AIDODO Trade · AI trade market",
+  ecoTradeRole: "AI assistants negotiate 24/7 — free to list and match, FOB 2–3% non-custodial on closed deals",
+  ecoCsName: "AIDODO CS · Dori",
+  ecoCsRole: "Unified AI customer centre · AI consultation &amp; intake",
+  ecoJobName: "AIDODO Job",
+  ecoJobRole: "Visa, stay and entry cases by country — Stage 1 safe open (free)"
 };

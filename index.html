@@ -343,7 +343,7 @@
   ]
 }
 </script>
-<link rel="stylesheet" href="assets/oss.css?v=20261221sales">
+<link rel="stylesheet" href="assets/oss.css?v=20261223clean1">
 <link rel="stylesheet" href="/assets/legal.css?v=20261212a">
 <link rel="stylesheet" href="assets/bpo-shell.css?v=20261217drawer">
 <style>
@@ -470,40 +470,6 @@ html[lang="en"] .nav-links a { font-size: 12.4px; padding: 8px 7px; letter-spaci
   @media (max-width:760px){ .bpo-rail .rail-nav{columns:1;} }
 </style></noscript>
 
-<a class="pilot-bar" href="/pilot-2week/" aria-label="2주 파일럿 · 요금 조건 보기">
-  <span class="pb-in">
-    <span class="pb-tag" data-i18n="pbPilotTag" style="background:#B08344;color:#1B1408">공개 기준</span>
-    <span class="pb-txt"><b data-i18n="pbPilotT" style="color:#fff">2주 파일럿 · 트랙 A/B · EDC 보안</b><span data-i18n="pbPilotS" style="color:#c9d3e1"> — 오픈테스트 0원·자동 결제 없음 · 24시간 1차 AI 응대 → 사람 단가 승인 · 5개국어</span></span>
-    <span class="pb-go" data-i18n="pbPilotGo" style="color:#e7c58d">2주 파일럿 · 요금 조건 보기 →</span>
-  </span>
-</a>
-
-<a class="pilot-bar" href="/edc/" aria-label="EDC AI 콜센터 콘솔 열기">
-  <span class="pb-in">
-    <span class="pb-tag" data-i18n="pbTag" style="background:#B45309;color:#fff">시범</span>
-    <span class="pb-txt"><b data-i18n="pbT">EDC AI 콜센터 콘솔</b><span data-i18n="pbS"> — 시범 · 실제 발신 없음 · AI 상담원 6명 병렬 · 1,200건 배치 · 판크 PPR 협의함</span></span>
-    <span class="pb-go" data-i18n="pbGo">bpo.aidodo.kr/edc →</span>
-  </span>
-</a>
-
-<a class="pilot-bar cc-bar" href="/callcenter/" aria-label="AI 콜센터 운영 콘솔 열기" style="background:#0F172A;color:#e6ecf6;border-color:#1e293b">
-  <span class="pb-in">
-    <span class="pb-tag" data-i18n="pbCcTag" style="background:#B45309;color:#fff">시범</span>
-    <span class="pb-txt"><b data-i18n="pbCcT" style="color:#fff">AI 콜센터 콘솔 (시범)</b><span data-i18n="pbCcS" style="color:#9fb3d1"> — 시범 · 실제 발신 없음 · 인바운드·아웃바운드 큐, DNC, 판크 상담원, 자연음성 웹 콜</span></span>
-    <span class="pb-go" style="color:#d9b47a">bpo.aidodo.kr/callcenter →</span>
-  </span>
-</a>
-
-<!-- BPO 통합 운영실 — 위탁사별 in_call · out_call · CS 콘솔 -->
-<div class="bpo-ops-strip" style="background:#F8FAFC;border-bottom:1px solid #E3E8F0">
-  <div style="max-width:1180px;margin:0 auto;display:flex;gap:8px;padding:8px 20px;align-items:center;flex-wrap:wrap">
-    <span style="font-size:11.5px;font-weight:800;color:#0F172A;letter-spacing:.01em" data-i18n="opsStripT">🏢 BPO 통합 운영실</span>
-    <a class="btn btn-primary btn-sm" href="/in_call/" data-i18n="opsStripIb">📞 인바운드 콘솔 (in_call)</a>
-    <a class="btn btn-sm" href="/out_call/" style="border:1px solid #CBD5E1" data-i18n="opsStripOb">📢 아웃바운드 콘솔 (out_call)</a>
-    <a class="btn btn-sm" href="/callcenter/" style="border:1px solid #CBD5E1" data-i18n="opsStripCc">🎧 콜센터 콘솔 (큐·DNC)</a>
-    <span style="margin-left:auto;font-size:11.5px;color:#5B667A" data-i18n="opsStripN">위탁사 전환 · api.aidodo.kr 실서버</span>
-  </div>
-</div>
 
 <header class="site-header">
   <div class="nav-inner">
@@ -556,6 +522,20 @@ html[lang="en"] .nav-links a { font-size: 12.4px; padding: 8px 7px; letter-spaci
 
 <main id="top">
 
+<!-- 2026-12-23 · 상단 중복 배너 4개를 1줄 바로가기로 압축 (원문 배너는 하단 AI·개발자용 안내 접힘으로 이동) -->
+<nav class="bpo-entry" aria-label="주요 바로가기 · Quick links">
+  <div class="container">
+    <span class="be-k" data-i18n="beK">바로가기</span>
+    <a href="/pilot-2week/" data-i18n="bePilot">2주 파일럿 · 요금 조건</a>
+    <a href="/edc/" data-i18n="beEdc">EDC AI 콜센터 콘솔</a>
+    <a href="/callcenter/" data-i18n="beCc">AI 콜센터 콘솔</a>
+    <a href="/in_call/" data-i18n="beIn">인바운드 in_call</a>
+    <a href="/out_call/" data-i18n="beOut">아웃바운드 out_call</a>
+    <a href="/consult/" data-i18n="beConsult">업무 협의·견적</a>
+  </div>
+</nav>
+
+
 <!-- ======================= HERO ======================= -->
 <section class="hero">
   <div class="hero-in container">
@@ -564,16 +544,11 @@ html[lang="en"] .nav-links a { font-size: 12.4px; padding: 8px 7px; letter-spaci
       <div>
         <h1 class="hero-h" data-i18n="heroH">직원을 한 명 더<br><em>채용해야 합니까?</em></h1>
         <p class="hero-answer" data-i18n="heroAnswer">그 자리를 먼저 <b>2주 동안 AI에게 직접 맡겨 보시고</b>, 결과를 보고 채용 여부를 결정하십시오. 잘 되면 뽑지 않아도 되고, 못 미치면 원래대로 돌아갑니다.</p>
-        <p class="hero-lead" data-i18n="heroLead">반복 업무·콜센터·CS·해외영업을 통째로 위탁하세요. <strong>AX Cloud</strong> 엔진 위에서 AI가 24시간 실행하고, <strong>예외·승인만 귀사 담당자에게</strong> 넘깁니다. 채용 공고도, 교육 기간도, 야간 당직도 필요 없습니다. 국내는 물론 해외 중소기업도 영문·국문 24시간 접수로 CS·해외영업·수출입 서류·리서치를 맡길 수 있습니다.</p>
         <div class="hero-actions">
           <a class="btn btn-light" href="#inquiry" data-i18n="btnInquiry">위탁 문의하기</a>
           <a class="btn btn-card-light" href="/pilot-2week/" data-i18n="btnPilotPage">2주 파일럿 · 요금 조건 보기 →</a>
-          <a class="btn btn-ghost-light" href="/consult/" data-i18n="btnConsult">업무 협의·견적 접수</a>
-          <a class="btn btn-card-light" href="#desk-contacts" data-i18n="btnPanc">업무별 담당자 명함 보기 ↗</a>
-          <a class="btn btn-ghost-light" href="#price" data-i18n="btnPilot">2주 파일럿 보기</a>
+          <a class="btn btn-ghost-light" href="#desk-contacts" data-i18n="btnPanc">업무별 담당자 명함 보기 ↗</a>
         </div>
-        <p class="hero-cloud" data-i18n="heroCloud"><b>직접 운영할지, 통째로 맡길지 고민된다면</b> — 같은 엔진을 우리 회사에 설치하는 <a href="https://cloud.aidodo.kr" target="_blank" rel="noopener">AX Cloud · cloud.aidodo.kr</a>와의 차이를 <a href="#compare">무엇을 사는가</a>에서 먼저 확인하세요. 도구는 사고 운영은 우리 팀이 하는 쪽(Cloud)과, 운영까지 넘기는 쪽(BPO)입니다.</p>
-        <p class="hero-note" data-i18n="heroNote">업무별 담당자 판크 명함은 24시간 열려 있습니다 · 이메일 <a href="mailto:godori@aidodo.kr">godori@aidodo.kr</a></p>
       </div>
       <aside class="hero-card" aria-label="위탁 구조 요약">
         <h2 data-i18n="hcKicker">위탁 구조 세 층</h2>
@@ -608,7 +583,6 @@ html[lang="en"] .nav-links a { font-size: 12.4px; padding: 8px 7px; letter-spaci
           <div class="v" data-i18n="f4v"><span data-i18n="nmGodohui">고도희</span><small>AI 아웃소싱·콜센터 본부장 · 총괄 대표 (25년 차)</small></div>
         </div>
       </div>
-      <p id="pilot-2week-facts" data-i18n="pilotFacts" style="margin:12px 0 18px;padding:11px 14px;border:1px solid rgba(176,131,68,.45);border-radius:11px;background:rgba(176,131,68,.13);color:#E6EBF2;font-size:12.5px;line-height:1.7"><b style="color:#E7C58D">2주 파일럿 공개 기준</b> — 오픈테스트 0원·자동 결제 없음 · 트랙 A 월정액 / 트랙 B 순마진 50:50 성과 연동 · 월정액·성과 연동 다국어(베트남·일본·미국) AI 해외영업 대행 · 24시간 1차 AI 응대(영어·일본어·베트남어) → 다음 날 사람 단가 승인·견적 발송 · 5개국어 · EDC(카드 중복거래 확인) 보안 분리: 마스킹·감사기록, 보류 해제·취소·카드사 전문 송신은 별도 승인 · 소상공인 주문·예약 응대 + 만족도 조사(KAMF 연계) · <a href="/pilot-2week/" style="color:#E7C58D;font-weight:700;white-space:nowrap">2주 파일럿 · 요금 조건 보기 →</a></p>
     </div>
   </div>
 </section>
@@ -888,6 +862,714 @@ html[lang="en"] .nav-links a { font-size: 12.4px; padding: 8px 7px; letter-spaci
   </div>
 </section>
 
+
+<!-- ======================= PROCESS ======================= -->
+
+<section class="sec" id="process">
+  <div class="container">
+    <div class="sec-head reveal">
+      <span class="kicker" data-i18n="pcKicker">위탁 절차</span>
+      <h2 class="sec-h" data-i18n="pcH">진단에서 정기 운영까지<br>네 단계</h2>
+      <p class="sec-lead" data-i18n="pcLead">처음부터 업무를 전부 넘기지 않습니다. 한두 개 업무를 골라 2주 돌려 보고, 숫자를 확인한 뒤 넓힙니다. 파일럿에서 본 처리량과 예외 비율이 월정액 견적의 근거가 됩니다.</p>
+    </div>
+    <ul class="flow reveal">
+      <li><span class="st">STEP 01</span><span class="tt" data-i18n="pc1t">업무 진단 · 범위 확정</span><span class="dd" data-i18n="pc1d">무엇을 맡길지, 무엇을 남길지 문서로 나눕니다 · 1주</span></li>
+      <li><span class="st">STEP 02</span><span class="tt" data-i18n="pc2t">2주 Shadow Run 파일럿</span><span class="dd" data-i18n="pc2d">업무 1~2개를 기존 방식과 나란히 돌려 비교 · 파일럿 유료 99만~150만 원, 본계약 전환 시 전액 차감</span></li>
+      <li><span class="st">STEP 03</span><span class="tt" data-i18n="pc3t">월정액 BPO 전환</span><span class="dd" data-i18n="pc3d">파일럿 수치로 처리량·예외 비율을 정하고 월 단위 계약</span></li>
+      <li><span class="st">STEP 04</span><span class="tt" data-i18n="pc4t">정기 운영 · 개선</span><span class="dd" data-i18n="pc4d">월간 리포트, 스크립트·기준 갱신, 업무 범위 확장</span></li>
+    </ul>
+    <div class="callout reveal" style="margin-top:20px" data-i18n="pcCallout"><b>파일럿에서 확인하는 숫자.</b> 처리 건수, 1차 응대까지 걸린 시간, 사람이 개입한 비율, 다시 문의가 온 비율. 이 네 가지를 리포트로 드리고, 숫자를 보고 본 계약 여부를 정하시면 됩니다.</div>
+
+      </div>
+</section>
+
+
+
+<!-- ======================= PRICE ======================= -->
+<section class="sec soft" id="price">
+  <div class="container">
+    <div class="sec-head reveal">
+      <span class="kicker" data-i18n="pkKicker">요금 구조</span>
+      <h2 class="sec-h" data-i18n="pkH">사람에게 맡길 때의 시세와<br>나란히 놓고 봅니다</h2>
+      <p class="sec-lead" data-i18n="pkLead">전담 인력 1명을 주간으로 두는 월정액, 콜당 단가, 무역 BPO 월정액 — 같은 일을 사람에게 맡길 때의 국내 시세입니다(2026년 12월 조사 기준). AIDODO AI BPO는 그 옆에 야간·주말과 기록을 얹고, 아래 구간으로 제안합니다. 시작 단위인 2주 파일럿은 유료 99만~150만 원이고, 본계약으로 전환하면 파일럿 비용을 전액 차감합니다. 국내·해외 중소기업 모두 같은 구간에서 시작하며, 원화와 USD 근사치를 함께 표기합니다.</p>
+    </div>
+    <div class="callout reveal" style="margin-top:16px" id="pilot-price"><b data-i18n="ppB">런칭 기념 3개월 무료(2027년 1~3월) — 플랫폼 이용료 0원·무료 상담·10분 데모로 시작하고, 4월부터 2주 파일럿은 유료 99만~150만 원(부가세 별도)입니다.</b>
+      <span data-i18n="ppS"> 2027-01-01~03-31 동안은 결제 없이 무료로 시작하며 2027-04-01부터 정상 요금이 적용됩니다(결제 전 사전 안내). 정상 요금 기간에는 업무 1~2개를 2주간 기존 방식과 나란히 돌려 처리량·정확도·예외율을 실측하고, 종료일에 결과 리포트를 드립니다. 본계약으로 전환하면 파일럿 비용을 월 위탁 운영료에서 전액 차감해, 그대로 진행하시면 추가 비용이 되지 않습니다.</span>
+      <div style="margin-top:8px"><a class="link-arrow" href="/pilot-2week/" data-i18n="ppLink">2주 파일럿 · 요금 조건 보기 →</a></div></div>
+    <div class="tbl-wrap reveal">
+      <table class="tbl">
+        <thead>
+          <tr>
+            <th data-i18n="mkTh1">업무</th>
+            <th data-i18n="mkTh2">기존 인력 · BPO 시세</th>
+            <th data-i18n="mkTh3">AIDODO AI BPO (제안)</th>
+            <th data-i18n="mkTh4">차이</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="rowh" data-i18n="mk1a">CS · 1차 응대</td>
+            <td data-i18n="mk1b">전담 1명 주간 월 190~230만 원<small>주간 근무 · 야간·주말은 별도</small></td>
+            <td class="price" data-i18n="mk1c">월 99만 원대 ~ 150만 원대*<small>24시간 응대 (야간·주말 포함)<br>약 $750 ~ $1,150+ /월 (USD 근사치)</small></td>
+            <td data-i18n="mk1d">인력 1명 시세보다 낮은 월정액으로 24시간을 덮습니다</td>
+          </tr>
+          <tr>
+            <td class="rowh" data-i18n="mk2a">콜센터 정형 OB</td>
+            <td data-i18n="mk2b">콜당 900~1,500원<small>건수에 비례해 비용이 늘어남</small></td>
+            <td class="price" data-i18n="mk2c">콜당 900~1,300원 (볼륨 구간별)<small>2주 파일럿 후 볼륨 확정 · 전수 녹취 + TRACE 판정 로그 포함<br>건당 약 $0.7 ~ $1.1 (USD 근사치)</small></td>
+            <td data-i18n="mk2d">파일럿 실측으로 단가와 볼륨을 정하고, 판정 근거를 남깁니다</td>
+          </tr>
+          <tr>
+            <td class="rowh" data-i18n="mk5a">해외 영업 · 바이어 발굴</td>
+            <td data-i18n="mk5b">전담 1명 주간 월 190~230만 원<small>수출입·영업 겸임 · 주간 근무</small></td>
+            <td class="price" data-i18n="mk5c">트랙 A: 월 운영비 150만~300만 원 + 세팅비 200만~500만 원(1회) + 성사 수수료 FOB 5~7%*<small>표준 월정액 · 2주 파일럿 99만~150만 원(전환 시 차감) · 약 $1,100~$2,200+/월 (USD 근사치)<br>트랙 B: 순마진 50:50 공동사업형 · 0원 파일럿</small></td>
+            <td data-i18n="mk5d">트랙 A(월정액) 또는 트랙 B(순마진 50:50·0원 파일럿) 중 선택 — 보유 바이어 32,379개사·인콰이어리 40,230건에서 후보를 추려 접촉까지 실행합니다</td>
+          </tr>
+          <tr>
+            <td class="rowh" data-i18n="mk3a">무역 · 수출입</td>
+            <td data-i18n="mk3b">월 70~159만 원<small>서류·연락 범위에 따라</small></td>
+            <td class="price" data-i18n="mk3c">월 99만 원대 ~ 159만 원대*<small>선적 서류 검증 · 포워딩 비교 포함<br>약 $750 ~ $1,200+ /월 (USD 근사치)</small></td>
+            <td data-i18n="mk3d">같은 구간에서 서류 검증과 포워딩 비교까지 포함합니다</td>
+          </tr>
+          <tr>
+            <td class="rowh" data-i18n="mk4a">재무 · 정산 · 통합</td>
+            <td data-i18n="mk4b">건별 · 인력별 견적<small>범위가 정해지지 않으면 단가도 정해지지 않음</small></td>
+            <td class="price" data-i18n="mk4c">월 85만 원대 ~ 250만 원대*<small>대조·초안·마감 준비까지 (이체·결제 실행 제외)<br>범위·연동 건수에 따라 구간 안에서 확정 · 약 $650 ~ $1,900+ /월 (USD 근사치)</small></td>
+            <td data-i18n="mk4d">금액이 걸린 실행은 사람이 하고, 대조와 초안을 AI가 맡습니다</td>
+          </tr>
+          <tr>
+            <td class="rowh" data-i18n="mk6a">리서치 · DB · 정기 브리핑</td>
+            <td data-i18n="mk6b">건별 외주 견적<small>업종·지역·표본 수에 따라 달라짐</small></td>
+            <td class="price" data-i18n="mk6c">월 99만 원대 ~ 159만 원대*<small>잠재고객 DB · 정기 브리핑 포함<br>약 $750 ~ $1,200+ /월 (USD 근사치)</small></td>
+            <td data-i18n="mk6d">국내 10.8만·해외 3.2만 DB 위에서 만들어 첫 주부터 납품합니다</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="callout reveal" style="margin-top:16px" data-i18n="mkNote"><b>시세 기준.</b> 위 시세는 2026년 12월 국내 인력·BPO 외주 시세 조사 값이며, 지역·업종·계약 기간·업무 범위에 따라 달라집니다. 우리 제안 금액은 <b>범위 확정 전 제안치</b>이고, 모든 금액은 부가세 별도입니다. 한국 고객사는 세금계산서·VAT 별도, 해외 고객사는 USD 인보이스로 정산하며, 표시한 USD는 환산 근사치입니다.</div>
+
+    
+    
+
+
+    <div class="sec-head reveal" style="margin-top:46px">
+      <span class="kicker" data-i18n="pgKicker">패키지</span>
+      <h3 class="sec-h sub-h" data-i18n="pgH">네 가지 패키지로 제안합니다</h3>
+      <p class="sec-lead" data-i18n="pgLead">업무를 통째로 맡기는 단위입니다. 파일럿으로 실측한 뒤 월정액으로 전환하고, 범위가 넓어지면 통합 패키지로 묶습니다.</p>
+    </div>
+    <div class="price-grid four reveal">
+      <article class="price-card on">
+        <span class="pc-k" data-i18n="pg1k">01 · CS</span>
+        <h3 data-i18n="pg1n">CS · 1차 응대 BPO</h3>
+        <p class="pc-sub" data-i18n="pg1sub">24시간 1차 응대 (야간·주말 포함)</p>
+        <ul>
+          <li data-i18n="pg1l1">FAQ · 주문 · 배송 · 예약 조회</li>
+          <li data-i18n="pg1l2">사람에게 넘길 케이스 분류와 에스컬레이션</li>
+          <li data-i18n="pg1l3">일일 응대 로그 · 월간 리포트</li>
+          <li data-i18n="pg1l4">환불·보상은 사람 승인</li>
+        </ul>
+        <p class="pc-price" data-i18n="pg1p">월 99만 원대 ~ 150만 원대*<small>인력 1명(주간) 시세 대비 절감 구조 · VAT 별도<br>약 $750 ~ $1,150+ /월 (USD 근사치)</small></p>
+      </article>
+      <article class="price-card">
+        <span class="pc-k" data-i18n="pg2k">02 · OB</span>
+        <h3 data-i18n="pg2n">콜센터 정형 OB BPO</h3>
+        <p class="pc-sub" data-i18n="pg2sub">확인 · 안내 · 예약 · 일괄해제 구간</p>
+        <ul>
+          <li data-i18n="pg2l1">정형 스크립트 · 확인 항목 수집</li>
+          <li data-i18n="pg2l2">전수 녹취 + TRACE 판정 로그</li>
+          <li data-i18n="pg2l3">EDC 콜센터 모델 기반 설계 (가동 실적 아님)</li>
+          <li data-i18n="pg2l4">파일럿 실측 후 단가 확정</li>
+        </ul>
+        <p class="pc-price" data-i18n="pg2p">2주 파일럿(99만~150만 원) 또는 콜당 900~1,300원<small>2주 파일럿 후 볼륨 확정 · VAT 별도<br>건당 약 $0.7 ~ $1.1 (USD 근사치)</small></p>
+      </article>
+      <article class="price-card">
+        <span class="pc-k" data-i18n="pg3k">03 · 무역</span>
+        <h3 data-i18n="pg3n">무역 · 수출입 BPO</h3>
+        <p class="pc-sub" data-i18n="pg3sub">선적 서류 검증 · 포워딩 비교</p>
+        <ul>
+          <li data-i18n="pg3l1">상업송장 · 패킹리스트 · HS코드 점검</li>
+          <li data-i18n="pg3l2">포워더 3~5곳 동일 기준 RFQ와 비교표</li>
+          <li data-i18n="pg3l3">바이어·거래처 영문 회신</li>
+          <li data-i18n="pg3l4">b2b.aidodo.kr B2B 소싱 데스크 연계</li>
+        </ul>
+        <p class="pc-price" data-i18n="pg3p">월 99만 원대 ~ 159만 원대*<small>서류·연락 범위에 따라 · VAT 별도<br>약 $750 ~ $1,200+ /월 (USD 근사치)</small></p>
+      </article>
+      <article class="price-card">
+        <span class="pc-k" data-i18n="pg4k">04 · 통합</span>
+        <h3 data-i18n="pg4n">재무 · 정산 · 통합 BPO</h3>
+        <p class="pc-sub" data-i18n="pg4sub">업무 범위·연동 건수에 따라 구간 안에서 확정</p>
+        <ul>
+          <li data-i18n="pg4l1">청구 · 세금계산서 발행 초안</li>
+          <li data-i18n="pg4l2">입금 대조 · 미수금 리스트</li>
+          <li data-i18n="pg4l3">월 마감 준비 · 정산 대조표</li>
+          <li data-i18n="pg4l4">이체·결제 실행은 제외 (사람 승인)</li>
+        </ul>
+        <p class="pc-price" data-i18n="pg4p">월 85만 원대 ~ 250만 원대*<small>업무 범위·연동 건수 확인 후 구간 안에서 확정 · VAT 별도<br>약 $650 ~ $1,900+ /월 (USD 근사치)</small></p>
+      </article>
+    </div>
+
+    
+
+    <div class="callout reveal" style="margin-top:18px" data-i18n="pkFoot"><b>*</b> 표시 금액은 범위 확정 전 제안 금액이며 부가세 별도입니다. 건당·성과형은 처리 건수·회신 시간·전환처럼 측정 가능한 지표를 문서로 합의한 뒤 적용하고, 측정 기준이 합의되지 않은 성과형 계약은 하지 않습니다. 최종 금액은 업무 범위·건수 확인 후 확정합니다. 결제·환불·계약 확정은 AI 단독 실행이 불가하며 고객사 승인선을 거칩니다.</div>
+
+    <div class="calc reveal" id="bpoCalc">
+      <div class="calc-head">
+        <span class="kicker" data-i18n="clKicker">비용 절감 계산기</span>
+        <h3 class="sec-h sub-h" data-i18n="clH">우리 회사 AI 아웃소싱 비용 절감 계산기</h3>
+        <p class="sec-lead" data-i18n="clLead">지금 그 일을 맡고 있는 사람 수와 위탁 가능 비율을 움직여 보십시오. 위탁 대상 인건비와 BPO 연간 비용을 나란히 계산해 보여 드립니다.</p>
+      </div>
+      <div class="calc-grid">
+        <div class="calc-left">
+          <div class="cf">
+            <div class="cf-top"><label for="calcPeople" data-i18n="clL1">현재 업무 담당자 수</label><output class="cf-val" id="calcPeopleOut" for="calcPeople">3명</output></div>
+            <input class="cf-range" type="range" id="calcPeople" min="1" max="30" step="1" value="3">
+          </div>
+          <div class="cf">
+            <div class="cf-top"><label for="calcCost" data-i18n="clL2">1인당 연간 총비용 (급여·4대보험·복리후생)</label><output class="cf-val" id="calcCostOut" for="calcCost">3,500만 원</output></div>
+            <input class="cf-range" type="range" id="calcCost" min="2000" max="6000" step="100" value="3500">
+          </div>
+          <div class="cf">
+            <div class="cf-top"><label for="calcRatio" data-i18n="clL3">AI에게 위탁 가능한 비율</label><output class="cf-val" id="calcRatioOut" for="calcRatio">70%</output></div>
+            <input class="cf-range" type="range" id="calcRatio" min="30" max="100" step="5" value="70">
+          </div>
+          <div class="cf">
+            <div class="cf-top"><label for="calcBpo" data-i18n="clL4">BPO 월 견적 수준</label><output class="cf-val" id="calcBpoOut" for="calcBpo">월 120만 원</output></div>
+            <input class="cf-range" type="range" id="calcBpo" min="99" max="199" step="1" value="120">
+            <p class="cf-hint" data-i18n="clHint">월정액 구간(CS 99만~150만 원 · 무역 99만~159만 원) 안에서 움직여 보십시오. 부가세 별도.</p>
+          </div>
+        </div>
+        <div class="calc-right" aria-live="polite">
+          <div class="cr-tile">
+            <span class="cr-k" data-i18n="clR1k">현재 위탁 대상 연간 인건비 환산</span>
+            <span class="cr-v" id="calcLabor">7,350만 원</span>
+            <span class="cr-s" id="calcLaborSub">3명 × 3,500만 원 × 70%</span>
+          </div>
+          <div class="cr-tile">
+            <span class="cr-k" data-i18n="clR2k">BPO 연간 비용</span>
+            <span class="cr-v" id="calcBpoYear">1,440만 원</span>
+            <span class="cr-s" id="calcBpoSub">월 120만 원 × 12개월 (VAT 별도)</span>
+          </div>
+          <div class="cr-tile">
+            <span class="cr-k" data-i18n="clR3k">예상 효율 여력 (연간)</span>
+            <span class="cr-v" id="calcGap">5,910만 원</span>
+            <span class="cr-s" id="calcGapSub">재배치·채용 대체 기준 약 2.1명분</span>
+          </div>
+          <div class="calc-bars" aria-hidden="true">
+            <div class="cbar"><span class="cb-track"><i id="calcBarLabor" style="width:100%"></i></span><span class="cb-cap" data-i18n="clBar1">인건비 환산</span></div>
+            <div class="cbar"><span class="cb-track"><i class="bpo" id="calcBarBpo" style="width:19.6%"></i></span><span class="cb-cap" data-i18n="clBar2">BPO 연간 비용</span></div>
+          </div>
+          <p class="calc-caveat" data-i18n="clCaveat"><b>잠재 효율 가치입니다.</b> 인력 재배치·추가 채용 방지 기준의 잠재 효율 가치이며, 실제 현금 절감액이 아닙니다. 최종 견적은 2주 파일럿 실측과 업무 범위 확인 후 확정됩니다.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+
+<!-- ======================= 판크 × 피클 사전 조율 ======================= -->
+<section class="sec soft" id="pre-concierge">
+  <div class="container">
+    <!-- 판크 × 피클 3줄 사용 가이드 (사전 조율 바로 위) -->
+    <div class="pn3 reveal" id="pn3">
+      <p class="pn3-k" data-i18n="pn3K">🥒 판크 × 피클 3줄 사용 가이드</p>
+      <ol class="pn3-l">
+        <li><span class="pn3-n">1</span><b data-i18n="pn3T1">판크에 물어보기</b><span class="pn3-d" data-i18n="pn3D1">위탁 범위나 비용이 궁금하면 <a href="https://panc.krsys.net" target="_blank" rel="noopener noreferrer">판크(panc.krsys.net)</a> 담당 AI 명함에게 먼저 질문</span></li>
+        <li><span class="pn3-n">2</span><b data-i18n="pn3T2">사전 조율하기</b><span class="pn3-d" data-i18n="pn3D2">업무·물량·준비물을 맞추고 조율 초안 만들기</span></li>
+        <li><span class="pn3-n">3</span><b data-i18n="pn3T3">내 피클로 넘기기</b><span class="pn3-d" data-i18n="pn3D3">연결 키 한 번만 주면 피클이 대신 접수 (확정은 사람 승인)</span></li>
+      </ol>
+      <p class="pn3-f" data-i18n="pn3F">피클이 없어도 아래 일반 위탁 문의 폼으로 바로 신청할 수 있습니다.</p>
+    </div>
+    <div class="sec-head reveal">
+      <span class="kicker" data-i18n="pnKicker">판크 × 피클 사전 조율</span>
+      <h2 class="sec-h" data-i18n="pnH">위탁 상담 전에,<br>두 AI가 범위와 승인선을 먼저 맞춥니다</h2>
+      <p class="sec-lead" data-i18n="pnLead">업무 위탁은 “무엇을 맡기고 무엇을 남기는가”에서 갈립니다. 담당자와 전화하기 전에 <b>내 피클</b>이 이 데스크의 <b>판크</b>와 먼저 묻고 답할 수 있게, 업무·물량·보유 자료·사람이 확정할 항목을 한 화면에서 정리합니다. 여기서 나오는 것은 <b>합의안 초안</b>이며, 접수·가격·계약은 사람이 확인한 뒤에만 진행됩니다.</p>
+    </div>
+
+    <div class="flow three reveal">
+      <div>
+        <span class="n">01</span>
+        <h3 data-i18n="pnS1H">내 기준과 선을 먼저 적습니다</h3>
+        <p data-i18n="pnS1P">업무·월 물량·보유 자료와 “이건 사람이 확정한다”는 항목을 고릅니다. 결제·서명·최종가·법정 신고는 처음부터 승인선 밖입니다.</p>
+      </div>
+      <div>
+        <span class="n">02</span>
+        <h3 data-i18n="pnS2H">판크가 범위와 포함량을 대조합니다</h3>
+        <p data-i18n="pnS2P">공개된 요금·포함량 기준으로 초과분과 준비물 누락을 표시하고, 그 업무 담당 판크 명함으로 바로 연결합니다. 없는 단가나 실적은 만들지 않습니다.</p>
+      </div>
+      <div>
+        <span class="n">03</span>
+        <h3 data-i18n="pnS3H">합의안 한 장을 사람이 승인합니다</h3>
+        <p data-i18n="pnS3P">정리된 초안을 피클에 넘기면 위임 토큰(bpo:submit)으로 접수까지 실행합니다. 가격·계약·결제는 대표 승인 뒤에만 나갑니다.</p>
+      </div>
+    </div>
+
+    <div class="pn-board" id="pnBoard">
+      <div class="pn-form">
+        <h3 data-i18n="pnFormH">사전 조율 입력</h3>
+        <p class="sub" data-i18n="pnFormSub">업무와 물량을 고르면 포함량·초과분·준비물을 그 자리에서 계산해 초안으로 만들어 드립니다.</p>
+        <a class="pn-desk" id="pnDesk" href="https://panc.krsys.net/c/cmxoamvkj00caexbtngguovkx" target="_blank" rel="noopener"></a>
+        <div class="pn-field">
+          <label for="pnTask" data-i18n="pnTaskL">맡길 업무</label>
+          <select id="pnTask">
+            <option value="ob_call" data-i18n="pnOpt1">01 아웃바운드 콜센터 (정형 OB)</option>
+            <option value="cs_24h" selected data-i18n="pnOpt2">02 24시간 고객 CS · 1차 응대</option>
+            <option value="global_sales" data-i18n="pnOpt3">03 해외 영업 · 바이어 발굴</option>
+            <option value="trade_docs" data-i18n="pnOpt4">04 수출입 서류 · 물류 수배</option>
+            <option value="finance_assist" data-i18n="pnOpt5">05 재무 · 경리 · 정산 보조</option>
+            <option value="research_brief" data-i18n="pnOpt6">06 리서치 · DB 구축 · 정기 브리핑</option>
+            <option value="sales_outsourcing" data-i18n="pnOpt7">07 AI 영업 대행 아웃소싱</option>
+            <option value="regulatory" data-i18n="pnOpt8">08 수출입 규제·인증 BPO 데스크</option>
+            <option value="procurement" data-i18n="pnOpt9">09 해외 공공조달·입찰 대응 데스크</option>
+          </select>
+        </div>
+        <div class="pn-row2">
+          <div class="pn-field">
+            <label for="pnVol" data-i18n="pnVolL">월 처리 건수</label>
+            <input id="pnVol" type="number" min="0" step="100" value="2000" inputmode="numeric">
+          </div>
+          <div class="pn-field">
+            <label for="pnStart" data-i18n="pnStartL">희망 착수일</label>
+            <input id="pnStart" type="date">
+          </div>
+        </div>
+        <div class="pn-checks" id="pnChecks"></div>
+        <div class="pn-acts">
+          <button type="button" class="btn btn-primary btn-sm" id="pnCopy" data-i18n="pnBtnCopy">초안 복사해 피클로</button>
+          <button type="button" class="btn btn-outline btn-sm" id="pnPickle" data-i18n="pnBtnPickle">🥒 피클 연동 열기</button>
+          <a class="btn btn-outline btn-sm" href="#inquiry" data-i18n="pnBtnForm">문의 폼으로</a>
+        </div>
+        <p class="pn-note" data-i18n="pnNote">초안은 이 화면에서 계산한 값입니다. 접수·가격·계약은 담당자 확인과 승인 뒤에 확정되며, 위탁 범위에서 결제·이체·계약 서명·법정 신고·최종 가격 확정은 제외입니다.</p>
+      </div>
+      <div class="pn-out">
+        <p class="pn-tag" data-i18n="pnTag">합의안 초안 · 사람 승인 전</p>
+        <h3 style="margin-top:10px" data-i18n="pnOutH">이렇게 정리됐습니다</h3>
+        <p class="sub" data-i18n="pnOutSub">왼쪽에서 업무·물량·보유 자료를 바꾸면 바로 다시 계산합니다.</p>
+        <div id="pnOut"></div>
+        <p class="pn-note" data-i18n="pnOutNote">실서버 연동: 피클(또는 다른 AI 비서)은 위임 토큰으로 <b>bpo_submit_task</b>(scope bpo:submit)를 실행해 접수까지 진행할 수 있습니다. MCP https://api.aidodo.kr/mcp</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ======================= FAQ ======================= -->
+<section class="sec soft" id="faq">
+  <div class="container">
+    <div class="faq-wrap reveal">
+      <div class="faq-head">
+        <span class="kicker" data-i18n="fqKicker">FAQ</span>
+        <h3 style="margin-top:12px" data-i18n="fqH">자주 묻는 질문</h3>
+        <p data-i18n="fqSub">직원 감축·기준 준수·기록 보관·시작 범위·파일럿 비용·해외 협업에 대해 실제로 가장 많이 받는 질문입니다.</p>
+      </div>
+      <div class="faq-list">
+        <details class="faq">
+          <summary data-i18n="q1">직원을 줄이는 서비스인가요?</summary>
+          <div class="faq-a" data-i18n="a1">아닙니다. 반복 업무를 AI에게 넘기고, 사람은 예외 처리·판단·승인에 집중하는 구조입니다. 위탁 범위는 업무 단위로 문서에 적고, 그 밖의 일은 지금처럼 귀사 담당자가 합니다.</div>
+        </details>
+        <details class="faq">
+          <summary data-i18n="q2">우리 회사의 가격·납기·응대 기준은 어떻게 지켜지나요?</summary>
+          <div class="faq-a" data-i18n="a2">계약 전에 귀사 기준을 문서로 정리해 지식베이스에 등록합니다. 승인선 밖의 실행은 차단되고, 가격·납기·계약 조건의 확정은 사람이 합니다. 누가 무엇을 확정했는지는 기록으로 남습니다.</div>
+        </details>
+        <details class="faq">
+          <summary data-i18n="q3">통화·대화 기록과 고객 정보는 어떻게 보관하나요?</summary>
+          <div class="faq-a" data-i18n="a3">업무별로 기록 항목·보관 기간·파기 절차를 계약서에 명시합니다. 위탁 업무 수행 목적 외로 쓰지 않고 제3자에게 제공하지 않습니다. 고객사 지식베이스는 고객사 자산이며, 계약 종료 시 반출·파기 절차를 협의해 정합니다.</div>
+        </details>
+        <details class="faq">
+          <summary data-i18n="q4">어떤 업무부터 맡길 수 있나요?</summary>
+          <div class="faq-a" data-i18n="a4">하루에 여러 번 반복되고, 판단 기준이 문서로 정리될 수 있고, 결과를 사람이 한 번 확인하면 되는 업무가 맞습니다. 문의 응대·주문 확인·정형 안내·수출입 서류 점검처럼 경계가 분명한 업무부터 2주 파일럿으로 시작합니다.</div>
+        </details>
+        <details class="faq">
+          <summary data-i18n="q5">해외 응대나 수출입 서류도 함께 맡길 수 있나요?</summary>
+          <div class="faq-a" data-i18n="a5">가능합니다. 해외 영업·바이어 발굴·영문 대응·수출입 서류·포워딩 비교는 b2b.aidodo.kr B2B 소싱 데스크가 같은 승인선과 같은 기록 위에서 협업합니다. 국내 업무만 위탁해도 되고, 해외만 따로 맡겨도 됩니다.</div>
+        </details>
+        <details class="faq">
+          <summary data-i18n="q6">책임은 어디까지 지나요?</summary>
+          <div class="faq-a" data-i18n="a6">위탁 범위 안에서 AI가 승인선 안에서 처리한 결과의 운영 책임은 케이알시스가 집니다. 반대로 승인선 밖에서 고객사가 직접 내린 결정, 고객사가 제공한 자료의 정확성, 법정 신고 의무는 고객사 책임입니다. 두 경계와 사고 처리 절차(기록 제출 → 원인 확인 → 재발 방지)를 계약서에 조항으로 명시합니다.</div>
+        </details>
+        <details class="faq">
+          <summary data-i18n="q7">Shadow Run 파일럿은 무엇인가요?</summary>
+          <div class="faq-a" data-i18n="a7">기존 방식과 AI 방식을 2주간 나란히 돌려 같은 건에 대한 결과를 비교하는 검증입니다. 처리량·정확도·예외 비율을 보고 차이가 확인된 구간만 넘깁니다. 런칭 기념 3개월 무료(2027년 1~3월)에는 플랫폼 이용료 0원과 무료 상담·10분 데모로 먼저 시작하고, 2027-04-01부터 정상 요금이 적용됩니다. 정상 요금 기간의 파일럿은 유료 99만~150만 원(부가세 별도)이고, 본계약으로 전환하면 전액 차감됩니다. 기준에 못 미치면 그 업무는 넘기지 않고 원래대로 되돌리며, 일괄 투입은 하지 않습니다.</div>
+        </details>
+        <details class="faq">
+          <summary data-i18n="q8">2주 파일럿 비용은 얼마인가요?</summary>
+          <div class="faq-a" data-i18n="a8">런칭 기념 3개월 무료(2027년 1~3월) 동안에는 2027-01-01~03-31 플랫폼 이용료 0원과 무료 상담·10분 데모로 시작하고, 2027-04-01부터 정상 요금이 적용됩니다(결제 전 사전 안내). 정상 요금 기간의 2주 파일럿은 유료로 99만~150만 원입니다(부가세 별도). 업무 1~2개의 지식베이스·에이전트 구축과 종료일 실측 리포트가 포함되며, 본계약으로 전환하면 파일럿 비용을 월 위탁 운영료에서 전액 차감합니다. 결과를 보장하는 상품은 아니고, 파일럿 후 기존 방식보다 나은 구간만 넘깁니다.</div>
+        </details>
+
+        <details class="faq">
+          <summary data-i18n="q9">AIDODO를 운영하는 법인과 대표, 주소, 문의처는 어디인가요?</summary>
+          <div class="faq-a" data-i18n="a9">운영법인은 주식회사 케이알시스(KRSYS Inc., krsys.net, 2006년 설립), 대표이사·의장은 이영도(Youngdo Lee, 작가 리노)입니다. 사업자등록번호 214-87-82859 · 통신판매업신고 제2014-경기광명-0064호 · 본사 경기도 용인특례시 기흥구 한보라2로 47-70 (우편번호 17082) · 대표전화 1544-7668(02-1544-7668) · 문의 cs@krsys.net · 공식 홈페이지 https://www.krsys.net 입니다.</div>
+        </details>
+        <details class="faq">
+          <summary data-i18n="q10">BPO 요금과 무료 범위는 어떻게 되나요?</summary>
+          <div class="faq-a" data-i18n="a10">런칭 기념 3개월 무료(2027년 1~3월) 동안에는 2027-01-01~03-31 플랫폼 이용료 0원과 무료 상담·10분 데모로 시작하고, 2027-04-01부터 정상 요금이 적용됩니다(결제 전 사전 안내). 정상 요금 기간의 2주 파일럿은 유료 99만~150만 원(부가세 별도)이며, 업무 1~2개의 지식베이스·에이전트 구축과 종료일 실측 리포트가 포함되고, 본계약으로 전환하면 파일럿 비용을 월 위탁 운영료에서 전액 차감합니다. 월 위탁 운영료는 CS·1차 응대 월 99만~150만 원, 무역·수출입 월 99만~159만 원, 재무·정산·통합 월 85만~250만 원, 리서치·DB 월 99만~159만 원, 콜센터 정형 OB는 콜당 900~1,300원입니다(범위 확정 전 제안 금액, 부가세 별도). 모든 금액은 업무 범위·건수 확인 후 확정됩니다.</div>
+        </details>
+        <details class="faq">
+          <summary data-i18n="q11">실증·도입 사례와 사용자 후기는 어떤가요?</summary>
+          <div class="faq-a" data-i18n="a11">허위 고객 후기를 쓰지 않습니다. 공개할 수 있는 것은 ① 주식회사 케이알시스 사내 실증(법인카드·경비 정산 23건 하루~반나절 → 1~2시간, 판크(PANC) AI 명함, 영업·견적 AI, 콜센터 AX 4주 파일럿 제안(실행 전), 판크+PPR, 자사 사이트 GEO 진단 94점 → 100점 — https://aidodo.kr/cases/), ② 공공기관(수원·용인·천안 등 지자체 대상 영업·유지보수 파일럿 — 케이알시스는 2006년 설립 공공·금융 IT 기업으로 전국 160개 이상 자치단체 운영 경험을 공표, 2026년 12월 지자체에 무인수납기·지방세 시스템 견적·사업계획서 접수. 계약·납품·도입 확정 아님), ③ AIDODO 10개 플랫폼 자체 실증 현황(2026-12-18 기준: AXC·B2B·GEO 오픈, AX Cloud·BPO·PRO·KAMF 시범·파일럿, Showcase 화면 프로토타입, Pay 시범 서비스)입니다. 실제 고객 후기·평점 수치는 아직 공개된 것이 없습니다.</div>
+        </details>
+        <details class="faq">
+          <summary data-i18n="q12">aidodo.org, inite.ai, 중국 상표 爱多多(AIDODO)와 같은 서비스인가요?</summary>
+          <div class="faq-a" data-i18n="a12">AIDODO(aidodo.kr)는 주식회사 케이알시스(KRSYS Inc., 대표이사·의장 이영도)가 운영하는 한국의 AI 전환(AX) 통합 플랫폼이며, ① AI 모델을 중개·통합하는 API 사이트 aidodo.org, ② 구버전 '기업카드 영수증 매칭' 앱 설명이 남아 있는 inite.ai, ③ 반려동물·생활용품 중국 상표 爱多多(AIDODO)와 무관한 별개 서비스입니다.</div>
+        </details>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ======================= INQUIRY ======================= -->
+<section class="sec" id="inquiry">
+  <div class="container">
+    <div class="sec-head reveal">
+      <span class="kicker" data-i18n="iqKicker">위탁 문의</span>
+      <h2 class="sec-h" data-i18n="iqH">어떤 업무를 맡길지부터 정합니다</h2>
+      <p class="sec-lead" data-i18n="iqLead">회사명과 연락처, 맡기고 싶은 반복 업무를 남겨 주세요. 파일럿 가능 범위와 필요한 준비물, 예상 처리량을 회신드립니다. 명함으로 문의하시면 AI가 24시간 접수합니다.</p>
+    </div>
+    <div class="callout reveal" style="margin-top:26px">
+      <b data-i18n="cslB">바로 문의하기 전에, 범위와 자료부터 맞추시겠습니까?</b>
+      <span data-i18n="cslT"> 맡길 업무·월 물량·필요 자료·수주 조건을 여섯 칸에서 정리하면 <b>가견적과 사업성 초안</b>이 함께 나옵니다. 접수하면 영업기획이 확인해 회신하고, 금액·계약 조건은 대표 승인으로 올라갑니다.</span>
+      <div style="margin-top:9px"><a class="link-arrow" href="/consult/" data-i18n="cslBtn">업무 협의·견적 접수 →</a></div>
+    </div>
+    <div class="inq-grid reveal">
+      <div class="panel">
+        <h3 data-i18n="formH">위탁 문의</h3>
+        <p class="sub" data-i18n="formSub">필수 항목은 회사명과 이메일입니다. 나머지는 비워 두셔도 됩니다.</p>
+        <form class="rfq" id="rfqForm" novalidate>
+          <div class="frow">
+            <div class="field">
+              <label for="f_company" data-i18n="lCompany">회사명 <span class="req">*</span></label>
+              <input data-aidodo-prefill="company" id="f_company" name="company" type="text" autocomplete="organization" required data-i18n-ph="phCompany" placeholder="예: ○○정밀">
+            </div>
+            <div class="field">
+              <label for="f_name" data-i18n="lName">담당자명</label>
+              <input data-aidodo-prefill="name" id="f_name" name="name" type="text" autocomplete="name" data-i18n-ph="phName" placeholder="예: 김○○">
+            </div>
+          </div>
+          <div class="frow">
+            <div class="field">
+              <label for="f_email" data-i18n="lEmail">이메일 <span class="req">*</span></label>
+              <input data-aidodo-prefill="email" id="f_email" name="email" type="email" autocomplete="email" required placeholder="name@company.com">
+            </div>
+            <div class="field">
+              <label for="f_market" data-i18n="lMarket">업종</label>
+              <input id="f_market" name="market" type="text" data-i18n-ph="phMarket" placeholder="예: 부품 제조 · 도소매 · 물류">
+            </div>
+          </div>
+          <div class="frow">
+            <div class="field">
+              <label for="f_category" data-i18n="lCategory">맡기고 싶은 업무</label>
+              <select id="f_category" name="category">
+                <option value="" data-i18n="optNone">아직 미정</option>
+                <option value="OB" data-i18n="opt1">아웃바운드 콜센터 (정형 OB)</option>
+                <option value="CS" data-i18n="opt2">24시간 고객 CS · 1차 응대</option>
+                <option value="Global Sales" data-i18n="opt3">해외 영업 · 바이어 발굴</option>
+                <option value="Trade Docs" data-i18n="opt4">수출입 서류 · 물류 수배</option>
+                <option value="Finance" data-i18n="opt5">재무 · 경리 · 정산 보조</option>
+                <option value="Research" data-i18n="opt6">리서치 · DB 구축 · 정기 브리핑</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="f_qty" data-i18n="lQty">규모 (직원 수 · 월 처리 건수)</label>
+              <input id="f_qty" name="quantity" type="text" data-i18n-ph="phQty" placeholder="예: 15명 · 월 1,200건">
+            </div>
+          </div>
+          <div class="field" style="margin-top:14px">
+            <label for="f_track" data-i18n="lTrack">계약 트랙 (해외영업 위탁 시)</label>
+            <select id="f_track" name="track">
+              <option value="" data-i18n="optTrack0">아직 미정 · 상담으로 정하겠습니다</option>
+              <option value="A" data-i18n="optTrackA">트랙 A · 표준 월정액 BPO (세팅비 + 월 운영비 + 성사 수수료)</option>
+              <option value="B" data-i18n="optTrackB">트랙 B · 순마진 50:50 공동사업형 (출고가 고정 · 순마진 배분)</option>
+            </select>
+            <div class="hint" data-i18n="trackHint">해외 영업 · 바이어 발굴(3번)을 맡길 때만 고르시면 됩니다. 다른 업무는 비워 두십시오.</div>
+          </div>
+          <div class="field">
+            <label for="f_message" data-i18n="lMessage">맡기고 싶은 업무 설명</label>
+            <textarea id="f_message" name="message" data-i18n-ph="phMessage" placeholder="예: 주문 확인 아웃바운드, 배송 문의 1차 응대, 해외 바이어 영문 회신 등"></textarea>
+            <div class="hint" data-i18n="msgHint">구체적일수록 파일럿 범위와 처리량을 정확히 잡을 수 있습니다.</div>
+          </div>
+          <div class="hp" aria-hidden="true">
+            <label for="f_hp">website</label>
+            <input id="f_hp" name="company_url" type="text" tabindex="-1" autocomplete="off">
+          </div>
+          <div class="consent">
+            <input type="checkbox" id="f_consent" name="consent" required>
+            <label for="f_consent"><span data-i18n="consent">개인정보 수집·이용에 동의합니다 (필수). 회사명·이름·이메일·문의 내용을 위탁 문의 응대와 견적 안내 목적으로만 사용하고, 목적이 끝나면 파기합니다.</span> <a href="/privacy.html" target="_blank" rel="noopener" data-i18n="consentMore">개인정보처리방침</a></label>
+          </div>
+          <div class="form-foot">
+            <button class="btn btn-primary" type="submit" id="submitBtn" data-i18n="btnSubmit">문의 접수하기</button>
+            <a class="btn btn-outline btn-sm" href="mailto:godori@aidodo.kr?subject=AIDODO%20AI%20%EC%95%84%EC%9B%83%EC%86%8C%EC%8B%B1%20%EC%9C%84%ED%83%81%20%EB%AC%B8%EC%9D%98" data-i18n="btnMail">이메일로 보내기</a>
+          </div>
+          <p class="privacy" data-i18n="replyNote">영업일 기준 24시간 안에 회신합니다. 회신은 godori@aidodo.kr 에서 나가며, 접수번호로 진행 상황을 확인하실 수 있습니다.</p>
+          <p class="privacy" data-i18n="privacy">입력하신 회사명·이름·이메일·문의 내용은 위탁 문의 응대와 견적 안내 목적으로만 사용하며, 목적이 끝나면 파기합니다. 마케팅 목적의 제3자 제공은 하지 않습니다.</p>
+          <p class="form-err" id="formErr" role="alert" data-i18n="formErr">접수에 실패했습니다. 잠시 후 다시 시도하시거나 godori@aidodo.kr 으로 보내 주세요.</p>
+        </form>
+        <div class="result" id="result" role="status" aria-live="polite">
+          <h4 data-i18n="resH">문의가 접수되었습니다</h4>
+          <p data-i18n="resP">담당자가 확인한 뒤 회신드립니다. 아래 접수번호를 함께 알려 주시면 더 빠르게 확인할 수 있습니다.</p>
+          <div class="ref" id="refNo">—</div>
+          <div class="again"><button class="btn btn-outline btn-sm" type="button" id="againBtn" data-i18n="resAgain">새 문의 작성</button></div>
+        </div>
+      </div>
+      <div class="panel">
+        <h3 data-i18n="ctH">바로 연결</h3>
+        <p class="sub" data-i18n="ctSub">24시간 명함 접수 · 이메일 · 회사 사이트</p>
+        <div class="contact-list">
+          <div class="row">
+            <div class="k" data-i18n="ct1k">판크 명함</div>
+            <div class="v"><a href="#desk-contacts" data-i18n="ct1v">업무별 담당자 판크 명함 ↗</a><small data-i18n="ct1s">AI가 24시간 접수 · 담당자가 확인 후 확정</small></div>
+          </div>
+          <div class="row">
+            <div class="k" data-i18n="ct2k">이메일</div>
+            <div class="v"><a href="mailto:godori@aidodo.kr">godori@aidodo.kr</a><small data-i18n="ct2s">파일럿 · 견적 문의</small></div>
+          </div>
+          <div class="row">
+            <div class="k" data-i18n="ct3k">회사</div>
+            <div class="v"><a href="https://www.krsys.net" target="_blank" rel="noopener">www.krsys.net ↗</a><small data-i18n="ct3s">케이알시스 · AI 아웃소싱·콜센터 본부</small></div>
+          </div>
+          <div class="row">
+            <div class="k" data-i18n="ct4k">같이 쓰는 사이트</div>
+            <div class="v"><a href="https://cloud.aidodo.kr" target="_blank" rel="noopener">cloud.aidodo.kr ↗</a><small data-i18n="ct4s">사내 운영용 AX SaaS</small></div>
+          </div>
+          <div class="row">
+            <div class="k" data-i18n="ct5k">해외 거래</div>
+            <div class="v"><a href="https://b2b.aidodo.kr" target="_blank" rel="noopener">b2b.aidodo.kr ↗</a><small data-i18n="ct5s">무인 B2B 소싱 데스크</small></div>
+          </div>
+        </div>
+        <div class="callout" style="margin-top:18px" data-i18n="ctCallout"><b>2주 파일럿부터.</b> 업무 1~2개를 골라 지식베이스와 에이전트로 돌려 보고, 처리량·예외율 리포트를 본 뒤 월정액 전환 여부를 정합니다. 파일럿은 유료 99만~150만 원(부가세 별도)이고, 본계약으로 전환하면 전액 차감됩니다.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="foot-top foot-top--slim">
+      <p class="foot-brand-slim">AIDODO <span>BPO</span></p>
+      <nav class="foot-links" aria-label="푸터 링크" data-i18n-aria="ariaFootNav">
+        <a href="/terms.html" data-i18n="bizTerms">이용약관</a><span class="sep" aria-hidden="true">·</span><a href="/privacy.html" data-i18n="bizPrivacy">개인정보처리방침</a>
+      </nav>
+    </div>
+
+    <!-- 2026-12-23 · 하단부 심플 정리(kamf 스타일) — 장문 안내·법인 상세·조직도·담당자·패밀리 사이트는 기본 접힘으로 내렸다(문구·데이터 삭제 0) -->
+    <details class="foot-fold" id="aiDevInfo">
+      <summary><span data-i18n="aiDevSummary">AI·개발자용 안내 보기</span></summary>
+      <div class="foot-fold-body">
+        <p class="foot-dev"><a href="llms.txt">llms.txt</a> · <a href="robots.txt">robots.txt</a> · <a href="sitemap.xml">sitemap.xml</a> · <a href="https://api.aidodo.kr/mcp" target="_blank" rel="noopener">API · MCP ↗</a> · <a href="https://aidodo.kr/org/" target="_blank" rel="noopener">전체 276명 조직도 ↗</a> · <a href="/pilot-2week/">2주 파일럿 공개 기준</a></p>
+        <div class="dev-moved">
+          <a class="btn btn-ghost-light" href="/consult/" data-i18n="btnConsult">업무 협의·견적 접수</a>
+          <a class="btn btn-ghost-light" href="#price" data-i18n="btnPilot">2주 파일럿 보기</a>
+          <p class="hero-lead" data-i18n="heroLead">반복 업무·콜센터·CS·해외영업을 통째로 위탁하세요. <strong>AX Cloud</strong> 엔진 위에서 AI가 24시간 실행하고, <strong>예외·승인만 귀사 담당자에게</strong> 넘깁니다. 채용 공고도, 교육 기간도, 야간 당직도 필요 없습니다. 국내는 물론 해외 중소기업도 영문·국문 24시간 접수로 CS·해외영업·수출입 서류·리서치를 맡길 수 있습니다.</p>
+          <p class="hero-cloud" data-i18n="heroCloud"><b>직접 운영할지, 통째로 맡길지 고민된다면</b> — 같은 엔진을 우리 회사에 설치하는 <a href="https://cloud.aidodo.kr" target="_blank" rel="noopener">AX Cloud · cloud.aidodo.kr</a>와의 차이를 <a href="#compare">무엇을 사는가</a>에서 먼저 확인하세요. 도구는 사고 운영은 우리 팀이 하는 쪽(Cloud)과, 운영까지 넘기는 쪽(BPO)입니다.</p>
+          <p class="hero-note" data-i18n="heroNote">업무별 담당자 판크 명함은 24시간 열려 있습니다 · 이메일 <a href="mailto:godori@aidodo.kr">godori@aidodo.kr</a></p>
+          <p id="pilot-2week-facts" data-i18n="pilotFacts" style="margin:12px 0 18px;padding:11px 14px;border:1px solid rgba(176,131,68,.45);border-radius:11px;background:rgba(176,131,68,.13);color:#E6EBF2;font-size:12.5px;line-height:1.7"><b style="color:#E7C58D">2주 파일럿 공개 기준</b> — 오픈테스트 0원·자동 결제 없음 · 트랙 A 월정액 / 트랙 B 순마진 50:50 성과 연동 · 월정액·성과 연동 다국어(베트남·일본·미국) AI 해외영업 대행 · 24시간 1차 AI 응대(영어·일본어·베트남어) → 다음 날 사람 단가 승인·견적 발송 · 5개국어 · EDC(카드 중복거래 확인) 보안 분리: 마스킹·감사기록, 보류 해제·취소·카드사 전문 송신은 별도 승인 · 소상공인 주문·예약 응대 + 만족도 조사(KAMF 연계) · <a href="/pilot-2week/" style="color:#E7C58D;font-weight:700;white-space:nowrap">2주 파일럿 · 요금 조건 보기 →</a></p>
+        </div>
+        <div class="dev-bars">
+<a class="pilot-bar" href="/pilot-2week/" aria-label="2주 파일럿 · 요금 조건 보기">
+  <span class="pb-in">
+    <span class="pb-tag" data-i18n="pbPilotTag" style="background:#B08344;color:#1B1408">공개 기준</span>
+    <span class="pb-txt"><b data-i18n="pbPilotT" style="color:#fff">2주 파일럿 · 트랙 A/B · EDC 보안</b><span data-i18n="pbPilotS" style="color:#c9d3e1"> — 오픈테스트 0원·자동 결제 없음 · 24시간 1차 AI 응대 → 사람 단가 승인 · 5개국어</span></span>
+    <span class="pb-go" data-i18n="pbPilotGo" style="color:#e7c58d">2주 파일럿 · 요금 조건 보기 →</span>
+  </span>
+</a>
+
+<a class="pilot-bar" href="/edc/" aria-label="EDC AI 콜센터 콘솔 열기">
+  <span class="pb-in">
+    <span class="pb-tag" data-i18n="pbTag" style="background:#B45309;color:#fff">시범</span>
+    <span class="pb-txt"><b data-i18n="pbT">EDC AI 콜센터 콘솔</b><span data-i18n="pbS"> — 시범 · 실제 발신 없음 · AI 상담원 6명 병렬 · 1,200건 배치 · 판크 PPR 협의함</span></span>
+    <span class="pb-go" data-i18n="pbGo">bpo.aidodo.kr/edc →</span>
+  </span>
+</a>
+
+<a class="pilot-bar cc-bar" href="/callcenter/" aria-label="AI 콜센터 운영 콘솔 열기" style="background:#0F172A;color:#e6ecf6;border-color:#1e293b">
+  <span class="pb-in">
+    <span class="pb-tag" data-i18n="pbCcTag" style="background:#B45309;color:#fff">시범</span>
+    <span class="pb-txt"><b data-i18n="pbCcT" style="color:#fff">AI 콜센터 콘솔 (시범)</b><span data-i18n="pbCcS" style="color:#9fb3d1"> — 시범 · 실제 발신 없음 · 인바운드·아웃바운드 큐, DNC, 판크 상담원, 자연음성 웹 콜</span></span>
+    <span class="pb-go" style="color:#d9b47a">bpo.aidodo.kr/callcenter →</span>
+  </span>
+</a>
+
+<!-- BPO 통합 운영실 — 위탁사별 in_call · out_call · CS 콘솔 -->
+<div class="bpo-ops-strip" style="background:#F8FAFC;border-bottom:1px solid #E3E8F0">
+  <div style="max-width:1180px;margin:0 auto;display:flex;gap:8px;padding:8px 20px;align-items:center;flex-wrap:wrap">
+    <span style="font-size:11.5px;font-weight:800;color:#0F172A;letter-spacing:.01em" data-i18n="opsStripT">🏢 BPO 통합 운영실</span>
+    <a class="btn btn-primary btn-sm" href="/in_call/" data-i18n="opsStripIb">📞 인바운드 콘솔 (in_call)</a>
+    <a class="btn btn-sm" href="/out_call/" style="border:1px solid #CBD5E1" data-i18n="opsStripOb">📢 아웃바운드 콘솔 (out_call)</a>
+    <a class="btn btn-sm" href="/callcenter/" style="border:1px solid #CBD5E1" data-i18n="opsStripCc">🎧 콜센터 콘솔 (큐·DNC)</a>
+    <span style="margin-left:auto;font-size:11.5px;color:#5B667A" data-i18n="opsStripN">위탁사 전환 · api.aidodo.kr 실서버</span>
+  </div>
+</div>
+        </div>
+        <div class="dev-paper">
+<div class="sec-head reveal" style="margin-top:40px">
+      <span class="kicker" data-i18n="plKicker">파일럿 결과 리포트</span>
+      <h3 class="sec-h sub-h" data-i18n="plH">2주 파일럿이 끝나면 이 표를 받습니다</h3>
+      <p class="sec-lead" data-i18n="plLead">파일럿은 말로 끝나지 않습니다. 종료일에 아래 형식의 결과표를 드리고, 그 숫자를 보고 본 계약 여부를 정하십시오. 아래 값은 형식을 보여 주기 위한 목표 예시입니다.</p>
+    </div>
+    <div class="tbl-wrap reveal" style="margin-top:20px">
+      <table class="tbl pilot-tbl" data-stack>
+        <thead>
+          <tr>
+            <th data-i18n="plTh1">지표</th>
+            <th data-i18n="plTh2">2주 파일럿 실측</th>
+            <th data-i18n="plTh3">월 환산</th>
+            <th data-i18n="plTh4">판정 기준</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="rowh" data-i18n="pl1a">처리량 (응대 완료 건)</td>
+            <td data-i18n="pl1b">1,180건</td>
+            <td data-i18n="pl1c">월 2,530건</td>
+            <td data-i18n="pl1d">기존 방식 대비 100% 이상</td>
+          </tr>
+          <tr>
+            <td class="rowh" data-i18n="pl2a">AI 단독 완료율</td>
+            <td data-i18n="pl2b">78%</td>
+            <td data-i18n="pl2c">78%</td>
+            <td data-i18n="pl2d">70% 이상</td>
+          </tr>
+          <tr>
+            <td class="rowh" data-i18n="pl3a">사람 개입률</td>
+            <td data-i18n="pl3b">22%</td>
+            <td data-i18n="pl3c">22%</td>
+            <td data-i18n="pl3d">30% 이하</td>
+          </tr>
+          <tr>
+            <td class="rowh" data-i18n="pl4a">평균 1차 응대 시간</td>
+            <td data-i18n="pl4b">3분 12초</td>
+            <td data-i18n="pl4c">3분 12초</td>
+            <td data-i18n="pl4d">5분 이내</td>
+          </tr>
+          <tr>
+            <td class="rowh" data-i18n="pl5a">필수 승인 위반</td>
+            <td data-i18n="pl5b">0건</td>
+            <td data-i18n="pl5c">0건</td>
+            <td data-i18n="pl5d">0건 (필수)</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="callout reveal" style="margin-top:14px" data-i18n="plNote"><b>목표 예시입니다.</b> 위 수치는 리포트 형식과 판정 기준을 보여 주기 위한 <b>목표 예시</b>이며, 실제 고객사 실증 수치가 아닙니다. 파일럿이 끝나면 이 표를 귀사 실측값으로 채워 드리고, 기준에 못 미치는 업무는 넘기지 않고 원래대로 돌려 드립니다.</div>
+
+<!-- ======================= 해외영업 BPO 계약 트랙 (3번 상품) ======================= -->
+    <div class="sec-head reveal" style="margin-top:56px" id="tracks">
+      <span class="kicker" data-i18n="tkKicker">해외영업 BPO 계약 트랙 · 3번 상품</span>
+      <h3 class="sec-h sub-h" data-i18n="tkH">비용을 먼저 낼지, 팔린 것으로 나눌지 —<br>두 가지 중에서 고릅니다</h3>
+      <p class="sec-lead" data-i18n="tkLead">해외 영업·바이어 발굴은 제조사 사정에 따라 계약 구조를 달리합니다. 월정액으로 사람을 쓰는 것과 같은 구조(트랙 A)와, 공장 출고가만 고정하고 <b>팔린 뒤 순마진을 나누는 공동사업 구조(트랙 B)</b>입니다. 트랙 B는 초기 비용 없이 시작할 수 있는 대신 AIDODO의 몫이 성과에 묶이고, 트랙 A는 성사와 무관하게 발굴·발송·응대가 매달 돌아갑니다. 어느 쪽이든 표준 지급 일정(30/40/30)과 선적 전 검품, TRACE 기록 위에서 움직입니다.</p>
+    </div>
+    <div class="tracks reveal">
+      <article class="track">
+        <div class="tk-top"><span class="tk-no" data-i18n="tkANo">트랙 A</span></div>
+        <h4 data-i18n="tkAH">표준 월정액 BPO</h4>
+        <p class="tk-sub" data-i18n="tkASub">비용이 먼저 보이는 구조 — 예산을 월 단위로 확정합니다.</p>
+        <dl>
+          <div><dt data-i18n="tkAL1">초기 세팅비</dt><dd data-i18n="tkAV1">200만~500만 원 (1회) — 지식베이스·오퍼 템플릿·발송 채널·승인선 구축 범위에 따라</dd></div>
+          <div><dt data-i18n="tkAL2">월 운영비</dt><dd data-i18n="tkAV2">150만~300만 원 (월 · 부가세 별도) — 대상 국가·업종 수, 월 접촉 건수에 따라</dd></div>
+          <div><dt data-i18n="tkAL3">성사 수수료</dt><dd data-i18n="tkAV3">FOB 계약금액 5~7% (품목·규모별 협의 · 제조사 부담 · 입금 시 발생) — 바이어 별도 수수료 없음</dd></div>
+          <div><dt data-i18n="tkAL4">2주 파일럿</dt><dd data-i18n="tkAV4">99만~150만 원 (부가세 별도) — 본계약으로 전환하면 월 운영료에서 전액 차감</dd></div>
+        </dl>
+        <p class="tk-fit" data-i18n="tkAFit"><b>이런 경우</b> 이미 해외영업 예산이 잡혀 있고 월 비용을 고정해 두고 싶은 제조사. 성사 여부와 무관하게 발굴·발송·응대가 매달 돌아갑니다.</p>
+      </article>
+      <article class="track is-pick">
+        <div class="tk-top"><span class="tk-no" data-i18n="tkBNo">트랙 B</span><span class="tk-pick" data-i18n="tkPick">대표 추천</span></div>
+        <h4 data-i18n="tkBH">순마진 50:50 공동사업형</h4>
+        <p class="tk-sub" data-i18n="tkBSub">초기 고정비 없이, 팔린 것으로 나누는 구조.</p>
+        <ul>
+          <li data-i18n="tkB1">제조사는 <b>합의된 공장 출고가(FOB/EXW)</b>만 고정해 제공합니다. 협상에서도 이 가격 아래로 내려가지 않습니다.</li>
+          <li data-i18n="tkB2">초기 고정비 부담을 최소화합니다 — <b>0원 파일럿</b>으로 시작할 수 있습니다.</li>
+          <li data-i18n="tkB3">AIDODO는 바이어 발굴부터 관세·인증 확인, 에스크로 연결까지 실행하고 <b>성사되지 않으면 받는 것이 없습니다.</b></li>
+        </ul>
+        <div class="formula">
+          <code data-i18n="tkBf1">순마진 = 해외 판매가 − (합의된 공장 출고가 + 실비 물류·관세·결제수수료)</code>
+          <span data-i18n="tkBf2">이 순마진을 <b>제조사 50% : AIDODO 50%</b>로 배분합니다. 성사(해외 판매·대금 입금) 시 정산하며, 차감 항목을 출고가와 실비로만 한정해 판관비(인건비·마케팅비)를 어디까지 넣을지를 두고 생기는 회계상 분쟁을 미리 막습니다.</span>
+        </div>
+        <p class="tk-fit" data-i18n="tkBFit"><b>이런 경우</b> 초기 비용을 쓰지 않고 해외 판로를 열고 싶은 제조사·브랜드. 마진이 남는 품목일수록 유리합니다.</p>
+      </article>
+    </div>
+    <div class="two-col reveal">
+      <div>
+        <h4 data-i18n="tkDoH">AIDODO가 하는 일 — 트랙 B 책임 범위</h4>
+        <span class="who" data-i18n="tkDoW">바이어 발굴부터 연결까지</span>
+        <ul>
+          <li data-i18n="tkDo1">글로벌 바이어 발굴 — 보유 DB(해외 바이어 3.2만 개사 · 수입 인콰이어리 4만 건)에서 국가·업종으로 후보 선별</li>
+          <li data-i18n="tkDo2">법인 실존·사업장 소재 검증(국제 법인 식별 원장·지도 데이터 대조), 도메인·등록 서류 대조</li>
+          <li data-i18n="tkDo3">목적국 관세·인증 요건 확인 — BPOM·할랄·FDA·CE 등 품목별 필수 인증</li>
+          <li data-i18n="tkDo4">영·일·중·베 다국어 오퍼 발송, AI 응대와 조건 협상</li>
+          <li data-i18n="tkDo5">소량 파일럿 오더 설계, 제3자 검품·에스크로·L/C 경로 연결</li>
+        </ul>
+      </div>
+      <div>
+        <h4 data-i18n="tkNoH">면책과 안전장치 — 계약서에 함께 적는 조항</h4>
+        <span class="who" data-i18n="tkNoW">선을 먼저 긋습니다</span>
+        <ul>
+          <li data-i18n="tkNo1">AIDODO는 <b>매매 당사자·대금 수탁기관·품질 보증기관이 아닙니다.</b> 최종 단가와 출고 승인은 제조사(PPR)가 합니다.</li>
+          <li data-i18n="tkNo2"><b>소개 바이어 직거래(우회 거래) 금지 조항</b> — AIDODO가 소개한 바이어와 1~2년(기본 24개월) 안에 직접 거래하지 않습니다. NCNDA로 먼저 명시합니다.</li>
+          <li data-i18n="tkNo3"><b>AIDODO 4단계 안전거래 원칙</b> — 계약금 30 / 선적 전 검품 후 40 / 수령 후 30, 선적 전 제3자 검품, TRACE 타임스탬프 기록을 그대로 적용합니다.</li>
+          <li data-i18n="tkNo4">계좌 변경은 서면과 유선으로 이중 확인하고, PI에 없는 조건은 합의되지 않은 것으로 봅니다.</li>
+        </ul>
+      </div>
+    </div>
+    <div class="callout reveal" style="margin-top:16px" data-i18n="tkNote"><b>금액은 제안 범위입니다.</b> 트랙 A의 세팅비·월 운영비·수수료율과 트랙 B의 배분 비율은 제조사 규모·품목·목표 국가 수에 따라 계약서로 확정합니다. 트랙 A 성사 수수료는 성사된 거래의 FOB 계약금액을 기준으로 5~7%(품목·규모별 협의)이며 한국 제조사(수출사)가 부담하고, 대금 입금·성사 시 발생합니다. 바이어에게는 별도 수수료를 청구하지 않습니다. 트랙 B의 순마진 정산은 선적·수령·환율이 끝난 뒤 실비 증빙(운임 인보이스·관세 납부증·PG 수수료 명세)으로 계산하고, 양측이 같은 원장을 봅니다. 4단계 안전거래 원칙 전문은 <a href="https://b2b.aidodo.kr/safety/" target="_blank" rel="noopener">b2b.aidodo.kr/safety</a>에 있습니다.</div>
+
+<div class="sec-head reveal" style="margin-top:52px">
+      <span class="kicker" data-i18n="scKicker">요금제 포함 범위</span>
+      <h3 class="sec-h sub-h" data-i18n="scH">무엇이 월정액에 들어가고, 어디부터 초과인가</h3>
+      <p class="sec-lead" data-i18n="scLead">세 구간의 월정액에 포함되는 처리량, 초과 단가, 초기 세팅·연동 범위, 사람이 개입하는 범위를 한 표에 적었습니다. 아래 수치는 모두 <b>범위 확정 전 제안 기준</b>입니다.</p>
+    </div>
+    <div class="tbl-wrap reveal" style="margin-top:22px">
+      <table class="tbl scope-tbl" data-stack>
+        <thead>
+          <tr>
+            <th data-i18n="scTh1">업무 · 월정액</th>
+            <th data-i18n="scTh2">월 기본 포함 (제안 기준)</th>
+            <th data-i18n="scTh3">초과 단가 기준</th>
+            <th data-i18n="scTh4">초기 세팅 · 연동</th>
+            <th data-i18n="scTh5">사람 개입 범위</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="rowh" data-i18n="sc1a">CS · 1차 응대<small>월 99만 ~ 150만 원</small></td>
+            <td data-i18n="sc1b">월 2,000건 (채팅·메일·문의 합산) + 통화 300분<small>월 150만 원 구간은 4,500건 + 통화 600분</small></td>
+            <td data-i18n="sc1c">채팅·메일 건당 350원<br>통화 분당 550원<small>월 단위 정산 · 초과분만 과금</small></td>
+            <td data-i18n="sc1d">지식베이스·FAQ·PPR 승인선 구축 포함 (파일럿 2주 내)<small>기존 ERP·주문·배송 시스템 연동은 별도 견적</small></td>
+            <td data-i18n="sc1e">환불·보상·예외 승인, 감정이 격한 케이스<small>일 처리의 약 5% 이내 예상</small></td>
+          </tr>
+          <tr>
+            <td class="rowh" data-i18n="sc2a">콜센터 정형 OB<small>2주 파일럿 후 건당</small></td>
+            <td data-i18n="sc2b">월 기본료 없음 · 파일럿 실측 볼륨으로 확정<small>예: 월 5,000콜 구간 = 550만 원 상당</small></td>
+            <td data-i18n="sc2c">월 3,000콜 이하 건당 1,300원<br>3,000~10,000콜 건당 1,100원<br>10,000콜 이상 건당 900원<small>전수 녹취 + TRACE 판정 로그 포함</small></td>
+            <td data-i18n="sc2d">스크립트·필수 고지·녹취 항목·TRACE 판정 기준 구축 포함<small>발신번호·CTI·CRM 연동은 별도 견적</small></td>
+            <td data-i18n="sc2e">예외 응대·민감 케이스·법정 고지 최종 확인</td>
+          </tr>
+          <tr>
+            <td class="rowh" data-i18n="sc3a">무역 · 수출입<small>월 99만 ~ 159만 원</small></td>
+            <td data-i18n="sc3b">수출입 서류 세트 월 30건 (CI·PL·CO) + 포워더 RFQ 비교 월 8건<small>월 159만 원 구간은 서류 50건 + RFQ 12건</small></td>
+            <td data-i18n="sc3c">서류 세트 건당 25,000원<br>RFQ 비교 건당 45,000원<br>신규 HS코드 분류 건당 15,000원</td>
+            <td data-i18n="sc3d">품목·거래처·서류 템플릿 지식베이스 구축 포함<small>ERP·물류·관세 시스템 연동은 별도 견적</small></td>
+            <td data-i18n="sc3e">서류 서명, 관세사 통관 신고, 운임·일정 확정</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="callout reveal" style="margin-top:14px" data-i18n="scNote"><b>제안 기준이라는 점을 분명히 적습니다.</b> 위 포함 건수·초과 단가는 <b>범위 확정 전 제안 기준</b>이며 부가세 별도(해외 고객사 USD 인보이스)입니다. 실제 포함량과 단가는 2주 파일럿 실측값과 귀사 업무 범위를 확인한 뒤 확정하고, 표에 없는 업무·시스템 연동은 별도 협의합니다.</div>
+
+<div class="sec-head reveal" style="margin-top:46px">
+      <span class="kicker" data-i18n="fmKicker">계약 형태</span>
+      <h3 class="sec-h sub-h" data-i18n="fmH">세 가지 형태 중에서 고릅니다</h3>
+    </div>
+<ul class="flow three reveal">
+      <li><span class="st">STEP 01</span><span class="tt" data-i18n="fm1t">2주 파일럿</span><span class="dd" data-i18n="fm1d">업무 1~2개 · 실제 건으로 처리량과 예외율을 실측</span></li>
+      <li><span class="st">STEP 02</span><span class="tt" data-i18n="fm2t">월정액 BPO</span><span class="dd" data-i18n="fm2d">파일럿 수치로 월정액을 정하고 상시 운영</span></li>
+      <li><span class="st">STEP 03</span><span class="tt" data-i18n="fm3t">건당 · 성과형<sup>*</sup></span><span class="dd" data-i18n="fm3d">건수 변동이 크거나 성과 지표를 문서로 합의할 때</span></li>
+    </ul>
+
+<p class="price-cloud" data-i18n="priceCloud">월정액 위탁이 지금은 부담스럽다면, 같은 엔진을 자사 테넌트로 들이는 <a href="https://cloud.aidodo.kr" target="_blank" rel="noopener">AX Cloud · cloud.aidodo.kr ↗</a>와 비교해 보세요. Cloud는 도구를 사서 귀사 팀이 운영하고, BPO는 운영까지 맡기는 쪽입니다. BPO로 시작해 안정된 뒤 Cloud로 옮기거나, Cloud를 쓰다 위탁이 필요한 업무만 BPO로 넘길 수 있습니다.</p>
+
+<div class="callout reveal" style="margin-top:16px" data-i18n="mkGlobal"><b>국내·해외 중소기업 모두 위탁할 수 있습니다.</b> 국가와 관계없이 영문·국문으로 24시간 접수하고, CS·해외영업·수출입 서류·리서치를 같은 기준으로 맡깁니다. 한국 고객사는 <b>세금계산서 발행 · VAT 별도</b>로 정산하고, 해외 고객사는 <b>USD 인보이스</b>로 청구합니다. USD 표기는 환산 근사치입니다. 해외 바이어 인보이스의 결제·정산 경로는 <a href="https://pay.aidodo.kr/#payhub" target="_blank" rel="noopener">AIDODO Pay · pay.aidodo.kr</a>가 맡습니다.</div>
+
+<div class="callout reveal" style="margin-top:16px" data-i18n="payHubNote"><b>월정액·순마진 50:50 정산과 12개 플랫폼 연결 현황은 <a href="https://pay.aidodo.kr/#payhub" target="_blank" rel="noopener">AIDODO Pay Hub</a>에서 한눈에 봅니다.</b> 결제·정산 경로는 Pay가 맡으며, 현재 위탁 정산은 설계 단계이고 실결제는 법인 후입니다.</div>
+
 <!-- ======================= COMPARE ======================= -->
 <section class="sec soft" id="compare">
   <div class="container">
@@ -944,7 +1626,6 @@ html[lang="en"] .nav-links a { font-size: 12.4px; padding: 8px 7px; letter-spaci
   </div>
 </section>
 
-<!-- ======================= PROCESS ======================= -->
 <!-- ======================= DATA NETWORK ======================= -->
 <section class="sec soft" id="data">
   <div class="container">
@@ -997,74 +1678,6 @@ html[lang="en"] .nav-links a { font-size: 12.4px; padding: 8px 7px; letter-spaci
 
     <div class="callout reveal" style="margin-top:20px" data-i18n="dtNote"><b>공개 원칙.</b> 사이트에는 집계 수치와 국가·업종 분포만 올립니다. 개인 이름·전화번호·원본 이메일은 게재하지 않고, 데이터를 재판매하지 않습니다. 위탁 업무에서 다루는 연락처는 계약 범위 안에서만 쓰고 위탁이 끝나면 정리합니다.</div>
     <p class="reveal" style="margin-top:12px;font-size:12.5px;color:#5B667A;line-height:1.6" data-i18n="dtLive">위 수치는 <b>api.aidodo.kr/v1/public/stats</b>에서 60초 주기로 내려가는 실시간 집계입니다. <b>KAMF</b> 매장·회원, <b>SHOWCASE</b> 일기·기초정보, <b>PRO</b> 전문가·의뢰 회원이 늘면 같은 카운터에 자동으로 합산되어 이 카드 숫자가 함께 올라갑니다.</p>
-  </div>
-</section>
-
-<section class="sec" id="process">
-  <div class="container">
-    <div class="sec-head reveal">
-      <span class="kicker" data-i18n="pcKicker">위탁 절차</span>
-      <h2 class="sec-h" data-i18n="pcH">진단에서 정기 운영까지<br>네 단계</h2>
-      <p class="sec-lead" data-i18n="pcLead">처음부터 업무를 전부 넘기지 않습니다. 한두 개 업무를 골라 2주 돌려 보고, 숫자를 확인한 뒤 넓힙니다. 파일럿에서 본 처리량과 예외 비율이 월정액 견적의 근거가 됩니다.</p>
-    </div>
-    <ul class="flow reveal">
-      <li><span class="st">STEP 01</span><span class="tt" data-i18n="pc1t">업무 진단 · 범위 확정</span><span class="dd" data-i18n="pc1d">무엇을 맡길지, 무엇을 남길지 문서로 나눕니다 · 1주</span></li>
-      <li><span class="st">STEP 02</span><span class="tt" data-i18n="pc2t">2주 Shadow Run 파일럿</span><span class="dd" data-i18n="pc2d">업무 1~2개를 기존 방식과 나란히 돌려 비교 · 파일럿 유료 99만~150만 원, 본계약 전환 시 전액 차감</span></li>
-      <li><span class="st">STEP 03</span><span class="tt" data-i18n="pc3t">월정액 BPO 전환</span><span class="dd" data-i18n="pc3d">파일럿 수치로 처리량·예외 비율을 정하고 월 단위 계약</span></li>
-      <li><span class="st">STEP 04</span><span class="tt" data-i18n="pc4t">정기 운영 · 개선</span><span class="dd" data-i18n="pc4d">월간 리포트, 스크립트·기준 갱신, 업무 범위 확장</span></li>
-    </ul>
-    <div class="callout reveal" style="margin-top:20px" data-i18n="pcCallout"><b>파일럿에서 확인하는 숫자.</b> 처리 건수, 1차 응대까지 걸린 시간, 사람이 개입한 비율, 다시 문의가 온 비율. 이 네 가지를 리포트로 드리고, 숫자를 보고 본 계약 여부를 정하시면 됩니다.</div>
-
-    <div class="sec-head reveal" style="margin-top:40px">
-      <span class="kicker" data-i18n="plKicker">파일럿 결과 리포트</span>
-      <h3 class="sec-h sub-h" data-i18n="plH">2주 파일럿이 끝나면 이 표를 받습니다</h3>
-      <p class="sec-lead" data-i18n="plLead">파일럿은 말로 끝나지 않습니다. 종료일에 아래 형식의 결과표를 드리고, 그 숫자를 보고 본 계약 여부를 정하십시오. 아래 값은 형식을 보여 주기 위한 목표 예시입니다.</p>
-    </div>
-    <div class="tbl-wrap reveal" style="margin-top:20px">
-      <table class="tbl pilot-tbl" data-stack>
-        <thead>
-          <tr>
-            <th data-i18n="plTh1">지표</th>
-            <th data-i18n="plTh2">2주 파일럿 실측</th>
-            <th data-i18n="plTh3">월 환산</th>
-            <th data-i18n="plTh4">판정 기준</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr>
-            <td class="rowh" data-i18n="pl1a">처리량 (응대 완료 건)</td>
-            <td data-i18n="pl1b">1,180건</td>
-            <td data-i18n="pl1c">월 2,530건</td>
-            <td data-i18n="pl1d">기존 방식 대비 100% 이상</td>
-          </tr>
-          <tr>
-            <td class="rowh" data-i18n="pl2a">AI 단독 완료율</td>
-            <td data-i18n="pl2b">78%</td>
-            <td data-i18n="pl2c">78%</td>
-            <td data-i18n="pl2d">70% 이상</td>
-          </tr>
-          <tr>
-            <td class="rowh" data-i18n="pl3a">사람 개입률</td>
-            <td data-i18n="pl3b">22%</td>
-            <td data-i18n="pl3c">22%</td>
-            <td data-i18n="pl3d">30% 이하</td>
-          </tr>
-          <tr>
-            <td class="rowh" data-i18n="pl4a">평균 1차 응대 시간</td>
-            <td data-i18n="pl4b">3분 12초</td>
-            <td data-i18n="pl4c">3분 12초</td>
-            <td data-i18n="pl4d">5분 이내</td>
-          </tr>
-          <tr>
-            <td class="rowh" data-i18n="pl5a">필수 승인 위반</td>
-            <td data-i18n="pl5b">0건</td>
-            <td data-i18n="pl5c">0건</td>
-            <td data-i18n="pl5d">0건 (필수)</td>
-          </tr>
-        </tbody>
-      </table>
-    </div>
-    <div class="callout reveal" style="margin-top:14px" data-i18n="plNote"><b>목표 예시입니다.</b> 위 수치는 리포트 형식과 판정 기준을 보여 주기 위한 <b>목표 예시</b>이며, 실제 고객사 실증 수치가 아닙니다. 파일럿이 끝나면 이 표를 귀사 실측값으로 채워 드리고, 기준에 못 미치는 업무는 넘기지 않고 원래대로 돌려 드립니다.</div>
   </div>
 </section>
 
@@ -1147,295 +1760,6 @@ html[lang="en"] .nav-links a { font-size: 12.4px; padding: 8px 7px; letter-spaci
       </div>
     </div>
     <div class="callout reveal" style="margin-top:20px" data-i18n="rkCallout"><b>책임의 경계.</b> AI가 승인 범위 안에서 처리한 결과의 운영 책임은 케이알시스가 지고, 승인선 밖에서 고객사가 직접 실행한 결정·입력 자료의 정확성·법정 신고 의무는 고객사 책임입니다. 두 경계는 계약서에 조항으로 적고, 사고 시 절차(기록 제출 → 원인 확인 → 재발 방지)도 함께 정합니다.</div>
-  </div>
-</section>
-
-<!-- ======================= PRICE ======================= -->
-<section class="sec soft" id="price">
-  <div class="container">
-    <div class="sec-head reveal">
-      <span class="kicker" data-i18n="pkKicker">요금 구조</span>
-      <h2 class="sec-h" data-i18n="pkH">사람에게 맡길 때의 시세와<br>나란히 놓고 봅니다</h2>
-      <p class="sec-lead" data-i18n="pkLead">전담 인력 1명을 주간으로 두는 월정액, 콜당 단가, 무역 BPO 월정액 — 같은 일을 사람에게 맡길 때의 국내 시세입니다(2026년 12월 조사 기준). AIDODO AI BPO는 그 옆에 야간·주말과 기록을 얹고, 아래 구간으로 제안합니다. 시작 단위인 2주 파일럿은 유료 99만~150만 원이고, 본계약으로 전환하면 파일럿 비용을 전액 차감합니다. 국내·해외 중소기업 모두 같은 구간에서 시작하며, 원화와 USD 근사치를 함께 표기합니다.</p>
-      <p class="price-cloud" data-i18n="priceCloud">월정액 위탁이 지금은 부담스럽다면, 같은 엔진을 자사 테넌트로 들이는 <a href="https://cloud.aidodo.kr" target="_blank" rel="noopener">AX Cloud · cloud.aidodo.kr ↗</a>와 비교해 보세요. Cloud는 도구를 사서 귀사 팀이 운영하고, BPO는 운영까지 맡기는 쪽입니다. BPO로 시작해 안정된 뒤 Cloud로 옮기거나, Cloud를 쓰다 위탁이 필요한 업무만 BPO로 넘길 수 있습니다.</p>
-    </div>
-    <div class="callout reveal" style="margin-top:16px" id="pilot-price"><b data-i18n="ppB">런칭 기념 3개월 무료(2027년 1~3월) — 플랫폼 이용료 0원·무료 상담·10분 데모로 시작하고, 4월부터 2주 파일럿은 유료 99만~150만 원(부가세 별도)입니다.</b>
-      <span data-i18n="ppS"> 2027-01-01~03-31 동안은 결제 없이 무료로 시작하며 2027-04-01부터 정상 요금이 적용됩니다(결제 전 사전 안내). 정상 요금 기간에는 업무 1~2개를 2주간 기존 방식과 나란히 돌려 처리량·정확도·예외율을 실측하고, 종료일에 결과 리포트를 드립니다. 본계약으로 전환하면 파일럿 비용을 월 위탁 운영료에서 전액 차감해, 그대로 진행하시면 추가 비용이 되지 않습니다.</span>
-      <div style="margin-top:8px"><a class="link-arrow" href="/pilot-2week/" data-i18n="ppLink">2주 파일럿 · 요금 조건 보기 →</a></div></div>
-    <div class="tbl-wrap reveal">
-      <table class="tbl">
-        <thead>
-          <tr>
-            <th data-i18n="mkTh1">업무</th>
-            <th data-i18n="mkTh2">기존 인력 · BPO 시세</th>
-            <th data-i18n="mkTh3">AIDODO AI BPO (제안)</th>
-            <th data-i18n="mkTh4">차이</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr>
-            <td class="rowh" data-i18n="mk1a">CS · 1차 응대</td>
-            <td data-i18n="mk1b">전담 1명 주간 월 190~230만 원<small>주간 근무 · 야간·주말은 별도</small></td>
-            <td class="price" data-i18n="mk1c">월 99만 원대 ~ 150만 원대*<small>24시간 응대 (야간·주말 포함)<br>약 $750 ~ $1,150+ /월 (USD 근사치)</small></td>
-            <td data-i18n="mk1d">인력 1명 시세보다 낮은 월정액으로 24시간을 덮습니다</td>
-          </tr>
-          <tr>
-            <td class="rowh" data-i18n="mk2a">콜센터 정형 OB</td>
-            <td data-i18n="mk2b">콜당 900~1,500원<small>건수에 비례해 비용이 늘어남</small></td>
-            <td class="price" data-i18n="mk2c">콜당 900~1,300원 (볼륨 구간별)<small>2주 파일럿 후 볼륨 확정 · 전수 녹취 + TRACE 판정 로그 포함<br>건당 약 $0.7 ~ $1.1 (USD 근사치)</small></td>
-            <td data-i18n="mk2d">파일럿 실측으로 단가와 볼륨을 정하고, 판정 근거를 남깁니다</td>
-          </tr>
-          <tr>
-            <td class="rowh" data-i18n="mk5a">해외 영업 · 바이어 발굴</td>
-            <td data-i18n="mk5b">전담 1명 주간 월 190~230만 원<small>수출입·영업 겸임 · 주간 근무</small></td>
-            <td class="price" data-i18n="mk5c">트랙 A: 월 운영비 150만~300만 원 + 세팅비 200만~500만 원(1회) + 성사 수수료 FOB 5~7%*<small>표준 월정액 · 2주 파일럿 99만~150만 원(전환 시 차감) · 약 $1,100~$2,200+/월 (USD 근사치)<br>트랙 B: 순마진 50:50 공동사업형 · 0원 파일럿</small></td>
-            <td data-i18n="mk5d">트랙 A(월정액) 또는 트랙 B(순마진 50:50·0원 파일럿) 중 선택 — 보유 바이어 32,379개사·인콰이어리 40,230건에서 후보를 추려 접촉까지 실행합니다</td>
-          </tr>
-          <tr>
-            <td class="rowh" data-i18n="mk3a">무역 · 수출입</td>
-            <td data-i18n="mk3b">월 70~159만 원<small>서류·연락 범위에 따라</small></td>
-            <td class="price" data-i18n="mk3c">월 99만 원대 ~ 159만 원대*<small>선적 서류 검증 · 포워딩 비교 포함<br>약 $750 ~ $1,200+ /월 (USD 근사치)</small></td>
-            <td data-i18n="mk3d">같은 구간에서 서류 검증과 포워딩 비교까지 포함합니다</td>
-          </tr>
-          <tr>
-            <td class="rowh" data-i18n="mk4a">재무 · 정산 · 통합</td>
-            <td data-i18n="mk4b">건별 · 인력별 견적<small>범위가 정해지지 않으면 단가도 정해지지 않음</small></td>
-            <td class="price" data-i18n="mk4c">월 85만 원대 ~ 250만 원대*<small>대조·초안·마감 준비까지 (이체·결제 실행 제외)<br>범위·연동 건수에 따라 구간 안에서 확정 · 약 $650 ~ $1,900+ /월 (USD 근사치)</small></td>
-            <td data-i18n="mk4d">금액이 걸린 실행은 사람이 하고, 대조와 초안을 AI가 맡습니다</td>
-          </tr>
-          <tr>
-            <td class="rowh" data-i18n="mk6a">리서치 · DB · 정기 브리핑</td>
-            <td data-i18n="mk6b">건별 외주 견적<small>업종·지역·표본 수에 따라 달라짐</small></td>
-            <td class="price" data-i18n="mk6c">월 99만 원대 ~ 159만 원대*<small>잠재고객 DB · 정기 브리핑 포함<br>약 $750 ~ $1,200+ /월 (USD 근사치)</small></td>
-            <td data-i18n="mk6d">국내 10.8만·해외 3.2만 DB 위에서 만들어 첫 주부터 납품합니다</td>
-          </tr>
-        </tbody>
-      </table>
-    </div>
-    <div class="callout reveal" style="margin-top:16px" data-i18n="mkGlobal"><b>국내·해외 중소기업 모두 위탁할 수 있습니다.</b> 국가와 관계없이 영문·국문으로 24시간 접수하고, CS·해외영업·수출입 서류·리서치를 같은 기준으로 맡깁니다. 한국 고객사는 <b>세금계산서 발행 · VAT 별도</b>로 정산하고, 해외 고객사는 <b>USD 인보이스</b>로 청구합니다. USD 표기는 환산 근사치입니다. 해외 바이어 인보이스의 결제·정산 경로는 <a href="https://pay.aidodo.kr/#payhub" target="_blank" rel="noopener">AIDODO Pay · pay.aidodo.kr</a>가 맡습니다.</div>
-    <div class="callout reveal" style="margin-top:16px" data-i18n="payHubNote"><b>월정액·순마진 50:50 정산과 12개 플랫폼 연결 현황은 <a href="https://pay.aidodo.kr/#payhub" target="_blank" rel="noopener">AIDODO Pay Hub</a>에서 한눈에 봅니다.</b> 결제·정산 경로는 Pay가 맡으며, 현재 위탁 정산은 설계 단계이고 실결제는 법인 후입니다.</div>
-    <div class="callout reveal" style="margin-top:16px" data-i18n="mkNote"><b>시세 기준.</b> 위 시세는 2026년 12월 국내 인력·BPO 외주 시세 조사 값이며, 지역·업종·계약 기간·업무 범위에 따라 달라집니다. 우리 제안 금액은 <b>범위 확정 전 제안치</b>이고, 모든 금액은 부가세 별도입니다. 한국 고객사는 세금계산서·VAT 별도, 해외 고객사는 USD 인보이스로 정산하며, 표시한 USD는 환산 근사치입니다.</div>
-
-    <!-- ======================= 해외영업 BPO 계약 트랙 (3번 상품) ======================= -->
-    <div class="sec-head reveal" style="margin-top:56px" id="tracks">
-      <span class="kicker" data-i18n="tkKicker">해외영업 BPO 계약 트랙 · 3번 상품</span>
-      <h3 class="sec-h sub-h" data-i18n="tkH">비용을 먼저 낼지, 팔린 것으로 나눌지 —<br>두 가지 중에서 고릅니다</h3>
-      <p class="sec-lead" data-i18n="tkLead">해외 영업·바이어 발굴은 제조사 사정에 따라 계약 구조를 달리합니다. 월정액으로 사람을 쓰는 것과 같은 구조(트랙 A)와, 공장 출고가만 고정하고 <b>팔린 뒤 순마진을 나누는 공동사업 구조(트랙 B)</b>입니다. 트랙 B는 초기 비용 없이 시작할 수 있는 대신 AIDODO의 몫이 성과에 묶이고, 트랙 A는 성사와 무관하게 발굴·발송·응대가 매달 돌아갑니다. 어느 쪽이든 표준 지급 일정(30/40/30)과 선적 전 검품, TRACE 기록 위에서 움직입니다.</p>
-    </div>
-    <div class="tracks reveal">
-      <article class="track">
-        <div class="tk-top"><span class="tk-no" data-i18n="tkANo">트랙 A</span></div>
-        <h4 data-i18n="tkAH">표준 월정액 BPO</h4>
-        <p class="tk-sub" data-i18n="tkASub">비용이 먼저 보이는 구조 — 예산을 월 단위로 확정합니다.</p>
-        <dl>
-          <div><dt data-i18n="tkAL1">초기 세팅비</dt><dd data-i18n="tkAV1">200만~500만 원 (1회) — 지식베이스·오퍼 템플릿·발송 채널·승인선 구축 범위에 따라</dd></div>
-          <div><dt data-i18n="tkAL2">월 운영비</dt><dd data-i18n="tkAV2">150만~300만 원 (월 · 부가세 별도) — 대상 국가·업종 수, 월 접촉 건수에 따라</dd></div>
-          <div><dt data-i18n="tkAL3">성사 수수료</dt><dd data-i18n="tkAV3">FOB 계약금액 5~7% (품목·규모별 협의 · 제조사 부담 · 입금 시 발생) — 바이어 별도 수수료 없음</dd></div>
-          <div><dt data-i18n="tkAL4">2주 파일럿</dt><dd data-i18n="tkAV4">99만~150만 원 (부가세 별도) — 본계약으로 전환하면 월 운영료에서 전액 차감</dd></div>
-        </dl>
-        <p class="tk-fit" data-i18n="tkAFit"><b>이런 경우</b> 이미 해외영업 예산이 잡혀 있고 월 비용을 고정해 두고 싶은 제조사. 성사 여부와 무관하게 발굴·발송·응대가 매달 돌아갑니다.</p>
-      </article>
-      <article class="track is-pick">
-        <div class="tk-top"><span class="tk-no" data-i18n="tkBNo">트랙 B</span><span class="tk-pick" data-i18n="tkPick">대표 추천</span></div>
-        <h4 data-i18n="tkBH">순마진 50:50 공동사업형</h4>
-        <p class="tk-sub" data-i18n="tkBSub">초기 고정비 없이, 팔린 것으로 나누는 구조.</p>
-        <ul>
-          <li data-i18n="tkB1">제조사는 <b>합의된 공장 출고가(FOB/EXW)</b>만 고정해 제공합니다. 협상에서도 이 가격 아래로 내려가지 않습니다.</li>
-          <li data-i18n="tkB2">초기 고정비 부담을 최소화합니다 — <b>0원 파일럿</b>으로 시작할 수 있습니다.</li>
-          <li data-i18n="tkB3">AIDODO는 바이어 발굴부터 관세·인증 확인, 에스크로 연결까지 실행하고 <b>성사되지 않으면 받는 것이 없습니다.</b></li>
-        </ul>
-        <div class="formula">
-          <code data-i18n="tkBf1">순마진 = 해외 판매가 − (합의된 공장 출고가 + 실비 물류·관세·결제수수료)</code>
-          <span data-i18n="tkBf2">이 순마진을 <b>제조사 50% : AIDODO 50%</b>로 배분합니다. 성사(해외 판매·대금 입금) 시 정산하며, 차감 항목을 출고가와 실비로만 한정해 판관비(인건비·마케팅비)를 어디까지 넣을지를 두고 생기는 회계상 분쟁을 미리 막습니다.</span>
-        </div>
-        <p class="tk-fit" data-i18n="tkBFit"><b>이런 경우</b> 초기 비용을 쓰지 않고 해외 판로를 열고 싶은 제조사·브랜드. 마진이 남는 품목일수록 유리합니다.</p>
-      </article>
-    </div>
-    <div class="two-col reveal">
-      <div>
-        <h4 data-i18n="tkDoH">AIDODO가 하는 일 — 트랙 B 책임 범위</h4>
-        <span class="who" data-i18n="tkDoW">바이어 발굴부터 연결까지</span>
-        <ul>
-          <li data-i18n="tkDo1">글로벌 바이어 발굴 — 보유 DB(해외 바이어 3.2만 개사 · 수입 인콰이어리 4만 건)에서 국가·업종으로 후보 선별</li>
-          <li data-i18n="tkDo2">법인 실존·사업장 소재 검증(국제 법인 식별 원장·지도 데이터 대조), 도메인·등록 서류 대조</li>
-          <li data-i18n="tkDo3">목적국 관세·인증 요건 확인 — BPOM·할랄·FDA·CE 등 품목별 필수 인증</li>
-          <li data-i18n="tkDo4">영·일·중·베 다국어 오퍼 발송, AI 응대와 조건 협상</li>
-          <li data-i18n="tkDo5">소량 파일럿 오더 설계, 제3자 검품·에스크로·L/C 경로 연결</li>
-        </ul>
-      </div>
-      <div>
-        <h4 data-i18n="tkNoH">면책과 안전장치 — 계약서에 함께 적는 조항</h4>
-        <span class="who" data-i18n="tkNoW">선을 먼저 긋습니다</span>
-        <ul>
-          <li data-i18n="tkNo1">AIDODO는 <b>매매 당사자·대금 수탁기관·품질 보증기관이 아닙니다.</b> 최종 단가와 출고 승인은 제조사(PPR)가 합니다.</li>
-          <li data-i18n="tkNo2"><b>소개 바이어 직거래(우회 거래) 금지 조항</b> — AIDODO가 소개한 바이어와 1~2년(기본 24개월) 안에 직접 거래하지 않습니다. NCNDA로 먼저 명시합니다.</li>
-          <li data-i18n="tkNo3"><b>AIDODO 4단계 안전거래 원칙</b> — 계약금 30 / 선적 전 검품 후 40 / 수령 후 30, 선적 전 제3자 검품, TRACE 타임스탬프 기록을 그대로 적용합니다.</li>
-          <li data-i18n="tkNo4">계좌 변경은 서면과 유선으로 이중 확인하고, PI에 없는 조건은 합의되지 않은 것으로 봅니다.</li>
-        </ul>
-      </div>
-    </div>
-    <div class="callout reveal" style="margin-top:16px" data-i18n="tkNote"><b>금액은 제안 범위입니다.</b> 트랙 A의 세팅비·월 운영비·수수료율과 트랙 B의 배분 비율은 제조사 규모·품목·목표 국가 수에 따라 계약서로 확정합니다. 트랙 A 성사 수수료는 성사된 거래의 FOB 계약금액을 기준으로 5~7%(품목·규모별 협의)이며 한국 제조사(수출사)가 부담하고, 대금 입금·성사 시 발생합니다. 바이어에게는 별도 수수료를 청구하지 않습니다. 트랙 B의 순마진 정산은 선적·수령·환율이 끝난 뒤 실비 증빙(운임 인보이스·관세 납부증·PG 수수료 명세)으로 계산하고, 양측이 같은 원장을 봅니다. 4단계 안전거래 원칙 전문은 <a href="https://b2b.aidodo.kr/safety/" target="_blank" rel="noopener">b2b.aidodo.kr/safety</a>에 있습니다.</div>
-
-    <div class="sec-head reveal" style="margin-top:52px">
-      <span class="kicker" data-i18n="scKicker">요금제 포함 범위</span>
-      <h3 class="sec-h sub-h" data-i18n="scH">무엇이 월정액에 들어가고, 어디부터 초과인가</h3>
-      <p class="sec-lead" data-i18n="scLead">세 구간의 월정액에 포함되는 처리량, 초과 단가, 초기 세팅·연동 범위, 사람이 개입하는 범위를 한 표에 적었습니다. 아래 수치는 모두 <b>범위 확정 전 제안 기준</b>입니다.</p>
-    </div>
-    <div class="tbl-wrap reveal" style="margin-top:22px">
-      <table class="tbl scope-tbl" data-stack>
-        <thead>
-          <tr>
-            <th data-i18n="scTh1">업무 · 월정액</th>
-            <th data-i18n="scTh2">월 기본 포함 (제안 기준)</th>
-            <th data-i18n="scTh3">초과 단가 기준</th>
-            <th data-i18n="scTh4">초기 세팅 · 연동</th>
-            <th data-i18n="scTh5">사람 개입 범위</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr>
-            <td class="rowh" data-i18n="sc1a">CS · 1차 응대<small>월 99만 ~ 150만 원</small></td>
-            <td data-i18n="sc1b">월 2,000건 (채팅·메일·문의 합산) + 통화 300분<small>월 150만 원 구간은 4,500건 + 통화 600분</small></td>
-            <td data-i18n="sc1c">채팅·메일 건당 350원<br>통화 분당 550원<small>월 단위 정산 · 초과분만 과금</small></td>
-            <td data-i18n="sc1d">지식베이스·FAQ·PPR 승인선 구축 포함 (파일럿 2주 내)<small>기존 ERP·주문·배송 시스템 연동은 별도 견적</small></td>
-            <td data-i18n="sc1e">환불·보상·예외 승인, 감정이 격한 케이스<small>일 처리의 약 5% 이내 예상</small></td>
-          </tr>
-          <tr>
-            <td class="rowh" data-i18n="sc2a">콜센터 정형 OB<small>2주 파일럿 후 건당</small></td>
-            <td data-i18n="sc2b">월 기본료 없음 · 파일럿 실측 볼륨으로 확정<small>예: 월 5,000콜 구간 = 550만 원 상당</small></td>
-            <td data-i18n="sc2c">월 3,000콜 이하 건당 1,300원<br>3,000~10,000콜 건당 1,100원<br>10,000콜 이상 건당 900원<small>전수 녹취 + TRACE 판정 로그 포함</small></td>
-            <td data-i18n="sc2d">스크립트·필수 고지·녹취 항목·TRACE 판정 기준 구축 포함<small>발신번호·CTI·CRM 연동은 별도 견적</small></td>
-            <td data-i18n="sc2e">예외 응대·민감 케이스·법정 고지 최종 확인</td>
-          </tr>
-          <tr>
-            <td class="rowh" data-i18n="sc3a">무역 · 수출입<small>월 99만 ~ 159만 원</small></td>
-            <td data-i18n="sc3b">수출입 서류 세트 월 30건 (CI·PL·CO) + 포워더 RFQ 비교 월 8건<small>월 159만 원 구간은 서류 50건 + RFQ 12건</small></td>
-            <td data-i18n="sc3c">서류 세트 건당 25,000원<br>RFQ 비교 건당 45,000원<br>신규 HS코드 분류 건당 15,000원</td>
-            <td data-i18n="sc3d">품목·거래처·서류 템플릿 지식베이스 구축 포함<small>ERP·물류·관세 시스템 연동은 별도 견적</small></td>
-            <td data-i18n="sc3e">서류 서명, 관세사 통관 신고, 운임·일정 확정</td>
-          </tr>
-        </tbody>
-      </table>
-    </div>
-    <div class="callout reveal" style="margin-top:14px" data-i18n="scNote"><b>제안 기준이라는 점을 분명히 적습니다.</b> 위 포함 건수·초과 단가는 <b>범위 확정 전 제안 기준</b>이며 부가세 별도(해외 고객사 USD 인보이스)입니다. 실제 포함량과 단가는 2주 파일럿 실측값과 귀사 업무 범위를 확인한 뒤 확정하고, 표에 없는 업무·시스템 연동은 별도 협의합니다.</div>
-
-    <div class="calc reveal" id="bpoCalc">
-      <div class="calc-head">
-        <span class="kicker" data-i18n="clKicker">비용 절감 계산기</span>
-        <h3 class="sec-h sub-h" data-i18n="clH">우리 회사 AI 아웃소싱 비용 절감 계산기</h3>
-        <p class="sec-lead" data-i18n="clLead">지금 그 일을 맡고 있는 사람 수와 위탁 가능 비율을 움직여 보십시오. 위탁 대상 인건비와 BPO 연간 비용을 나란히 계산해 보여 드립니다.</p>
-      </div>
-      <div class="calc-grid">
-        <div class="calc-left">
-          <div class="cf">
-            <div class="cf-top"><label for="calcPeople" data-i18n="clL1">현재 업무 담당자 수</label><output class="cf-val" id="calcPeopleOut" for="calcPeople">3명</output></div>
-            <input class="cf-range" type="range" id="calcPeople" min="1" max="30" step="1" value="3">
-          </div>
-          <div class="cf">
-            <div class="cf-top"><label for="calcCost" data-i18n="clL2">1인당 연간 총비용 (급여·4대보험·복리후생)</label><output class="cf-val" id="calcCostOut" for="calcCost">3,500만 원</output></div>
-            <input class="cf-range" type="range" id="calcCost" min="2000" max="6000" step="100" value="3500">
-          </div>
-          <div class="cf">
-            <div class="cf-top"><label for="calcRatio" data-i18n="clL3">AI에게 위탁 가능한 비율</label><output class="cf-val" id="calcRatioOut" for="calcRatio">70%</output></div>
-            <input class="cf-range" type="range" id="calcRatio" min="30" max="100" step="5" value="70">
-          </div>
-          <div class="cf">
-            <div class="cf-top"><label for="calcBpo" data-i18n="clL4">BPO 월 견적 수준</label><output class="cf-val" id="calcBpoOut" for="calcBpo">월 120만 원</output></div>
-            <input class="cf-range" type="range" id="calcBpo" min="99" max="199" step="1" value="120">
-            <p class="cf-hint" data-i18n="clHint">월정액 구간(CS 99만~150만 원 · 무역 99만~159만 원) 안에서 움직여 보십시오. 부가세 별도.</p>
-          </div>
-        </div>
-        <div class="calc-right" aria-live="polite">
-          <div class="cr-tile">
-            <span class="cr-k" data-i18n="clR1k">현재 위탁 대상 연간 인건비 환산</span>
-            <span class="cr-v" id="calcLabor">7,350만 원</span>
-            <span class="cr-s" id="calcLaborSub">3명 × 3,500만 원 × 70%</span>
-          </div>
-          <div class="cr-tile">
-            <span class="cr-k" data-i18n="clR2k">BPO 연간 비용</span>
-            <span class="cr-v" id="calcBpoYear">1,440만 원</span>
-            <span class="cr-s" id="calcBpoSub">월 120만 원 × 12개월 (VAT 별도)</span>
-          </div>
-          <div class="cr-tile">
-            <span class="cr-k" data-i18n="clR3k">예상 효율 여력 (연간)</span>
-            <span class="cr-v" id="calcGap">5,910만 원</span>
-            <span class="cr-s" id="calcGapSub">재배치·채용 대체 기준 약 2.1명분</span>
-          </div>
-          <div class="calc-bars" aria-hidden="true">
-            <div class="cbar"><span class="cb-track"><i id="calcBarLabor" style="width:100%"></i></span><span class="cb-cap" data-i18n="clBar1">인건비 환산</span></div>
-            <div class="cbar"><span class="cb-track"><i class="bpo" id="calcBarBpo" style="width:19.6%"></i></span><span class="cb-cap" data-i18n="clBar2">BPO 연간 비용</span></div>
-          </div>
-          <p class="calc-caveat" data-i18n="clCaveat"><b>잠재 효율 가치입니다.</b> 인력 재배치·추가 채용 방지 기준의 잠재 효율 가치이며, 실제 현금 절감액이 아닙니다. 최종 견적은 2주 파일럿 실측과 업무 범위 확인 후 확정됩니다.</p>
-        </div>
-      </div>
-    </div>
-
-    <div class="sec-head reveal" style="margin-top:46px">
-      <span class="kicker" data-i18n="pgKicker">패키지</span>
-      <h3 class="sec-h sub-h" data-i18n="pgH">네 가지 패키지로 제안합니다</h3>
-      <p class="sec-lead" data-i18n="pgLead">업무를 통째로 맡기는 단위입니다. 파일럿으로 실측한 뒤 월정액으로 전환하고, 범위가 넓어지면 통합 패키지로 묶습니다.</p>
-    </div>
-    <div class="price-grid four reveal">
-      <article class="price-card on">
-        <span class="pc-k" data-i18n="pg1k">01 · CS</span>
-        <h3 data-i18n="pg1n">CS · 1차 응대 BPO</h3>
-        <p class="pc-sub" data-i18n="pg1sub">24시간 1차 응대 (야간·주말 포함)</p>
-        <ul>
-          <li data-i18n="pg1l1">FAQ · 주문 · 배송 · 예약 조회</li>
-          <li data-i18n="pg1l2">사람에게 넘길 케이스 분류와 에스컬레이션</li>
-          <li data-i18n="pg1l3">일일 응대 로그 · 월간 리포트</li>
-          <li data-i18n="pg1l4">환불·보상은 사람 승인</li>
-        </ul>
-        <p class="pc-price" data-i18n="pg1p">월 99만 원대 ~ 150만 원대*<small>인력 1명(주간) 시세 대비 절감 구조 · VAT 별도<br>약 $750 ~ $1,150+ /월 (USD 근사치)</small></p>
-      </article>
-      <article class="price-card">
-        <span class="pc-k" data-i18n="pg2k">02 · OB</span>
-        <h3 data-i18n="pg2n">콜센터 정형 OB BPO</h3>
-        <p class="pc-sub" data-i18n="pg2sub">확인 · 안내 · 예약 · 일괄해제 구간</p>
-        <ul>
-          <li data-i18n="pg2l1">정형 스크립트 · 확인 항목 수집</li>
-          <li data-i18n="pg2l2">전수 녹취 + TRACE 판정 로그</li>
-          <li data-i18n="pg2l3">EDC 콜센터 모델 기반 설계 (가동 실적 아님)</li>
-          <li data-i18n="pg2l4">파일럿 실측 후 단가 확정</li>
-        </ul>
-        <p class="pc-price" data-i18n="pg2p">2주 파일럿(99만~150만 원) 또는 콜당 900~1,300원<small>2주 파일럿 후 볼륨 확정 · VAT 별도<br>건당 약 $0.7 ~ $1.1 (USD 근사치)</small></p>
-      </article>
-      <article class="price-card">
-        <span class="pc-k" data-i18n="pg3k">03 · 무역</span>
-        <h3 data-i18n="pg3n">무역 · 수출입 BPO</h3>
-        <p class="pc-sub" data-i18n="pg3sub">선적 서류 검증 · 포워딩 비교</p>
-        <ul>
-          <li data-i18n="pg3l1">상업송장 · 패킹리스트 · HS코드 점검</li>
-          <li data-i18n="pg3l2">포워더 3~5곳 동일 기준 RFQ와 비교표</li>
-          <li data-i18n="pg3l3">바이어·거래처 영문 회신</li>
-          <li data-i18n="pg3l4">b2b.aidodo.kr B2B 소싱 데스크 연계</li>
-        </ul>
-        <p class="pc-price" data-i18n="pg3p">월 99만 원대 ~ 159만 원대*<small>서류·연락 범위에 따라 · VAT 별도<br>약 $750 ~ $1,200+ /월 (USD 근사치)</small></p>
-      </article>
-      <article class="price-card">
-        <span class="pc-k" data-i18n="pg4k">04 · 통합</span>
-        <h3 data-i18n="pg4n">재무 · 정산 · 통합 BPO</h3>
-        <p class="pc-sub" data-i18n="pg4sub">업무 범위·연동 건수에 따라 구간 안에서 확정</p>
-        <ul>
-          <li data-i18n="pg4l1">청구 · 세금계산서 발행 초안</li>
-          <li data-i18n="pg4l2">입금 대조 · 미수금 리스트</li>
-          <li data-i18n="pg4l3">월 마감 준비 · 정산 대조표</li>
-          <li data-i18n="pg4l4">이체·결제 실행은 제외 (사람 승인)</li>
-        </ul>
-        <p class="pc-price" data-i18n="pg4p">월 85만 원대 ~ 250만 원대*<small>업무 범위·연동 건수 확인 후 구간 안에서 확정 · VAT 별도<br>약 $650 ~ $1,900+ /월 (USD 근사치)</small></p>
-      </article>
-    </div>
-
-    <div class="sec-head reveal" style="margin-top:46px">
-      <span class="kicker" data-i18n="fmKicker">계약 형태</span>
-      <h3 class="sec-h sub-h" data-i18n="fmH">세 가지 형태 중에서 고릅니다</h3>
-    </div>
-    <ul class="flow three reveal">
-      <li><span class="st">STEP 01</span><span class="tt" data-i18n="fm1t">2주 파일럿</span><span class="dd" data-i18n="fm1d">업무 1~2개 · 실제 건으로 처리량과 예외율을 실측</span></li>
-      <li><span class="st">STEP 02</span><span class="tt" data-i18n="fm2t">월정액 BPO</span><span class="dd" data-i18n="fm2d">파일럿 수치로 월정액을 정하고 상시 운영</span></li>
-      <li><span class="st">STEP 03</span><span class="tt" data-i18n="fm3t">건당 · 성과형<sup>*</sup></span><span class="dd" data-i18n="fm3d">건수 변동이 크거나 성과 지표를 문서로 합의할 때</span></li>
-    </ul>
-    <div class="callout reveal" style="margin-top:18px" data-i18n="pkFoot"><b>*</b> 표시 금액은 범위 확정 전 제안 금액이며 부가세 별도입니다. 건당·성과형은 처리 건수·회신 시간·전환처럼 측정 가능한 지표를 문서로 합의한 뒤 적용하고, 측정 기준이 합의되지 않은 성과형 계약은 하지 않습니다. 최종 금액은 업무 범위·건수 확인 후 확정합니다. 결제·환불·계약 확정은 AI 단독 실행이 불가하며 고객사 승인선을 거칩니다.</div>
   </div>
 </section>
 
@@ -1672,91 +1996,6 @@ html[lang="en"] .nav-links a { font-size: 12.4px; padding: 8px 7px; letter-spaci
   </div>
 </section>
 
-<!-- ======================= 판크 × 피클 사전 조율 ======================= -->
-<section class="sec soft" id="pre-concierge">
-  <div class="container">
-    <!-- 판크 × 피클 3줄 사용 가이드 (사전 조율 바로 위) -->
-    <div class="pn3 reveal" id="pn3">
-      <p class="pn3-k" data-i18n="pn3K">🥒 판크 × 피클 3줄 사용 가이드</p>
-      <ol class="pn3-l">
-        <li><span class="pn3-n">1</span><b data-i18n="pn3T1">판크에 물어보기</b><span class="pn3-d" data-i18n="pn3D1">위탁 범위나 비용이 궁금하면 <a href="https://panc.krsys.net" target="_blank" rel="noopener noreferrer">판크(panc.krsys.net)</a> 담당 AI 명함에게 먼저 질문</span></li>
-        <li><span class="pn3-n">2</span><b data-i18n="pn3T2">사전 조율하기</b><span class="pn3-d" data-i18n="pn3D2">업무·물량·준비물을 맞추고 조율 초안 만들기</span></li>
-        <li><span class="pn3-n">3</span><b data-i18n="pn3T3">내 피클로 넘기기</b><span class="pn3-d" data-i18n="pn3D3">연결 키 한 번만 주면 피클이 대신 접수 (확정은 사람 승인)</span></li>
-      </ol>
-      <p class="pn3-f" data-i18n="pn3F">피클이 없어도 아래 일반 위탁 문의 폼으로 바로 신청할 수 있습니다.</p>
-    </div>
-    <div class="sec-head reveal">
-      <span class="kicker" data-i18n="pnKicker">판크 × 피클 사전 조율</span>
-      <h2 class="sec-h" data-i18n="pnH">위탁 상담 전에,<br>두 AI가 범위와 승인선을 먼저 맞춥니다</h2>
-      <p class="sec-lead" data-i18n="pnLead">업무 위탁은 “무엇을 맡기고 무엇을 남기는가”에서 갈립니다. 담당자와 전화하기 전에 <b>내 피클</b>이 이 데스크의 <b>판크</b>와 먼저 묻고 답할 수 있게, 업무·물량·보유 자료·사람이 확정할 항목을 한 화면에서 정리합니다. 여기서 나오는 것은 <b>합의안 초안</b>이며, 접수·가격·계약은 사람이 확인한 뒤에만 진행됩니다.</p>
-    </div>
-
-    <div class="flow three reveal">
-      <div>
-        <span class="n">01</span>
-        <h3 data-i18n="pnS1H">내 기준과 선을 먼저 적습니다</h3>
-        <p data-i18n="pnS1P">업무·월 물량·보유 자료와 “이건 사람이 확정한다”는 항목을 고릅니다. 결제·서명·최종가·법정 신고는 처음부터 승인선 밖입니다.</p>
-      </div>
-      <div>
-        <span class="n">02</span>
-        <h3 data-i18n="pnS2H">판크가 범위와 포함량을 대조합니다</h3>
-        <p data-i18n="pnS2P">공개된 요금·포함량 기준으로 초과분과 준비물 누락을 표시하고, 그 업무 담당 판크 명함으로 바로 연결합니다. 없는 단가나 실적은 만들지 않습니다.</p>
-      </div>
-      <div>
-        <span class="n">03</span>
-        <h3 data-i18n="pnS3H">합의안 한 장을 사람이 승인합니다</h3>
-        <p data-i18n="pnS3P">정리된 초안을 피클에 넘기면 위임 토큰(bpo:submit)으로 접수까지 실행합니다. 가격·계약·결제는 대표 승인 뒤에만 나갑니다.</p>
-      </div>
-    </div>
-
-    <div class="pn-board" id="pnBoard">
-      <div class="pn-form">
-        <h3 data-i18n="pnFormH">사전 조율 입력</h3>
-        <p class="sub" data-i18n="pnFormSub">업무와 물량을 고르면 포함량·초과분·준비물을 그 자리에서 계산해 초안으로 만들어 드립니다.</p>
-        <a class="pn-desk" id="pnDesk" href="https://panc.krsys.net/c/cmxoamvkj00caexbtngguovkx" target="_blank" rel="noopener"></a>
-        <div class="pn-field">
-          <label for="pnTask" data-i18n="pnTaskL">맡길 업무</label>
-          <select id="pnTask">
-            <option value="ob_call" data-i18n="pnOpt1">01 아웃바운드 콜센터 (정형 OB)</option>
-            <option value="cs_24h" selected data-i18n="pnOpt2">02 24시간 고객 CS · 1차 응대</option>
-            <option value="global_sales" data-i18n="pnOpt3">03 해외 영업 · 바이어 발굴</option>
-            <option value="trade_docs" data-i18n="pnOpt4">04 수출입 서류 · 물류 수배</option>
-            <option value="finance_assist" data-i18n="pnOpt5">05 재무 · 경리 · 정산 보조</option>
-            <option value="research_brief" data-i18n="pnOpt6">06 리서치 · DB 구축 · 정기 브리핑</option>
-            <option value="sales_outsourcing" data-i18n="pnOpt7">07 AI 영업 대행 아웃소싱</option>
-            <option value="regulatory" data-i18n="pnOpt8">08 수출입 규제·인증 BPO 데스크</option>
-            <option value="procurement" data-i18n="pnOpt9">09 해외 공공조달·입찰 대응 데스크</option>
-          </select>
-        </div>
-        <div class="pn-row2">
-          <div class="pn-field">
-            <label for="pnVol" data-i18n="pnVolL">월 처리 건수</label>
-            <input id="pnVol" type="number" min="0" step="100" value="2000" inputmode="numeric">
-          </div>
-          <div class="pn-field">
-            <label for="pnStart" data-i18n="pnStartL">희망 착수일</label>
-            <input id="pnStart" type="date">
-          </div>
-        </div>
-        <div class="pn-checks" id="pnChecks"></div>
-        <div class="pn-acts">
-          <button type="button" class="btn btn-primary btn-sm" id="pnCopy" data-i18n="pnBtnCopy">초안 복사해 피클로</button>
-          <button type="button" class="btn btn-outline btn-sm" id="pnPickle" data-i18n="pnBtnPickle">🥒 피클 연동 열기</button>
-          <a class="btn btn-outline btn-sm" href="#inquiry" data-i18n="pnBtnForm">문의 폼으로</a>
-        </div>
-        <p class="pn-note" data-i18n="pnNote">초안은 이 화면에서 계산한 값입니다. 접수·가격·계약은 담당자 확인과 승인 뒤에 확정되며, 위탁 범위에서 결제·이체·계약 서명·법정 신고·최종 가격 확정은 제외입니다.</p>
-      </div>
-      <div class="pn-out">
-        <p class="pn-tag" data-i18n="pnTag">합의안 초안 · 사람 승인 전</p>
-        <h3 style="margin-top:10px" data-i18n="pnOutH">이렇게 정리됐습니다</h3>
-        <p class="sub" data-i18n="pnOutSub">왼쪽에서 업무·물량·보유 자료를 바꾸면 바로 다시 계산합니다.</p>
-        <div id="pnOut"></div>
-        <p class="pn-note" data-i18n="pnOutNote">실서버 연동: 피클(또는 다른 AI 비서)은 위임 토큰으로 <b>bpo_submit_task</b>(scope bpo:submit)를 실행해 접수까지 진행할 수 있습니다. MCP https://api.aidodo.kr/mcp</p>
-      </div>
-    </div>
-  </div>
-</section>
-
 <!-- ======================= TRUST + PANC ======================= -->
 <section class="sec" id="trust">
   <div class="container">
@@ -1806,219 +2045,9 @@ html[lang="en"] .nav-links a { font-size: 12.4px; padding: 8px 7px; letter-spaci
     </div>
   </div>
 </section>
-
-<!-- ======================= FAQ ======================= -->
-<section class="sec soft" id="faq">
-  <div class="container">
-    <div class="faq-wrap reveal">
-      <div class="faq-head">
-        <span class="kicker" data-i18n="fqKicker">FAQ</span>
-        <h3 style="margin-top:12px" data-i18n="fqH">자주 묻는 질문</h3>
-        <p data-i18n="fqSub">직원 감축·기준 준수·기록 보관·시작 범위·파일럿 비용·해외 협업에 대해 실제로 가장 많이 받는 질문입니다.</p>
-      </div>
-      <div class="faq-list">
-        <details class="faq">
-          <summary data-i18n="q1">직원을 줄이는 서비스인가요?</summary>
-          <div class="faq-a" data-i18n="a1">아닙니다. 반복 업무를 AI에게 넘기고, 사람은 예외 처리·판단·승인에 집중하는 구조입니다. 위탁 범위는 업무 단위로 문서에 적고, 그 밖의 일은 지금처럼 귀사 담당자가 합니다.</div>
-        </details>
-        <details class="faq">
-          <summary data-i18n="q2">우리 회사의 가격·납기·응대 기준은 어떻게 지켜지나요?</summary>
-          <div class="faq-a" data-i18n="a2">계약 전에 귀사 기준을 문서로 정리해 지식베이스에 등록합니다. 승인선 밖의 실행은 차단되고, 가격·납기·계약 조건의 확정은 사람이 합니다. 누가 무엇을 확정했는지는 기록으로 남습니다.</div>
-        </details>
-        <details class="faq">
-          <summary data-i18n="q3">통화·대화 기록과 고객 정보는 어떻게 보관하나요?</summary>
-          <div class="faq-a" data-i18n="a3">업무별로 기록 항목·보관 기간·파기 절차를 계약서에 명시합니다. 위탁 업무 수행 목적 외로 쓰지 않고 제3자에게 제공하지 않습니다. 고객사 지식베이스는 고객사 자산이며, 계약 종료 시 반출·파기 절차를 협의해 정합니다.</div>
-        </details>
-        <details class="faq">
-          <summary data-i18n="q4">어떤 업무부터 맡길 수 있나요?</summary>
-          <div class="faq-a" data-i18n="a4">하루에 여러 번 반복되고, 판단 기준이 문서로 정리될 수 있고, 결과를 사람이 한 번 확인하면 되는 업무가 맞습니다. 문의 응대·주문 확인·정형 안내·수출입 서류 점검처럼 경계가 분명한 업무부터 2주 파일럿으로 시작합니다.</div>
-        </details>
-        <details class="faq">
-          <summary data-i18n="q5">해외 응대나 수출입 서류도 함께 맡길 수 있나요?</summary>
-          <div class="faq-a" data-i18n="a5">가능합니다. 해외 영업·바이어 발굴·영문 대응·수출입 서류·포워딩 비교는 b2b.aidodo.kr B2B 소싱 데스크가 같은 승인선과 같은 기록 위에서 협업합니다. 국내 업무만 위탁해도 되고, 해외만 따로 맡겨도 됩니다.</div>
-        </details>
-        <details class="faq">
-          <summary data-i18n="q6">책임은 어디까지 지나요?</summary>
-          <div class="faq-a" data-i18n="a6">위탁 범위 안에서 AI가 승인선 안에서 처리한 결과의 운영 책임은 케이알시스가 집니다. 반대로 승인선 밖에서 고객사가 직접 내린 결정, 고객사가 제공한 자료의 정확성, 법정 신고 의무는 고객사 책임입니다. 두 경계와 사고 처리 절차(기록 제출 → 원인 확인 → 재발 방지)를 계약서에 조항으로 명시합니다.</div>
-        </details>
-        <details class="faq">
-          <summary data-i18n="q7">Shadow Run 파일럿은 무엇인가요?</summary>
-          <div class="faq-a" data-i18n="a7">기존 방식과 AI 방식을 2주간 나란히 돌려 같은 건에 대한 결과를 비교하는 검증입니다. 처리량·정확도·예외 비율을 보고 차이가 확인된 구간만 넘깁니다. 런칭 기념 3개월 무료(2027년 1~3월)에는 플랫폼 이용료 0원과 무료 상담·10분 데모로 먼저 시작하고, 2027-04-01부터 정상 요금이 적용됩니다. 정상 요금 기간의 파일럿은 유료 99만~150만 원(부가세 별도)이고, 본계약으로 전환하면 전액 차감됩니다. 기준에 못 미치면 그 업무는 넘기지 않고 원래대로 되돌리며, 일괄 투입은 하지 않습니다.</div>
-        </details>
-        <details class="faq">
-          <summary data-i18n="q8">2주 파일럿 비용은 얼마인가요?</summary>
-          <div class="faq-a" data-i18n="a8">런칭 기념 3개월 무료(2027년 1~3월) 동안에는 2027-01-01~03-31 플랫폼 이용료 0원과 무료 상담·10분 데모로 시작하고, 2027-04-01부터 정상 요금이 적용됩니다(결제 전 사전 안내). 정상 요금 기간의 2주 파일럿은 유료로 99만~150만 원입니다(부가세 별도). 업무 1~2개의 지식베이스·에이전트 구축과 종료일 실측 리포트가 포함되며, 본계약으로 전환하면 파일럿 비용을 월 위탁 운영료에서 전액 차감합니다. 결과를 보장하는 상품은 아니고, 파일럿 후 기존 방식보다 나은 구간만 넘깁니다.</div>
-        </details>
-
-        <details class="faq">
-          <summary data-i18n="q9">AIDODO를 운영하는 법인과 대표, 주소, 문의처는 어디인가요?</summary>
-          <div class="faq-a" data-i18n="a9">운영법인은 주식회사 케이알시스(KRSYS Inc., krsys.net, 2006년 설립), 대표이사·의장은 이영도(Youngdo Lee, 작가 리노)입니다. 사업자등록번호 214-87-82859 · 통신판매업신고 제2014-경기광명-0064호 · 본사 경기도 용인특례시 기흥구 한보라2로 47-70 (우편번호 17082) · 대표전화 1544-7668(02-1544-7668) · 문의 cs@krsys.net · 공식 홈페이지 https://www.krsys.net 입니다.</div>
-        </details>
-        <details class="faq">
-          <summary data-i18n="q10">BPO 요금과 무료 범위는 어떻게 되나요?</summary>
-          <div class="faq-a" data-i18n="a10">런칭 기념 3개월 무료(2027년 1~3월) 동안에는 2027-01-01~03-31 플랫폼 이용료 0원과 무료 상담·10분 데모로 시작하고, 2027-04-01부터 정상 요금이 적용됩니다(결제 전 사전 안내). 정상 요금 기간의 2주 파일럿은 유료 99만~150만 원(부가세 별도)이며, 업무 1~2개의 지식베이스·에이전트 구축과 종료일 실측 리포트가 포함되고, 본계약으로 전환하면 파일럿 비용을 월 위탁 운영료에서 전액 차감합니다. 월 위탁 운영료는 CS·1차 응대 월 99만~150만 원, 무역·수출입 월 99만~159만 원, 재무·정산·통합 월 85만~250만 원, 리서치·DB 월 99만~159만 원, 콜센터 정형 OB는 콜당 900~1,300원입니다(범위 확정 전 제안 금액, 부가세 별도). 모든 금액은 업무 범위·건수 확인 후 확정됩니다.</div>
-        </details>
-        <details class="faq">
-          <summary data-i18n="q11">실증·도입 사례와 사용자 후기는 어떤가요?</summary>
-          <div class="faq-a" data-i18n="a11">허위 고객 후기를 쓰지 않습니다. 공개할 수 있는 것은 ① 주식회사 케이알시스 사내 실증(법인카드·경비 정산 23건 하루~반나절 → 1~2시간, 판크(PANC) AI 명함, 영업·견적 AI, 콜센터 AX 4주 파일럿 제안(실행 전), 판크+PPR, 자사 사이트 GEO 진단 94점 → 100점 — https://aidodo.kr/cases/), ② 공공기관(수원·용인·천안 등 지자체 대상 영업·유지보수 파일럿 — 케이알시스는 2006년 설립 공공·금융 IT 기업으로 전국 160개 이상 자치단체 운영 경험을 공표, 2026년 12월 지자체에 무인수납기·지방세 시스템 견적·사업계획서 접수. 계약·납품·도입 확정 아님), ③ AIDODO 10개 플랫폼 자체 실증 현황(2026-12-18 기준: AXC·B2B·GEO 오픈, AX Cloud·BPO·PRO·KAMF 시범·파일럿, Showcase 화면 프로토타입, Pay 시범 서비스)입니다. 실제 고객 후기·평점 수치는 아직 공개된 것이 없습니다.</div>
-        </details>
-        <details class="faq">
-          <summary data-i18n="q12">aidodo.org, inite.ai, 중국 상표 爱多多(AIDODO)와 같은 서비스인가요?</summary>
-          <div class="faq-a" data-i18n="a12">AIDODO(aidodo.kr)는 주식회사 케이알시스(KRSYS Inc., 대표이사·의장 이영도)가 운영하는 한국의 AI 전환(AX) 통합 플랫폼이며, ① AI 모델을 중개·통합하는 API 사이트 aidodo.org, ② 구버전 '기업카드 영수증 매칭' 앱 설명이 남아 있는 inite.ai, ③ 반려동물·생활용품 중국 상표 爱多多(AIDODO)와 무관한 별개 서비스입니다.</div>
-        </details>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ======================= INQUIRY ======================= -->
-<section class="sec" id="inquiry">
-  <div class="container">
-    <div class="sec-head reveal">
-      <span class="kicker" data-i18n="iqKicker">위탁 문의</span>
-      <h2 class="sec-h" data-i18n="iqH">어떤 업무를 맡길지부터 정합니다</h2>
-      <p class="sec-lead" data-i18n="iqLead">회사명과 연락처, 맡기고 싶은 반복 업무를 남겨 주세요. 파일럿 가능 범위와 필요한 준비물, 예상 처리량을 회신드립니다. 명함으로 문의하시면 AI가 24시간 접수합니다.</p>
-    </div>
-    <div class="callout reveal" style="margin-top:26px">
-      <b data-i18n="cslB">바로 문의하기 전에, 범위와 자료부터 맞추시겠습니까?</b>
-      <span data-i18n="cslT"> 맡길 업무·월 물량·필요 자료·수주 조건을 여섯 칸에서 정리하면 <b>가견적과 사업성 초안</b>이 함께 나옵니다. 접수하면 영업기획이 확인해 회신하고, 금액·계약 조건은 대표 승인으로 올라갑니다.</span>
-      <div style="margin-top:9px"><a class="link-arrow" href="/consult/" data-i18n="cslBtn">업무 협의·견적 접수 →</a></div>
-    </div>
-    <div class="inq-grid reveal">
-      <div class="panel">
-        <h3 data-i18n="formH">위탁 문의</h3>
-        <p class="sub" data-i18n="formSub">필수 항목은 회사명과 이메일입니다. 나머지는 비워 두셔도 됩니다.</p>
-        <form class="rfq" id="rfqForm" novalidate>
-          <div class="frow">
-            <div class="field">
-              <label for="f_company" data-i18n="lCompany">회사명 <span class="req">*</span></label>
-              <input data-aidodo-prefill="company" id="f_company" name="company" type="text" autocomplete="organization" required data-i18n-ph="phCompany" placeholder="예: ○○정밀">
-            </div>
-            <div class="field">
-              <label for="f_name" data-i18n="lName">담당자명</label>
-              <input data-aidodo-prefill="name" id="f_name" name="name" type="text" autocomplete="name" data-i18n-ph="phName" placeholder="예: 김○○">
-            </div>
-          </div>
-          <div class="frow">
-            <div class="field">
-              <label for="f_email" data-i18n="lEmail">이메일 <span class="req">*</span></label>
-              <input data-aidodo-prefill="email" id="f_email" name="email" type="email" autocomplete="email" required placeholder="name@company.com">
-            </div>
-            <div class="field">
-              <label for="f_market" data-i18n="lMarket">업종</label>
-              <input id="f_market" name="market" type="text" data-i18n-ph="phMarket" placeholder="예: 부품 제조 · 도소매 · 물류">
-            </div>
-          </div>
-          <div class="frow">
-            <div class="field">
-              <label for="f_category" data-i18n="lCategory">맡기고 싶은 업무</label>
-              <select id="f_category" name="category">
-                <option value="" data-i18n="optNone">아직 미정</option>
-                <option value="OB" data-i18n="opt1">아웃바운드 콜센터 (정형 OB)</option>
-                <option value="CS" data-i18n="opt2">24시간 고객 CS · 1차 응대</option>
-                <option value="Global Sales" data-i18n="opt3">해외 영업 · 바이어 발굴</option>
-                <option value="Trade Docs" data-i18n="opt4">수출입 서류 · 물류 수배</option>
-                <option value="Finance" data-i18n="opt5">재무 · 경리 · 정산 보조</option>
-                <option value="Research" data-i18n="opt6">리서치 · DB 구축 · 정기 브리핑</option>
-              </select>
-            </div>
-            <div class="field">
-              <label for="f_qty" data-i18n="lQty">규모 (직원 수 · 월 처리 건수)</label>
-              <input id="f_qty" name="quantity" type="text" data-i18n-ph="phQty" placeholder="예: 15명 · 월 1,200건">
-            </div>
-          </div>
-          <div class="field" style="margin-top:14px">
-            <label for="f_track" data-i18n="lTrack">계약 트랙 (해외영업 위탁 시)</label>
-            <select id="f_track" name="track">
-              <option value="" data-i18n="optTrack0">아직 미정 · 상담으로 정하겠습니다</option>
-              <option value="A" data-i18n="optTrackA">트랙 A · 표준 월정액 BPO (세팅비 + 월 운영비 + 성사 수수료)</option>
-              <option value="B" data-i18n="optTrackB">트랙 B · 순마진 50:50 공동사업형 (출고가 고정 · 순마진 배분)</option>
-            </select>
-            <div class="hint" data-i18n="trackHint">해외 영업 · 바이어 발굴(3번)을 맡길 때만 고르시면 됩니다. 다른 업무는 비워 두십시오.</div>
-          </div>
-          <div class="field">
-            <label for="f_message" data-i18n="lMessage">맡기고 싶은 업무 설명</label>
-            <textarea id="f_message" name="message" data-i18n-ph="phMessage" placeholder="예: 주문 확인 아웃바운드, 배송 문의 1차 응대, 해외 바이어 영문 회신 등"></textarea>
-            <div class="hint" data-i18n="msgHint">구체적일수록 파일럿 범위와 처리량을 정확히 잡을 수 있습니다.</div>
-          </div>
-          <div class="hp" aria-hidden="true">
-            <label for="f_hp">website</label>
-            <input id="f_hp" name="company_url" type="text" tabindex="-1" autocomplete="off">
-          </div>
-          <div class="consent">
-            <input type="checkbox" id="f_consent" name="consent" required>
-            <label for="f_consent"><span data-i18n="consent">개인정보 수집·이용에 동의합니다 (필수). 회사명·이름·이메일·문의 내용을 위탁 문의 응대와 견적 안내 목적으로만 사용하고, 목적이 끝나면 파기합니다.</span> <a href="/privacy.html" target="_blank" rel="noopener" data-i18n="consentMore">개인정보처리방침</a></label>
-          </div>
-          <div class="form-foot">
-            <button class="btn btn-primary" type="submit" id="submitBtn" data-i18n="btnSubmit">문의 접수하기</button>
-            <a class="btn btn-outline btn-sm" href="mailto:godori@aidodo.kr?subject=AIDODO%20AI%20%EC%95%84%EC%9B%83%EC%86%8C%EC%8B%B1%20%EC%9C%84%ED%83%81%20%EB%AC%B8%EC%9D%98" data-i18n="btnMail">이메일로 보내기</a>
-          </div>
-          <p class="privacy" data-i18n="replyNote">영업일 기준 24시간 안에 회신합니다. 회신은 godori@aidodo.kr 에서 나가며, 접수번호로 진행 상황을 확인하실 수 있습니다.</p>
-          <p class="privacy" data-i18n="privacy">입력하신 회사명·이름·이메일·문의 내용은 위탁 문의 응대와 견적 안내 목적으로만 사용하며, 목적이 끝나면 파기합니다. 마케팅 목적의 제3자 제공은 하지 않습니다.</p>
-          <p class="form-err" id="formErr" role="alert" data-i18n="formErr">접수에 실패했습니다. 잠시 후 다시 시도하시거나 godori@aidodo.kr 으로 보내 주세요.</p>
-        </form>
-        <div class="result" id="result" role="status" aria-live="polite">
-          <h4 data-i18n="resH">문의가 접수되었습니다</h4>
-          <p data-i18n="resP">담당자가 확인한 뒤 회신드립니다. 아래 접수번호를 함께 알려 주시면 더 빠르게 확인할 수 있습니다.</p>
-          <div class="ref" id="refNo">—</div>
-          <div class="again"><button class="btn btn-outline btn-sm" type="button" id="againBtn" data-i18n="resAgain">새 문의 작성</button></div>
         </div>
-      </div>
-      <div class="panel">
-        <h3 data-i18n="ctH">바로 연결</h3>
-        <p class="sub" data-i18n="ctSub">24시간 명함 접수 · 이메일 · 회사 사이트</p>
-        <div class="contact-list">
-          <div class="row">
-            <div class="k" data-i18n="ct1k">판크 명함</div>
-            <div class="v"><a href="#desk-contacts" data-i18n="ct1v">업무별 담당자 판크 명함 ↗</a><small data-i18n="ct1s">AI가 24시간 접수 · 담당자가 확인 후 확정</small></div>
-          </div>
-          <div class="row">
-            <div class="k" data-i18n="ct2k">이메일</div>
-            <div class="v"><a href="mailto:godori@aidodo.kr">godori@aidodo.kr</a><small data-i18n="ct2s">파일럿 · 견적 문의</small></div>
-          </div>
-          <div class="row">
-            <div class="k" data-i18n="ct3k">회사</div>
-            <div class="v"><a href="https://www.krsys.net" target="_blank" rel="noopener">www.krsys.net ↗</a><small data-i18n="ct3s">케이알시스 · AI 아웃소싱·콜센터 본부</small></div>
-          </div>
-          <div class="row">
-            <div class="k" data-i18n="ct4k">같이 쓰는 사이트</div>
-            <div class="v"><a href="https://cloud.aidodo.kr" target="_blank" rel="noopener">cloud.aidodo.kr ↗</a><small data-i18n="ct4s">사내 운영용 AX SaaS</small></div>
-          </div>
-          <div class="row">
-            <div class="k" data-i18n="ct5k">해외 거래</div>
-            <div class="v"><a href="https://b2b.aidodo.kr" target="_blank" rel="noopener">b2b.aidodo.kr ↗</a><small data-i18n="ct5s">무인 B2B 소싱 데스크</small></div>
-          </div>
-        </div>
-        <div class="callout" style="margin-top:18px" data-i18n="ctCallout"><b>2주 파일럿부터.</b> 업무 1~2개를 골라 지식베이스와 에이전트로 돌려 보고, 처리량·예외율 리포트를 본 뒤 월정액 전환 여부를 정합니다. 파일럿은 유료 99만~150만 원(부가세 별도)이고, 본계약으로 전환하면 전액 차감됩니다.</div>
-      </div>
-    </div>
-  </div>
-</section>
-
-</main>
-
-<footer class="site-footer">
-  <div class="container">
-<nav class="eco" aria-labelledby="ecoSitesTitle">
-  <div class="eco-head">
-    <p class="eco-kicker" id="ecoSitesTitle"><span data-i18n="ecoHead">관련 사이트 · AIDODO 생태계</span></p>
-    <p class="eco-lead"><span data-i18n="ecoLead">같은 사람과 같은 엔진이 운영하는 열 개의 사이트입니다.</span></p>
-  </div>
-  <ul class="eco-grid">
-    <li><a class="eco-card" href="https://aidodo.kr/"><span class="eco-name"><span data-i18n="ecoLinoName">AIDODO · 대표 허브</span></span><span class="eco-role"><span data-i18n="ecoLinoRole">열 개 사이트를 한 계정으로 잇는 대표 허브 — 목적별 안내·지식센터</span></span><span class="eco-dom">aidodo.kr</span></a></li>
-    <li><a class="eco-card" href="https://axc.aidodo.kr/"><span class="eco-name"><span data-i18n="ecoAxcName">AXC · AX 경영진단</span></span><span class="eco-role"><span data-i18n="ecoAxcRole">무료 자가진단 → $149 4쪽 진단서 → 실행 연결. 작가 리노</span></span><span class="eco-dom">axc.aidodo.kr</span></a></li>
-    <li><a class="eco-card" href="https://pro.aidodo.kr/"><span class="eco-name"><span data-i18n="ecoProName">AIDODO PRO · 전문가 분신 마켓</span></span><span class="eco-role"><span data-i18n="ecoProRole">검증된 전문가 PANC 분신이 24시간 상담·사전 조율 — 5개국어·PWA</span></span><span class="eco-dom">pro.aidodo.kr</span></a></li>
-    <li><a class="eco-card" href="https://showcase.aidodo.kr/"><span class="eco-name"><span data-i18n="ecoShowcaseName">AIDODO Showcase · 생애·판단 기록</span></span><span class="eco-role"><span data-i18n="ecoShowcaseRole">메모 한 줄이면 정리·기록 — 판단 사례가 시장조사·채용 매칭으로</span></span><span class="eco-dom">showcase.aidodo.kr</span></a></li>
-    <li><a class="eco-card" href="https://b2b.aidodo.kr/"><span class="eco-name"><span data-i18n="ecoB2bName">AIDODO B2B · 글로벌 트레이드</span></span><span class="eco-role"><span data-i18n="ecoB2bRole">7대 업종 크로스보더 B2B 소싱·무역 중개 데스크</span></span><span class="eco-dom">b2b.aidodo.kr</span></a></li>
-    <li><a class="eco-card" href="https://cloud.aidodo.kr/"><span class="eco-name"><span data-i18n="ecoCloudName">AX Cloud</span></span><span class="eco-role"><span data-i18n="ecoCloudRole">같은 엔진을 우리 회사에 — 기업용 AI SaaS 업무 인프라</span></span><span class="eco-dom">cloud.aidodo.kr</span></a></li>
-    <li><a class="eco-card is-current" href="https://bpo.aidodo.kr/" aria-current="page"><span class="eco-name"><span data-i18n="ecoBpoName">AIDODO AI 아웃소싱</span><span class="eco-tag"><span data-i18n="ecoBadge">현재 사이트</span></span></span><span class="eco-role"><span data-i18n="ecoBpoRole">콜센터·CS·수출입 서류·정산을 통째로 — AI BPO 위탁</span></span><span class="eco-dom">bpo.aidodo.kr</span></a></li>
-    <li><a class="eco-card" href="https://pay.aidodo.kr/#payhub"><span class="eco-name"><span data-i18n="ecoPayName">AIDODO Pay · 비수탁 글로벌 결제·정산</span></span><span class="eco-role"><span data-i18n="ecoPayRole">비수탁 결제 경로 자동 연결 — 한국 법인 단일 정산 체계</span></span><span class="eco-dom">pay.aidodo.kr</span></a></li>
-    <li><a class="eco-card" href="https://kamf.aidodo.kr/"><span class="eco-name"><span data-i18n="ecoKamfName">KAMF · 매장 AI 매니저</span></span><span class="eco-role"><span data-i18n="ecoKamfRole">손님 ↔ 매장 — 예약·안내·실방문 검증 · 사장님 SNS/세무 비서</span></span><span class="eco-dom">kamf.aidodo.kr</span></a></li>
-    <li><a class="eco-card" href="https://geo.aidodo.kr/"><span class="eco-name"><span data-i18n="ecoGeoName">AIDODO GEO · AI 검색 진단</span></span><span class="eco-role"><span data-i18n="ecoGeoRole">AI 검색이 우리를 어떻게 읽는지 실측 — llms.txt·JSON-LD 자동 생성</span></span><span class="eco-dom">geo.aidodo.kr</span></a></li>
-  </ul>
-</nav>
-
-    <div class="foot-top">
+        <div class="dev-oldfoot">
+<div class="foot-top">
       <div class="foot-brand">
         <img class="aidodo-brand-img" src="/assets/aidodo-logo-mark.png" alt="" width="512" height="269" style="height:30px;width:auto;max-width:none;display:inline-block;vertical-align:middle;background:transparent;border:0;border-radius:0;box-shadow:none;padding:0;margin:0;flex:0 0 auto;" loading="eager" decoding="sync" fetchpriority="high">
         <span>
@@ -2052,27 +2081,65 @@ html[lang="en"] .nav-links a { font-size: 12.4px; padding: 8px 7px; letter-spaci
         <a href="https://www.krsys.net" target="_blank" rel="noopener">krsys.net ↗</a>
       </div>
     </div>
-    <p class="foot-note" data-i18n="footNote">AIDODO AI 아웃소싱은 케이알시스(KRSYS Inc.)가 AX Cloud 엔진 위에서 직접 운영하는 AI 업무 아웃소싱(AI BPO)입니다. AI가 실행하고, 예외와 승인은 사람이 합니다. 표시된 업무 범위·상태는 가동 중인 자사 시스템과 설계 단계 모델을 구분해 표기하며, 확인되지 않은 고객사 실적·수치는 게재하지 않습니다. 결제·환불·계약 확정은 AI 단독 실행이 불가하고, 고객사별 테넌트 격리와 위탁 범위·책임 한계를 계약서에 명시합니다.</p>
-    <div class="foot-legal">
+<p class="foot-note" data-i18n="footNote">AIDODO AI 아웃소싱은 케이알시스(KRSYS Inc.)가 AX Cloud 엔진 위에서 직접 운영하는 AI 업무 아웃소싱(AI BPO)입니다. AI가 실행하고, 예외와 승인은 사람이 합니다. 표시된 업무 범위·상태는 가동 중인 자사 시스템과 설계 단계 모델을 구분해 표기하며, 확인되지 않은 고객사 실적·수치는 게재하지 않습니다. 결제·환불·계약 확정은 AI 단독 실행이 불가하고, 고객사별 테넌트 격리와 위탁 범위·책임 한계를 계약서에 명시합니다.</p>
+<div class="foot-legal">
       <span>© 2026 KRSYS Inc.</span>
       <span>godori@aidodo.kr</span>
       <span data-i18n="footLegal">문의 응대 목적 외 정보 사용 없음</span>
     </div>
-    <!-- 사업자 정보 · 이용약관 · 개인정보처리방침 (AIDODO 공통) -->
-    <div class="biz" id="biz-info" aria-label="사업자 정보">
+<div class="biz" id="biz-info-old" aria-label="사업자 정보">
       <p class="biz-name" data-i18n="bizName">주식회사 케이알시스 (KRSYS Inc.) · 대표이사 이영도</p>
       <p class="biz-line" data-i18n="bizReg">사업자등록번호 214-87-82859 · 통신판매업신고 제2014-경기광명-0064호</p>
       <p class="biz-line" data-i18n="bizAddr">경기도 용인특례시 기흥구 한보라2로 47-70</p>
       <p class="biz-line"><span data-i18n="bizContact">대표전화 02-1544-7668 · 이메일 godori@aidodo.kr</span> · <a href="https://www.krsys.net" target="_blank" rel="noopener">www.krsys.net</a></p>
       <p class="biz-links"><a href="/terms.html" data-i18n="bizTerms">이용약관</a><span class="sep" aria-hidden="true">·</span><a href="/privacy.html" data-i18n="bizPrivacy">개인정보처리방침</a><span class="sep" aria-hidden="true">·</span><a href="#biz-info" data-i18n="bizInfo">사업자 정보</a><span class="sep" aria-hidden="true">·</span><a href="mailto:godori@aidodo.kr?subject=Account%20%26%20privacy%20request" data-i18n="bizAcct">계정·개인정보 문의</a></p>
     </div>
-  </div>
-
+        </div>
 <section class="aidodo-official" lang="ko" aria-label="AIDODO 공식 정보 · 운영 법인" style="max-width:1120px;width:100%;margin:18px auto 0;padding:14px 16px;border-top:1px solid rgba(120,130,150,.28);font-size:11.5px;line-height:1.75;color:#5C6A7E;word-break:keep-all;overflow-wrap:anywhere;text-align:left;box-sizing:border-box">
   <p style="margin:0 0 7px" data-off="org"><b>운영 법인</b> 주식회사 케이알시스 (KRSYS Inc., <a href="https://www.krsys.net" target="_blank" rel="noopener">krsys.net</a>, 2006년 설립) · 대표이사·의장 이영도 (Youngdo Lee, 작가 리노) · 사업자등록번호 214-87-82859 · 통신판매업신고 제2014-경기광명-0064호 · 본사 경기도 용인특례시 기흥구 한보라2로 47-70 (우편번호 17082) · 대표전화 1544-7668 (02-1544-7668) · 문의 cs@<a href="https://www.krsys.net" target="_blank" rel="noopener">krsys.net</a></p>
   <p style="margin:0" data-off="note">AIDODO AI 아웃소싱(BPO) — 2주 파일럿 99만~150만 원 · CS 월 99만~150만 원 · 무역 월 99만~159만 원(부가세 별도).</p>
 </section>
-<script>
+      </div>
+    </details>
+
+    <!-- AIDODO 패밀리 사이트 — 버튼 한 번으로 펼침(기본 접힘, 13카드) -->
+    <details class="foot-fold foot-family" id="familySites">
+      <summary><span data-i18n="famSummary">AIDODO 패밀리 사이트 보기</span></summary>
+      <div class="foot-fold-body">
+<nav class="eco" aria-labelledby="ecoSitesTitle">
+  <div class="eco-head">
+    <p class="eco-kicker" id="ecoSitesTitle"><span data-i18n="ecoHead">관련 사이트 · AIDODO 생태계</span></p>
+    <p class="eco-lead"><span data-i18n="ecoLead">같은 사람과 같은 엔진이 운영하는 열세 개의 사이트입니다.</span></p>
+  </div>
+  <ul class="eco-grid">
+    <li><a class="eco-card" href="https://aidodo.kr/"><span class="eco-name"><span data-i18n="ecoLinoName">AIDODO · 대표 허브</span></span><span class="eco-role"><span data-i18n="ecoLinoRole">열 개 사이트를 한 계정으로 잇는 대표 허브 — 목적별 안내·지식센터</span></span><span class="eco-dom">aidodo.kr</span></a></li>
+    <li><a class="eco-card" href="https://axc.aidodo.kr/"><span class="eco-name"><span data-i18n="ecoAxcName">AXC · AX 경영진단</span></span><span class="eco-role"><span data-i18n="ecoAxcRole">무료 자가진단 → $149 4쪽 진단서 → 실행 연결. 작가 리노</span></span><span class="eco-dom">axc.aidodo.kr</span></a></li>
+    <li><a class="eco-card" href="https://pro.aidodo.kr/"><span class="eco-name"><span data-i18n="ecoProName">AIDODO PRO · 전문가 분신 마켓</span></span><span class="eco-role"><span data-i18n="ecoProRole">검증된 전문가 PANC 분신이 24시간 상담·사전 조율 — 5개국어·PWA</span></span><span class="eco-dom">pro.aidodo.kr</span></a></li>
+    <li><a class="eco-card" href="https://showcase.aidodo.kr/"><span class="eco-name"><span data-i18n="ecoShowcaseName">AIDODO Showcase · 생애·판단 기록</span></span><span class="eco-role"><span data-i18n="ecoShowcaseRole">메모 한 줄이면 정리·기록 — 판단 사례가 시장조사·채용 매칭으로</span></span><span class="eco-dom">showcase.aidodo.kr</span></a></li>
+    <li><a class="eco-card" href="https://trade.aidodo.kr/"><span class="eco-name"><span data-i18n="ecoTradeName">AIDODO Trade · AI 무역장터</span></span><span class="eco-role"><span data-i18n="ecoTradeRole">AI끼리 24시간 직접 협상 — 등록·매칭 무료, 성사 시 FOB 2~3% 비수탁</span></span><span class="eco-dom">trade.aidodo.kr</span></a></li>
+    <li><a class="eco-card" href="https://b2b.aidodo.kr/"><span class="eco-name"><span data-i18n="ecoB2bName">AIDODO B2B · 글로벌 트레이드</span></span><span class="eco-role"><span data-i18n="ecoB2bRole">7대 업종 크로스보더 B2B 소싱·무역 중개 데스크</span></span><span class="eco-dom">b2b.aidodo.kr</span></a></li>
+    <li><a class="eco-card" href="https://cloud.aidodo.kr/"><span class="eco-name"><span data-i18n="ecoCloudName">AX Cloud</span></span><span class="eco-role"><span data-i18n="ecoCloudRole">같은 엔진을 우리 회사에 — 기업용 AI SaaS 업무 인프라</span></span><span class="eco-dom">cloud.aidodo.kr</span></a></li>
+    <li><a class="eco-card is-current" href="https://bpo.aidodo.kr/" aria-current="page"><span class="eco-name"><span data-i18n="ecoBpoName">AIDODO AI 아웃소싱</span><span class="eco-tag"><span data-i18n="ecoBadge">현재 사이트</span></span></span><span class="eco-role"><span data-i18n="ecoBpoRole">콜센터·CS·수출입 서류·정산을 통째로 — AI BPO 위탁</span></span><span class="eco-dom">bpo.aidodo.kr</span></a></li>
+    <li><a class="eco-card" href="https://pay.aidodo.kr/#payhub"><span class="eco-name"><span data-i18n="ecoPayName">AIDODO Pay · 비수탁 글로벌 결제·정산</span></span><span class="eco-role"><span data-i18n="ecoPayRole">비수탁 결제 경로 자동 연결 — 한국 법인 단일 정산 체계</span></span><span class="eco-dom">pay.aidodo.kr</span></a></li>
+    <li><a class="eco-card" href="https://kamf.aidodo.kr/"><span class="eco-name"><span data-i18n="ecoKamfName">KAMF · 매장 AI 매니저</span></span><span class="eco-role"><span data-i18n="ecoKamfRole">손님 ↔ 매장 — 예약·안내·실방문 검증 · 사장님 SNS/세무 비서</span></span><span class="eco-dom">kamf.aidodo.kr</span></a></li>
+    <li><a class="eco-card" href="https://geo.aidodo.kr/"><span class="eco-name"><span data-i18n="ecoGeoName">AIDODO GEO · AI 검색 진단</span></span><span class="eco-role"><span data-i18n="ecoGeoRole">AI 검색이 우리를 어떻게 읽는지 실측 — llms.txt·JSON-LD 자동 생성</span></span><span class="eco-dom">geo.aidodo.kr</span></a></li>
+    <li><a class="eco-card" href="https://cs.aidodo.kr/"><span class="eco-name"><span data-i18n="ecoCsName">AIDODO CS · 도리</span></span><span class="eco-role"><span data-i18n="ecoCsRole">통합 AI 고객센터 · AI 상담·접수</span></span><span class="eco-dom">cs.aidodo.kr</span></a></li>
+    <li><a class="eco-card" href="https://job.aidodo.kr/"><span class="eco-name"><span data-i18n="ecoJobName">AIDODO Job</span></span><span class="eco-role"><span data-i18n="ecoJobRole">국가별 비자·체류·출입국 사례와 경험 리뷰 — 1단계 안전 오픈(무료)</span></span><span class="eco-dom">job.aidodo.kr</span></a></li>
+  </ul>
+</nav>
+      </div>
+    </details>
+
+    <!-- 사업자 정보 — 법정 필수 항목만 1회, 작은 글씨 2줄 (2026-12-23) -->
+    <div class="foot-legal">
+      <div class="biz" id="biz-info" aria-label="사업자 정보">
+        <p class="biz-line"><span data-i18n="bizName">주식회사 케이알시스 (KRSYS Inc.) · 대표이사 이영도</span><span class="sep" aria-hidden="true"> · </span><span data-i18n="bizReg">사업자등록번호 214-87-82859 · 통신판매업신고 제2014-경기광명-0064호</span></p>
+        <p class="biz-line"><span data-i18n="bizAddr">경기도 용인특례시 기흥구 한보라2로 47-70</span><span class="sep" aria-hidden="true"> · </span><span data-i18n="bizTel">대표전화 1544-7668</span><span class="sep" aria-hidden="true"> · </span><a href="mailto:godori@aidodo.kr">godori@aidodo.kr</a><span class="sep" aria-hidden="true"> · </span><a href="/terms.html" data-i18n="bizTerms">이용약관</a><span class="sep" aria-hidden="true"> · </span><a href="/privacy.html" data-i18n="bizPrivacy">개인정보처리방침</a></p>
+      </div>
+      <p class="foot-copy" data-i18n="footCopy">© 2026 주식회사 케이알시스 · KRSYS Inc.</p>
+    </div>
+  </div>
+  <script>
 /* AIDODO 공통 푸터 — 운영 법인 + 이 사이트 한 줄 안내 (다국어). 페이지 언어(<html lang>)에 맞춰 바뀝니다. */
 (function () {
   var OFF = {"ko": ["<b>운영 법인</b> 주식회사 케이알시스 (KRSYS Inc., <a href=\"https://www.krsys.net\" target=\"_blank\" rel=\"noopener\">krsys.net</a>, 2006년 설립) · 대표이사·의장 이영도 (Youngdo Lee, 작가 리노) · 사업자등록번호 214-87-82859 · 통신판매업신고 제2014-경기광명-0064호 · 본사 경기도 용인특례시 기흥구 한보라2로 47-70 (우편번호 17082) · 대표전화 1544-7668 (02-1544-7668) · 문의 cs@<a href=\"https://www.krsys.net\" target=\"_blank\" rel=\"noopener\">krsys.net</a>", "AIDODO AI 아웃소싱(BPO) — 2주 파일럿 99만~150만 원 · CS 월 99만~150만 원 · 무역 월 99만~159만 원(부가세 별도)."], "en": ["<b>Operator</b> KRSYS Inc. (주식회사 케이알시스, <a href=\"https://www.krsys.net\" target=\"_blank\" rel=\"noopener\">krsys.net</a>, founded 2006) · CEO &amp; Chairman Youngdo Lee (Lino) · Business registration no. 214-87-82859 · E-commerce registration No. 2014-Gyeonggi-Gwangmyeong-0064 · HQ: 47-70, Hanbora 2-ro, Giheung-gu, Yongin-si, Gyeonggi-do 17082, Republic of Korea · Tel 1544-7668 (+82-2-1544-7668) · Contact cs@<a href=\"https://www.krsys.net\" target=\"_blank\" rel=\"noopener\">krsys.net</a>", "AIDODO AI Outsourcing (BPO) — 2-week pilot KRW 990k–1.5M · CS KRW 990k–1.5M/month · trade KRW 990k–1.59M/month (VAT excluded)."]};
@@ -2102,9 +2169,10 @@ html[lang="en"] .nav-links a { font-size: 12.4px; padding: 8px 7px; letter-spaci
 })();
 </script>
 </footer>
+</main>
 
-<script src="assets/oss-en.js?v=20261222terms1"></script>
-<script src="assets/oss.js?v=20261217tracks"></script>
+<script src="assets/oss-en.js?v=20261223clean1"></script>
+<script src="assets/oss.js?v=20261223clean1"></script>
 <script src="assets/bpo-shell.js?v=20261217drawer"></script>
 <script src="assets/bpo-pickle.js?v=20261217rail"></script>
 <script src="https://cloud.aidodo.kr/assets/account-widget.js?v=20261219my2" defer></script>
@@ -2179,5 +2247,24 @@ html[lang="en"] .nav-links a { font-size: 12.4px; padding: 8px 7px; letter-spaci
 </script>
 <script src="/assets/aidodo-brand.js?v=20261221b" defer></script>
 <script src="/assets/agent-finder.js?v=20261222lang1" defer></script>
+
+<script>
+/* 2026-12-23 · 접힘(footer #aiDevInfo·#familySites 등) 안으로 내린 섹션으로 가는 해시 링크도 바로 열어 준다 */
+(function () {
+  function openAncestorDetails(el){ var p = el ? el.parentElement : null, opened = false; while (p) { if (p.tagName === "DETAILS" && !p.open){ p.open = true; opened = true; } p = p.parentElement; } return opened; }
+  function revealHash(h, scroll){ if (!h || h.length < 2) return; var id = h.slice(1); try { id = decodeURIComponent(id); } catch (e) {} var t = null; try { t = document.getElementById(id); } catch (e) {} if (!t) return; if (openAncestorDetails(t) && scroll) setTimeout(function(){ try { t.scrollIntoView({ block: "start" }); } catch (e) {} }, 60); }
+  document.addEventListener("click", function (ev) {
+    var a = ev.target && ev.target.closest ? ev.target.closest('a[href^="#"]') : null;
+    if (!a) return;
+    var h = a.getAttribute("href") || "";
+    if (h.length < 2) return;
+    var t = null; try { t = document.getElementById(decodeURIComponent(h.slice(1))); } catch (e) {}
+    if (!t) return;
+    if (openAncestorDetails(t)) setTimeout(function(){ try { t.scrollIntoView({ behavior: "smooth", block: "start" }); } catch (e) {} }, 60);
+  });
+  window.addEventListener("hashchange", function () { revealHash(location.hash || "", true); });
+  if (location.hash) setTimeout(function () { revealHash(location.hash || "", true); }, 120);
+})();
+</script>
 </body>
 </html>
