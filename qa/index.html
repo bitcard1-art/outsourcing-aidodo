@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<link rel="preload" as="image" href="/assets/aidodo-logo-mark.png" fetchpriority="high">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>BPO 10호 · 통화 품질(QA) 100% 전수 점검 — 가상 예시 시연 | AIDODO AI 아웃소싱</title>
+<meta name="description" content="AI 상담 통화를 샘플링 없이 100% 전수 점검하는 BPO 10호 통화 품질(QA) 시연. 가상 녹취 3건(우수 94점·보통 74점·주의 52점)을 눌러 AI 고지·금지 표현·해결 여부·사람 이관 필요·민감정보 보호·응대 태도 6항목 100점 자동 채점표와 개선 포인트·AI 요약을 확인합니다. 실제 전화 발신 0건 · 100% 가상 예시.">
+<meta name="author" content="KRSYS Inc. · AIDODO AI Outsourcing (BPO)">
+<meta name="robots" content="noindex,follow">
+<meta name="theme-color" content="#0F172A">
+<link rel="canonical" href="https://bpo.aidodo.kr/qa/">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="preconnect" href="https://api.aidodo.kr" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="/assets/oss.css?v=20261224demo1">
+<link rel="stylesheet" href="/assets/bpo-shell.css?v=20261217crail">
+<link rel="stylesheet" href="/qa/qa.css?v=20261224a">
+<link rel="icon" type="image/png" sizes="64x64" href="/assets/aidodo-favicon-64.png">
+<link rel="icon" type="image/png" sizes="192x192" href="/assets/aidodo-favicon-192.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/assets/aidodo-apple-touch-180.png">
+</head>
+<body class="qa-body has-rail">
+
+<!-- 좌측 레일 — 메인(bpo.aidodo.kr)과 같은 ☰ 접힘형 -->
+<aside class="bpo-rail" id="bpoRail" aria-label="AI BPO 메뉴 · AI BPO menu">
+  <div class="rail-top">
+    <a class="rail-brand" href="/" aria-label="AIDODO AI 아웃소싱 — 홈">
+      <img class="aidodo-brand-img" src="/assets/aidodo-logo-mark.png" alt="" width="512" height="269" style="height:24px;width:auto;max-width:none;display:inline-block;vertical-align:middle;background:transparent;border:0;border-radius:0;box-shadow:none;padding:0;margin:0;flex:0 0 auto;" loading="eager" decoding="sync" fetchpriority="high">
+      <span><b>AIDODO</b><i>AI Outsourcing · BPO</i></span>
+    </a>
+    <button class="rail-x" type="button" data-rail-close aria-label="닫기 · Close">✕</button>
+  </div>
+  <nav class="rail-nav">
+    <div class="rail-grp">
+      <p class="rail-h">이 콘솔<i>QA console</i></p>
+      <a class="rail-a" href="#qaTop"><span>요약</span><i>Overview</i></a>
+      <a class="rail-a" href="#qaRecordings"><span>가상 녹취 3건</span><i>Recordings</i></a>
+      <a class="rail-a" href="#qaItems"><span>채점 기준</span><i>Scoring</i></a>
+    </div>
+    <div class="rail-grp">
+      <p class="rail-h">BPO 시연 5종<i>Five demos</i></p>
+      <a class="rail-a" href="/in_call/?wf=dermatology"><b>1호</b><span>피부과·성형외과 24h</span><i>Dermatology</i></a>
+      <a class="rail-a" href="/out_call/?wf=edc"><b>2호</b><span>케이알시스 EDC</span><i>EDC outbound</i></a>
+      <a class="rail-a" href="/in_call/?wf=as_intake"><b>3호</b><span>렌탈·가전 AS 접수</span><i>AS intake</i></a>
+      <a class="rail-a" href="/in_call/?wf=commerce"><b>4호</b><span>커머스 24h CS</span><i>Commerce CS</i></a>
+      <a class="rail-a" href="/qa/" aria-current="page"><b>10호</b><span>통화 품질 QA</span><i>Call QA</i></a>
+    </div>
+    <div class="rail-grp">
+      <p class="rail-h">운영 콘솔<i>Consoles</i></p>
+      <a class="rail-a" href="/callcenter/"><span>콜센터 콘솔</span><i>Queue · DNC</i></a>
+      <a class="rail-a" href="/in_call/"><span>인바운드 콘솔</span><i>in_call</i></a>
+      <a class="rail-a" href="/out_call/"><span>아웃바운드 콘솔</span><i>out_call</i></a>
+      <a class="rail-a" href="/edc/"><span>EDC AI 콘솔</span><i>edc</i></a>
+      <a class="rail-a" href="/consult/"><span>업무 협의·견적</span><i>Consult</i></a>
+    </div>
+    <div class="rail-grp">
+      <p class="rail-h">AIDODO 플랫폼<i>Platforms</i></p>
+      <div class="rail-plat">
+        <span class="rail-plat-k">AI 운영·거래<i>Ops &amp; trade</i></span>
+        <span class="rail-plat-l"><a href="https://cloud.aidodo.kr/">AX Cloud</a><a href="https://b2b.aidodo.kr/">B2B</a><a href="https://pay.aidodo.kr/#payhub">Pay</a><a href="https://cs.aidodo.kr/">CS</a></span>
+      </div>
+      <div class="rail-plat">
+        <span class="rail-plat-k">매장·검색·기록<i>Places · records</i></span>
+        <span class="rail-plat-l"><a href="https://kamf.aidodo.kr/">KAMF</a><a href="https://geo.aidodo.kr/">GEO</a><a href="https://pro.aidodo.kr/">PRO</a><a href="https://showcase.aidodo.kr/">Showcase</a></span>
+      </div>
+    </div>
+    <a class="rail-cta" href="/#inquiry"><span>위탁 문의<i>Send an inquiry</i></span><b aria-hidden="true">→</b></a>
+  </nav>
+</aside>
+<div class="rail-veil" id="railVeil" data-rail-close hidden></div>
+<noscript><style>
+  .bpo-rail{position:static;left:0;width:auto;visibility:visible;box-shadow:none;border-right:0;border-bottom:1px solid var(--line);overflow:visible;}
+  .rail-x,.rail-toggle,.rail-veil{display:none !important;}
+</style></noscript>
+
+<header class="site-header">
+  <div class="nav-inner">
+    <button class="rail-toggle" type="button" data-rail-open aria-controls="bpoRail" aria-expanded="false" aria-label="메뉴 열기 · Open menu">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+    </button>
+    <a class="brand" href="/" aria-label="AIDODO AI 아웃소싱 — 홈">
+      <img class="aidodo-brand-img" src="/assets/aidodo-logo-mark.png" alt="" width="512" height="269" style="height:26px;width:auto;max-width:none;display:inline-block;vertical-align:middle;background:transparent;border:0;border-radius:0;box-shadow:none;padding:0;margin:0;flex:0 0 auto;" loading="eager" decoding="sync" fetchpriority="high">
+      <span class="brand-txt">
+        <span class="brand-name"><span class="bn-full">AIDODO AI OUTSOURCING</span><span class="bn-short">AIDODO BPO</span></span>
+        <span class="brand-sub">KRSYS Inc. · Call Quality QA</span>
+      </span>
+    </a>
+    <a class="btn btn-outline btn-sm nav-cta nav-cta-end" href="/">AI 아웃소싱</a>
+  </div>
+</header>
+
+<div class="qa-banner" role="note" aria-label="가상 예시 안내">가상 예시 · 실제 전화 발신 <b>0건</b> · 실제 인명·개인정보·고객사명 <b>0건</b> — 이 화면은 BPO 10호 통화 품질(QA) 100% 전수 점검의 <b>가상 녹취 3건</b>으로 채점표를 체험하는 시연입니다.</div>
+
+<main id="qaTop">
+
+  <!-- ======================= HERO ======================= -->
+  <section class="qa-hero">
+    <div class="qa-wrap">
+      <p class="qa-eyebrow"><span class="dot"></span>BPO 10호 · 시연 콘솔 · bpo.aidodo.kr/qa</p>
+      <h1 class="qa-h1">통화 품질, <em>샘플이 아니라 100%</em><br>건너뛰는 통화는 없습니다</h1>
+      <p class="qa-lead">AI 상담 통화를 <b>샘플링 없이 전수</b>로 자동 채점합니다 — <b>AI 고지</b>, <b>금지 표현</b>, <b>해결 여부</b>, <b>사람 이관 필요·적절성</b>, <b>민감정보 보호</b>, <b>응대 태도·종료</b> 6개 항목 100점. 아래 <b>가상 녹취 3건</b>을 눌러 항목별 채점표·개선 포인트·AI 요약을 확인하세요.</p>
+      <ul class="qa-badges">
+        <li class="hot">실제 전화 발신 0건 · 100% 가상 예시</li>
+        <li>실제 인명·개인정보·고객사명 0건</li>
+        <li>샘플링 0% · 전수 100%</li>
+        <li>GET /v1/bpo/qa-demo 실연동</li>
+      </ul>
+    </div>
+  </section>
+
+  <div class="qa-wrap">
+    <div class="qa-stats" id="qaStats" aria-live="polite">
+      <article class="qa-stat"><p class="k">전수 점검</p><p class="v">–</p><p class="s">불러오는 중…</p></article>
+    </div>
+  </div>
+
+  <!-- ======================= 가상 녹취 3건 + 채점표 ======================= -->
+  <section class="qa-sec" id="qaRecordings">
+    <div class="qa-wrap">
+      <div class="qa-sec-head">
+        <span class="qa-kicker">가상 녹취 3건 — 눌러서 채점표 보기</span>
+        <h2>우수 94점 · 보통 74점 · 주의 52점</h2>
+        <p class="qa-sub">녹취를 고르면 <b>항목별 채점표·판정·근거·개선 포인트·AI 요약</b>이 아래에 표시됩니다. 모든 값은 자동 채점 결과이며 <b>100% 가상 예시</b>입니다.</p>
+      </div>
+      <div class="qa-cards" id="qaCards" role="tablist" aria-label="가상 녹취 선택">
+        <div class="qa-loading" id="qaLoading">가상 녹취 3건을 불러오는 중…</div>
+      </div>
+      <div class="qa-detail" id="qaDetail" aria-live="polite"></div>
+      <p class="qa-note" id="qaNote">100% 가상 예시 — 실제 인명·개인정보·고객사명 0건 · 실제 전화 발신 0건 · 실제 녹취 없음</p>
+    </div>
+  </section>
+
+  <!-- ======================= 채점 기준 ======================= -->
+  <section class="qa-sec" id="qaItems">
+    <div class="qa-wrap">
+      <div class="qa-sec-head">
+        <span class="qa-kicker">자동 채점 기준 — 6항목 · 100점</span>
+        <h2>무엇을, 몇 점으로 보는가</h2>
+        <p class="qa-sub">90점 이상 <b>우수</b> · 70점 이상 <b>보통</b> · 70점 미만 <b>주의</b>. 항목 배점의 합계가 그대로 점수가 됩니다.</p>
+      </div>
+      <div class="qa-crit" id="qaCriteria">
+        <article><p class="ck">01</p><p class="cl">불러오는 중…</p></article>
+      </div>
+      <p class="qa-note"><b>100% 전수 점검</b>이란 — 실운영 시 통화 1건도 건너뛰지 않고 전부 채점한다는 뜻입니다. 이 화면의 3건은 그 결과를 체험하기 위한 <b>가상 예시</b>이며, 실제 고객 통화·녹취·개인정보는 포함하지 않습니다. 실제 전화 발신도 0건입니다.</p>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="foot-top foot-top--slim">
+      <p class="foot-brand-slim">AIDODO <span>BPO</span></p>
+      <nav class="foot-links" aria-label="푸터 링크">
+        <a href="/terms.html">이용약관</a><span class="sep" aria-hidden="true">·</span><a href="/privacy.html">개인정보처리방침</a>
+      </nav>
+    </div>
+
+    <details class="foot-fold" id="qaDevInfo">
+      <summary><span>AI·개발자용 안내 보기</span></summary>
+      <div class="foot-fold-body">
+        <p class="foot-dev"><a href="/llms.txt">llms.txt</a> · <a href="/robots.txt">robots.txt</a> · <a href="/sitemap.xml">sitemap.xml</a> · <a href="https://api.aidodo.kr/v1/bpo/qa-demo" target="_blank" rel="noopener">GET /v1/bpo/qa-demo ↗</a> · <a href="https://api.aidodo.kr/v1/bpo/live/status" target="_blank" rel="noopener">실시간 음성 엔진 상태 ↗</a> · <a href="https://api.aidodo.kr/mcp" target="_blank" rel="noopener">API · MCP ↗</a></p>
+        <p class="foot-dev">BPO 10호 · 통화 품질(QA) 100% 전수 점검 시연 — 공개 응답 <code>GET https://api.aidodo.kr/v1/bpo/qa-demo</code>(가상 녹취 3건·자동 채점), 단건 <code>GET /v1/bpo/qa-demo/:id</code>. 모든 상담 내용·번호·날짜는 가상 예시이며 실제 인명·개인정보·고객사명은 0건입니다. 실제 전화 발신·녹취·과금은 없습니다.</p>
+        <div class="dev-moved">
+          <a class="btn btn-ghost-light" href="/in_call/?wf=dermatology">BPO 1호 · 피부과 24h 체험</a>
+          <a class="btn btn-ghost-light" href="/out_call/?wf=edc">BPO 2호 · EDC 아웃바운드</a>
+          <a class="btn btn-ghost-light" href="/in_call/?wf=as_intake">BPO 3호 · AS 접수</a>
+          <a class="btn btn-ghost-light" href="/in_call/?wf=commerce">BPO 4호 · 커머스 CS</a>
+        </div>
+      </div>
+    </details>
+
+    <details class="foot-fold foot-family" id="familySites">
+      <summary><span>AIDODO 패밀리 사이트 보기</span></summary>
+      <div class="foot-fold-body">
+        <nav class="eco" aria-label="AIDODO 생태계">
+          <div class="eco-head">
+            <p class="eco-kicker" id="ecoSitesTitle">관련 사이트 · AIDODO 생태계</p>
+            <p class="eco-lead">같은 사람과 같은 엔진이 운영하는 사이트입니다.</p>
+          </div>
+          <ul class="eco-grid">
+            <li><a class="eco-card" href="https://aidodo.kr/"><span class="eco-name">AIDODO · 대표 허브</span><span class="eco-role">열 개 사이트를 한 계정으로 잇는 대표 허브 — 목적별 안내·지식센터</span><span class="eco-dom">aidodo.kr</span></a></li>
+            <li><a class="eco-card" href="https://cloud.aidodo.kr/"><span class="eco-name">AX Cloud</span><span class="eco-role">같은 엔진을 우리 회사에 — 기업용 AI SaaS 업무 인프라</span><span class="eco-dom">cloud.aidodo.kr</span></a></li>
+            <li><a class="eco-card" href="https://cs.aidodo.kr/"><span class="eco-name">AIDODO CS · 도리</span><span class="eco-role">통합 AI 고객센터 · AI 상담·접수</span><span class="eco-dom">cs.aidodo.kr</span></a></li>
+            <li><a class="eco-card" href="https://kamf.aidodo.kr/"><span class="eco-name">KAMF · 매장 AI 매니저</span><span class="eco-role">손님 ↔ 매장 — 예약·안내·실방문 검증</span><span class="eco-dom">kamf.aidodo.kr</span></a></li>
+            <li><a class="eco-card" href="https://pro.aidodo.kr/"><span class="eco-name">AIDODO PRO · 전문가 분신 마켓</span><span class="eco-role">검증된 전문가 PANC 분신이 24시간 상담·사전 조율</span><span class="eco-dom">pro.aidodo.kr</span></a></li>
+            <li><a class="eco-card" href="https://geo.aidodo.kr/"><span class="eco-name">AIDODO GEO · AI 검색 진단</span><span class="eco-role">AI 검색이 우리를 어떻게 읽는지 실측</span><span class="eco-dom">geo.aidodo.kr</span></a></li>
+            <li><a class="eco-card is-current" href="https://bpo.aidodo.kr/" aria-current="page"><span class="eco-name">AIDODO AI 아웃소싱<span class="eco-tag">현재 사이트</span></span><span class="eco-role">콜센터·CS·수출입 서류·정산을 통째로 — AI BPO 위탁</span><span class="eco-dom">bpo.aidodo.kr</span></a></li>
+            <li><a class="eco-card" href="https://b2b.aidodo.kr/"><span class="eco-name">AIDODO B2B · 글로벌 트레이드</span><span class="eco-role">7대 업종 크로스보더 B2B 소싱·무역 중개 데스크</span><span class="eco-dom">b2b.aidodo.kr</span></a></li>
+          </ul>
+        </nav>
+      </div>
+    </details>
+
+    <div class="foot-legal">
+      <div class="biz" id="biz-info" aria-label="사업자 정보">
+        <p class="biz-line">주식회사 케이알시스 (KRSYS Inc.) · 대표이사 이영도<span class="sep" aria-hidden="true"> · </span>사업자등록번호 214-87-82859 · 통신판매업신고 제2014-경기광명-0064호</p>
+        <p class="biz-line">경기도 용인특례시 기흥구 한보라2로 47-70<span class="sep" aria-hidden="true"> · </span>대표전화 1544-7668<span class="sep" aria-hidden="true"> · </span><a href="mailto:godori@aidodo.kr">godori@aidodo.kr</a><span class="sep" aria-hidden="true"> · </span><a href="/terms.html">이용약관</a><span class="sep" aria-hidden="true"> · </span><a href="/privacy.html">개인정보처리방침</a></p>
+      </div>
+      <p class="foot-copy">© 2026 주식회사 케이알시스 · KRSYS Inc.</p>
+    </div>
+  </div>
+</footer>
+
+<script src="/assets/bpo-shell.js?v=20261217crail" defer></script>
+<script src="/qa/qa.js?v=20261224a" defer></script>
+<script src="/assets/aidodo-brand.js?v=20261221b" defer></script>
+<script src="https://cs.aidodo.kr/widget.js" data-site="bpo" defer></script>
+</body>
+</html>

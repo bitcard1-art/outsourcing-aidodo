@@ -1,0 +1,149 @@
+/* BPO 10호 · 통화 품질(QA) 100% 전수 점검 — bpo.aidodo.kr/qa/ (100% 가상 예시) */
+.qa-body{
+  --ink:#0F172A; --ink2:#1E293B; --muted:#5B667A; --line:#E2E8F0; --soft:#F6F8FB;
+  --gold:#B08344; --gold2:#D9B47A; --ok:#0F766E; --warn:#B45309; --bad:#B91C1C; --info:#1D4ED8;
+  background:#fff; color:var(--ink);
+}
+.qa-body main{display:block}
+.qa-wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+.qa-body code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.92em;background:#F1F5F9;border:1px solid var(--line);border-radius:5px;padding:1px 5px;overflow-wrap:anywhere}
+
+/* 상단 배너 — 가상 예시·발신 0건 명시 */
+.qa-banner{background:#FEF3C7;border-bottom:1px solid #F59E0B;color:#78350F;padding:10px 16px;font-size:12.5px;font-weight:700;text-align:center;line-height:1.55;word-break:keep-all}
+.qa-banner b{font-weight:800}
+
+/* hero */
+.qa-hero{background:radial-gradient(1200px 420px at 18% -12%,#1B2A4A 0,#0F172A 55%,#0B1222 100%);color:#E6ECF6;padding:46px 0 36px;position:relative;overflow:hidden}
+.qa-hero:after{content:"";position:absolute;inset:auto -10% -60% 50%;height:320px;background:radial-gradient(closest-side,rgba(176,131,68,.26),transparent);pointer-events:none}
+.qa-eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:12.5px;letter-spacing:.08em;text-transform:uppercase;color:#9FB3D1;margin:0 0 14px}
+.qa-eyebrow .dot{width:7px;height:7px;border-radius:50%;background:var(--gold2);box-shadow:0 0 0 4px rgba(217,180,122,.18)}
+.qa-h1{font-size:clamp(26px,4vw,42px);line-height:1.22;letter-spacing:-.02em;margin:0 0 14px;font-weight:800;color:#fff;overflow-wrap:anywhere}
+.qa-h1 em{font-style:normal;color:var(--gold2)}
+.qa-lead{max-width:820px;font-size:clamp(14px,1.25vw,16.5px);color:#C7D4E6;margin:0 0 18px;line-height:1.7;word-break:keep-all}
+.qa-lead b{color:#fff}
+.qa-badges{display:flex;flex-wrap:wrap;gap:8px;list-style:none;padding:0;margin:0}
+.qa-badges li{font-size:12.3px;color:#B9C8DD;border:1px dashed rgba(255,255,255,.2);border-radius:999px;padding:5px 12px;line-height:1.45}
+.qa-badges li.hot{color:#FFE1B8;border-color:rgba(245,158,11,.55);background:rgba(180,83,9,.22);font-weight:700}
+
+/* 통계 */
+.qa-stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:-22px 0 0;position:relative;z-index:2}
+.qa-stat{background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px 16px;box-shadow:0 10px 24px -18px rgba(15,23,42,.35)}
+.qa-stat .k{font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:0 0 4px}
+.qa-stat .v{font-size:22px;font-weight:800;letter-spacing:-.02em;color:var(--ink);line-height:1.2;font-variant-numeric:tabular-nums}
+.qa-stat .s{font-size:11.5px;color:var(--muted);margin-top:3px;line-height:1.45}
+
+/* 섹션 */
+.qa-sec{padding:38px 0 8px}
+.qa-sec-head{margin-bottom:14px}
+.qa-kicker{display:inline-block;font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--gold);margin-bottom:6px}
+.qa-sec h2{font-size:clamp(20px,2.4vw,27px);font-weight:800;letter-spacing:-.02em;margin:0 0 6px;line-height:1.3}
+.qa-sec .qa-sub{color:var(--muted);font-size:13.5px;margin:0;line-height:1.65;word-break:keep-all}
+
+/* 가상 녹취 선택 카드 */
+.qa-cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:0 0 14px}
+.qa-card{appearance:none;cursor:pointer;font:inherit;text-align:left;background:#fff;border:1.5px solid var(--line);border-radius:14px;padding:14px 15px;display:flex;flex-direction:column;gap:6px;color:var(--ink);min-width:0;transition:border-color .15s,box-shadow .15s,transform .15s}
+.qa-card:hover{border-color:#94A3B8;transform:translateY(-1px)}
+.qa-card:focus-visible{outline:2px solid #93C5FD;outline-offset:2px}
+.qa-card.is-on{border-color:var(--info);box-shadow:0 0 0 3px rgba(29,78,216,.14);background:#F8FAFF}
+.qa-card .qch{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.qa-card .qlabel{font-size:11.5px;font-weight:800;letter-spacing:.04em;color:var(--muted)}
+.qa-card .qscore{font-size:22px;font-weight:800;font-variant-numeric:tabular-nums;letter-spacing:-.02em;line-height:1.1}
+.qa-card .qscore small{font-size:11px;font-weight:700;color:var(--muted);margin-left:2px}
+.qa-card .qtitle{font-size:13.5px;font-weight:800;line-height:1.4;word-break:keep-all}
+.qa-card .qmeta{font-size:11.5px;color:var(--muted);line-height:1.5}
+.qa-grade{display:inline-flex;align-items:center;border-radius:999px;padding:2px 9px;font-size:11.5px;font-weight:800;line-height:1.55;white-space:nowrap}
+.qa-grade.good{color:#065F46;background:#D1FAE5;border:1px solid #A7F3D0}
+.qa-grade.mid{color:#92400E;background:#FEF3C7;border:1px solid #FDE68A}
+.qa-grade.low{color:#991B1B;background:#FEE2E2;border:1px solid #FECACA}
+
+/* 상세 패널 */
+.qa-detail{border:1px solid var(--line);border-radius:16px;background:#fff;box-shadow:0 12px 30px -24px rgba(15,23,42,.4);overflow:hidden}
+.qa-dhead{display:flex;flex-wrap:wrap;align-items:flex-start;justify-content:space-between;gap:12px;padding:18px 18px 12px;border-bottom:1px solid var(--line);background:#F8FAFC}
+.qa-dhead .qk{font-size:11.5px;font-weight:800;letter-spacing:.07em;text-transform:uppercase;color:var(--muted);margin:0 0 4px}
+.qa-dhead h3{margin:0 0 4px;font-size:18px;font-weight:800;letter-spacing:-.015em;line-height:1.35;word-break:keep-all}
+.qa-dhead .qmeta{font-size:12px;color:var(--muted);line-height:1.5}
+.qa-dscore{display:flex;align-items:center;gap:10px;flex:0 0 auto}
+.qa-dscore .num{font-size:30px;font-weight:800;letter-spacing:-.03em;font-variant-numeric:tabular-nums;line-height:1}
+.qa-dscore .num small{font-size:12px;font-weight:700;color:var(--muted);margin-left:1px}
+
+.qa-dbody{padding:16px 18px 18px}
+.qa-flags{display:flex;flex-wrap:wrap;gap:7px;margin:0 0 12px}
+.qa-flag{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:700;border-radius:999px;padding:4px 11px;border:1px solid var(--line);background:#F8FAFC;color:var(--ink2);line-height:1.5}
+.qa-flag.ok{color:#065F46;background:#ECFDF5;border-color:#A7F3D0}
+.qa-flag.warn{color:#92400E;background:#FFFBEB;border-color:#FDE68A}
+.qa-flag.bad{color:#991B1B;background:#FEF2F2;border-color:#FECACA}
+.qa-flag .fi{font-weight:800}
+
+.qa-summary{margin:0 0 14px;background:#EFF6FF;border:1px solid #BFDBFE;border-radius:12px;padding:12px 14px}
+.qa-summary .sl{font-size:11.5px;font-weight:800;letter-spacing:.07em;text-transform:uppercase;color:#1D4ED8;margin:0 0 4px}
+.qa-summary p{margin:0;font-size:13.8px;line-height:1.68;color:#0F172A;word-break:keep-all}
+
+.qa-block{margin-top:16px}
+.qa-block h4{font-size:13.5px;font-weight:800;margin:0 0 8px;letter-spacing:-.01em;display:flex;align-items:center;gap:6px}
+.qa-block h4 .n{font-size:11px;font-weight:800;color:var(--info);background:#DBEAFE;border-radius:999px;padding:1px 8px}
+
+.qa-tbl-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch;border:1px solid var(--line);border-radius:12px}
+table.qa-tbl{width:100%;min-width:640px;border-collapse:collapse;font-size:12.8px}
+table.qa-tbl th,table.qa-tbl td{padding:9px 10px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line);line-height:1.55;word-break:keep-all}
+table.qa-tbl thead th{background:#F8FAFC;font-size:11.5px;font-weight:800;color:var(--muted);white-space:nowrap}
+table.qa-tbl tbody tr:last-child td{border-bottom:0}
+table.qa-tbl .num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+table.qa-tbl .item{font-weight:800;white-space:nowrap}
+table.qa-tbl .ev{color:var(--ink2)}
+table.qa-tbl .nt{color:var(--muted);font-size:12px}
+.qa-st{display:inline-flex;align-items:center;border-radius:999px;padding:1px 8px;font-size:11px;font-weight:800;white-space:nowrap;line-height:1.7}
+.qa-st.pass{color:#065F46;background:#D1FAE5}
+.qa-st.warn{color:#92400E;background:#FEF3C7}
+.qa-st.fail{color:#991B1B;background:#FEE2E2}
+
+.qa-improve{margin:0;padding:0 0 0 18px}
+.qa-improve li{font-size:13.2px;line-height:1.65;color:var(--ink2);margin:0 0 5px;word-break:keep-all}
+.qa-improve li:last-child{margin-bottom:0}
+
+.qa-transcript{border:1px solid var(--line);border-radius:12px;background:#FBFDFF;padding:0}
+.qa-transcript summary{cursor:pointer;list-style:none;padding:10px 13px;font-size:12.8px;font-weight:800;color:var(--ink2);display:flex;align-items:center;gap:7px}
+.qa-transcript summary::-webkit-details-marker{display:none}
+.qa-transcript summary::before{content:"▸";font-size:11px;color:var(--muted);transition:transform .15s}
+.qa-transcript[open] summary::before{transform:rotate(90deg)}
+.qa-turns{list-style:none;margin:0;padding:2px 13px 12px;display:flex;flex-direction:column;gap:7px}
+.qa-turn{display:flex;gap:8px;align-items:flex-start;font-size:13px;line-height:1.6;word-break:keep-all}
+.qa-turn .who{flex:0 0 auto;font-size:11px;font-weight:800;border-radius:6px;padding:2px 6px;margin-top:1px}
+.qa-turn.cust .who{color:#334155;background:#E2E8F0}
+.qa-turn.ai .who{color:#1D4ED8;background:#DBEAFE}
+.qa-turn .tx{color:var(--ink)}
+.qa-turn.cust .tx{color:#334155}
+
+/* 채점 기준 */
+.qa-crit{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:0 0 8px}
+.qa-crit article{border:1px solid var(--line);border-radius:12px;padding:12px 14px;background:#fff}
+.qa-crit .ck{font-size:11.5px;font-weight:800;color:var(--info);letter-spacing:.03em}
+.qa-crit .cl{font-size:14px;font-weight:800;margin:2px 0 3px}
+.qa-crit .cm{font-size:12px;color:var(--muted)}
+.qa-crit .cd{font-size:12.3px;color:var(--ink2);line-height:1.6;margin-top:4px;word-break:keep-all}
+.qa-note{margin:12px 0 0;font-size:12px;color:var(--muted);line-height:1.6;word-break:keep-all}
+.qa-note b{color:var(--ink2)}
+
+.qa-err{margin:14px 0;padding:12px 14px;border:1px solid #FECACA;background:#FEF2F2;color:#991B1B;border-radius:12px;font-size:13px;font-weight:700;line-height:1.6}
+.qa-loading{padding:20px;text-align:center;color:var(--muted);font-size:13px}
+
+@media (max-width:900px){
+  .qa-stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .qa-crit{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (max-width:680px){
+  .qa-wrap{padding:0 14px}
+  .qa-hero{padding:32px 0 30px}
+  .qa-cards{grid-template-columns:1fr;gap:8px}
+  .qa-card{flex-direction:row;flex-wrap:wrap;align-items:center;justify-content:space-between;padding:11px 12px}
+  .qa-card .qtitle,.qa-card .qmeta{flex:1 1 100%}
+  .qa-crit{grid-template-columns:1fr}
+  .qa-dhead{padding:14px 13px 10px}
+  .qa-dbody{padding:13px 13px 15px}
+  .qa-stats{margin-top:-16px;gap:8px}
+  .qa-stat{padding:11px 12px}
+  .qa-stat .v{font-size:19px}
+}
+@media (max-width:420px){
+  .qa-stat .v{font-size:17px}
+  .qa-dscore .num{font-size:25px}
+}

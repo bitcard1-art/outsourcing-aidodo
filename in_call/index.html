@@ -13,7 +13,7 @@
 <link rel="preconnect" href="https://api.aidodo.kr" crossorigin>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <link rel="stylesheet" href="/assets/console.css?v=20261217staff">
-<link rel="stylesheet" href="/assets/bpo-live-voice.css?v=20261224b">
+<link rel="stylesheet" href="/assets/bpo-live-voice.css?v=20261224c">
 <link rel="icon" type="image/png" sizes="64x64" href="/assets/aidodo-favicon-64.png">
 <link rel="icon" type="image/png" sizes="192x192" href="/assets/aidodo-favicon-192.png">
 <link rel="apple-touch-icon" sizes="180x180" href="/assets/aidodo-apple-touch-180.png">
@@ -35,7 +35,8 @@
     <label class="op-sel-wrap"><span>위탁사</span>
       <select class="op-sel" id="tenantSel" aria-label="위탁 고객사 선택"></select>
     </label>
-    <a class="op-lnk" href="/out_call/">아웃바운드 ↗</a>
+    <a class="op-lnk" href="/out_call/?wf=edc">2호 EDC ↗</a>
+    <a class="op-lnk op-lnk-2" href="/qa/">10호 QA ↗</a>
     <a class="op-lnk op-lnk-2" href="/callcenter/">콜센터 콘솔 ↗</a>
     <a class="op-lnk op-lnk-gold op-lnk-2" href="/">아웃소싱 ↗</a>
   </div>
@@ -71,17 +72,23 @@
 
     <section class="card" id="live-voice">
       <div class="card-h">
-        <h2>🎙️ BPO 1호 · 피부과·성형외과 24시간 다국어 AI 고객센터</h2>
-        <span class="sub">인바운드 대표 사례 · 5개국어(KO·EN·JA·VI·ZH) · Gemini Live 1 · Aoede · BPO 공용 엔진(/v1/bpo/live/ws)</span>
+        <h2>🎙️ BPO 1순위 시연 · 1호 피부과 · 4호 커머스 CS · 3호 AS 접수</h2>
+        <span class="sub">인바운드 대표 사례 3종 · Gemini Live 1 · Aoede · BPO 공용 엔진(/v1/bpo/live/ws)</span>
       </div>
       <div class="card-b">
-        <div data-bpo-live data-direction="inbound" data-workflow="dermatology"
-             data-workflows="dermatology|BPO 1호 · 피부과·성형외과 24시간 다국어 AI 고객센터;inbound|케이알시스 지식팩 인바운드(범용)"
+        <div class="bpo-demo-tabs" role="tablist" aria-label="BPO 시연 시나리오 선택">
+          <button type="button" class="bpo-demo-tab is-on" role="tab" aria-selected="true" data-demo-wf="dermatology"><b>BPO 1호</b><span>피부과 24h</span></button>
+          <button type="button" class="bpo-demo-tab" role="tab" aria-selected="false" data-demo-wf="commerce"><b>BPO 4호</b><span>커머스 24h CS</span></button>
+          <button type="button" class="bpo-demo-tab" role="tab" aria-selected="false" data-demo-wf="as_intake"><b>BPO 3호</b><span>렌탈·가전 AS 접수</span></button>
+        </div>
+        <div data-bpo-live id="bpoLiveInbound" data-direction="inbound" data-workflow="dermatology"
+             data-workflows="dermatology|BPO 1호 · 피부과·성형외과 24시간 다국어 AI 고객센터;commerce|BPO 4호 · 커머스 24h 다국어 CS;as_intake|BPO 3호 · 렌탈·가전·제조 AS 고장 접수;inbound|케이알시스 지식팩 인바운드(범용)"
              data-langs="ko,en,ja,vi,zh" data-lang="ko"
              data-title="BPO 1호 · 피부과·성형외과 24시간 다국어 AI 고객센터"
-             data-sub="업무시간 외·외국인 환자 예약 접수 · 위치·진료시간·시술 일반 안내 · 사전 문진 연결 · 언어를 고르고 시작을 누른 뒤 말을 걸면 AI가 받습니다"
+             data-sub="시나리오 버튼으로 1호·4호·3호를 바로 전환 · 언어를 고르고 시작을 누른 뒤 말을 걸면 AI가 받습니다"
              data-tenant="krsys"></div>
-        <p class="note" style="margin:10px 0 0">본 통화는 <b>AI 상담원이 안내합니다</b> · 진단·처방·수술 결과 보장 없음 · 응급 증상 시 <b>119</b> 또는 병원 직접 연락 안내 · 실제 예약 확정·전화 발신 없음(웹 시연 최대 2분).</p>
+        <p class="note" id="bpoDemoNote" style="margin:10px 0 0">본 통화는 <b>AI 상담원이 안내합니다</b> · 진단·처방·수술 결과 보장 없음 · 응급 증상 시 <b>119</b> 또는 병원 직접 연락 안내 · 실제 예약 확정·전화 발신 없음(웹 시연 최대 2분).</p>
+        <p class="note" style="margin:6px 0 0">다른 시연: <a href="/out_call/?wf=edc">2호 · 케이알시스 EDC 아웃바운드</a> · <a href="/edc/">2호 EDC 콘솔</a> · <a href="/qa/">10호 · 통화 품질(QA) 100% 전수 점검</a> · <a href="/">아웃소싱 홈</a></p>
       </div>
     </section>
 
@@ -219,6 +226,7 @@
 
 <script src="/in_call/in_call.js?v=20261224live1"></script>
 <script src="/assets/bpo-live-voice.js?v=20261224b" defer></script>
+<script src="/assets/bpo-demo-tabs.js?v=20261224a" defer></script>
 <script src="/assets/aidodo-brand.js?v=20261221b" defer></script>
 </body>
 </html>

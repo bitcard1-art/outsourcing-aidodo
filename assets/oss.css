@@ -783,6 +783,11 @@ table.tbl.pilot-tbl td{font-variant-numeric:tabular-nums;}
 .bpo-entry a{flex:0 0 auto;font-size:12.3px;font-weight:650;color:var(--slate);text-decoration:none;padding:4px 10px;border:1px solid var(--line);border-radius:999px;background:var(--soft);white-space:nowrap;line-height:1.35;}
 .bpo-entry a:hover{border-color:var(--gold);color:var(--navy);background:#fff;}
 .bpo-entry a[href="/edc/"]{border-color:rgba(180,83,9,.45);color:#8A4A06;background:#FEF3C7;}
+/* 2026-12-24 · BPO 시연 5종(1호·2호·3호·4호·10호) 바로가기 줄 */
+.bpo-demos{background:#F8FAFC;}
+.bpo-demos .be-k{color:#1D4ED8;}
+.bpo-demos a{border-color:#BFDBFE;background:#EFF6FF;color:#1E3A8A;}
+.bpo-demos a:hover{border-color:#2563EB;background:#fff;color:#0F172A;}
 @media (max-width:820px){
   .bpo-entry .container{flex-wrap:nowrap;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none;padding-left:18px;padding-right:18px;}
   .bpo-entry .container::-webkit-scrollbar{display:none;}
