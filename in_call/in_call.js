@@ -133,7 +133,7 @@
       $("stTickets").textContent = num(LAST.tickets);
       $("barDot").className = "dot ok";
       var mode = h.mode === "realtime" ? "Realtime" : "지식베이스(폴백)";
-      pill("pill-llm", h.llm && h.llm.key === "set" ? "ok" : "warn", (h.llm && h.llm.provider ? h.llm.provider : "–"));
+      pill("pill-llm", h.llm && h.llm.key === "set" ? "ok" : "warn", (h.llm && h.llm.key === "set" ? "AI" : "–"));
       $("modeChip").textContent = "모드 " + mode;
       $("kpiStamp").textContent = "실서버 " + hhmm(new Date().toISOString());
       return h;
