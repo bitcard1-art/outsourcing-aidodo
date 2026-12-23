@@ -1,5 +1,40 @@
 # 배포 상태 — AIDODO AI 아웃소싱 (AI BPO) · bpo.aidodo.kr
 
+## 2026-12-23 (panc-dedup) — 🧹 판크 명함 중복 정리 — 1인 1카드 (b2b `7062cf9` 동일 원칙)
+
+- **요청**: 핸드오프 `🧹 bpo.aidodo.kr 판크 명함 중복 구조 정리` — 전 사이트 판크 명함 전수 점검(`work/agents/shared/panc-card-dedup-audit-20261223.md`)에서 b2b와 같은 구조 중복 발견 → 의장 지시("다 해놔")에 따라 정리.
+- **원칙**: 1인 1카드 대표 노출. **대표 카드 = `#desk-contacts`(업무별 담당자) 섹션의 실무 담당 카드 1장**, 본부장은 담당 찾기(`.agent-finder`) 기본 본부장 카드(정적 폴백 겸용). 9대 업무(`#svc`) 안에 겹쳐 있던 인라인 판크 카드 블록만 제거하고, 그 자리에 `담당 ○○○ · 판크 명함 보기 →` 링크(`#desk-contacts`, 08·09는 `… 4명 명함 보기 →`)를 남겨 동선·문구 유지.
+- **Before → After** (`index.html` 판크 링크 **40 → 22**, 고유 22명[정적 21 + 위젯 동적 1], 정적 카드 블록 중복 **0**)
+
+  | 인물 | card_id | Before (위치) | After |
+  |---|---|---|---|
+  | 고도희 | `cmxodpv39001cds6zdq51phbe` | 3회 — 담당 찾기 head + `staff-exec` + 운영주체 `panc-card` | **1회** — 담당 찾기 head (`dcExecNote`·`trPancNote` 문구로 유지) |
+  | 김도윤 | `cmxoaz62m00e8exbtdjodi2nx` | 2회 — desk-01 `use-lead` + `staff-card` | **1회** — ① `staff-card` |
+  | 서지연 | `cmxoamvkj00caexbtngguovkx` | 3회 — desk-02 `use-lead` + `staff-card` + `#pnDesk` 위젯 | **1회** — ② `staff-card` (+ 사전 조율 위젯 `#pnDesk` 동적 앵커 1) |
+  | 윤하린 | `cmxogucfr00lids6zvlkhyqww` | 2회 — desk-03 `use-lead` + `staff-card` | **1회** — ③ `staff-card` |
+  | 장민석 | `cmxqs9rgs001a9w8xwszmdnrk` | 4회 — desk-04 `use-lead` + desk-08 `desk-mem`(svc) + ④ `staff-card` + 08팀 `desk-mem` | **1회** — ④ `staff-card` (`dcT8note`·`sv8pf`에 "④ 담당 카드" 안내) |
+  | 최민준 | `cmxoe6wgx0058ds6zbzfwpt4a` | 2회 — desk-05 `use-lead` + `staff-card` | **1회** — ⑤ `staff-card` |
+  | 오성진 | `cmxof0b86009ads6zgxk5xo08` | 2회 — desk-06 `use-lead` + `staff-card` | **1회** — ⑥ `staff-card` |
+  | 정태우 | `cmxoetloi007rds6zvmmdnr83` | 2회 — desk-07 `use-lead` + `staff-card` | **1회** — ⑦ `staff-card` |
+  | 최도현 | `cmxqs5wta000o9w8xu1c707iz` | 2회 — desk-08 `desk-mem`(svc) + 08팀 `desk-mem` | **1회** — 08팀 `desk-mem` |
+  | Trần Minh Thư | `cmxqrqzu700t4jgl1hxg6jsfx` | 2회 — desk-08 `desk-mem`(svc) + 08팀 `desk-mem` | **1회** — 08팀 `desk-mem` |
+  | Putri Wulandari | `cmxqs29wo00ucjgl1oix1bgir` | 2회 — desk-08 `desk-mem`(svc) + 08팀 `desk-mem` | **1회** — 08팀 `desk-mem` |
+  | 박준영 | `cmxqtbje600cl9w8xcltdm3i6` | 2회 — desk-09 `desk-mem`(svc) + 09팀 `desk-mem` | **1회** — 09팀 `desk-mem` |
+  | Nguyen Minh Anh | `cmxqtpptk00do9w8xtvdkzebv` | 2회 — desk-09 `desk-mem`(svc) + 09팀 `desk-mem` | **1회** — 09팀 `desk-mem` |
+  | 임채원 | `cmxqtxy7f00ei9w8ub54fyc2` | 2회 — desk-09 `desk-mem`(svc) + 09팀 `desk-mem` | **1회** — 09팀 `desk-mem` |
+  | Daniel Miller | `cmxqu7ptx00fh9w8xs5o4r1uj` | 2회 — desk-08/09 (`desk-mem` svc) | **1회** — 09팀 `desk-mem` |
+
+  - 변화 없음(원래 1회): 실무 지원 5인 `staff-mini`(박현우·강지혜·이수진·윤미래·한서연), 전문 영업 신유라 `staff-card` 1장.
+  - `dcLead` 문구 동기화("총괄(고도희 대표)은 위 담당 찾기의 본부장 카드에서"), `sv8pf`에 장민석 "(④ 담당 카드)" 병기, `dcExecNote`·`dcT8note`·`trPancNote` 신설(KO/EN).
+- **기능 유지**: 담당 찾기 위젯 — 기본 2장(본부장 고도희 · 담당 임하진), 국가 US 전환 시 3장(고도희 · Michael Carter · Amanda Pierce), KR 복귀 2장. 사전 조율 보드 `#pnDesk` — 업무 08 선택 시 최도현 카드로 교체 정상. 9대 업무의 새 링크 클릭 → `#aiDevInfo` 접힘 자동 열림 + `#desk-contacts` 착지(top 80px). EN 전환 시 신규 키(`svLead1~9`·`dcExecNote`·`dcT8note`·`trPancNote`) 번역 정상, `#svc` 한글 잔류 0.
+- **외국인 이름 한글 발음 병기**: bpo 저장소 HTML/JS/llms 전체 재스캔 **0건** (Trần Minh Thư·Putri Wulandari·Nguyen Minh Anh·Daniel Miller — 이름만; 괄호 안 한글은 직함·국가명).
+- **검증(라이브 `https://bpo.aidodo.kr/?lang=ko`, 2026-12-24 00:05 KST)** — 390×844·1440×900: 가로 넘침 **0px**, 콘솔·페이지 오류 **0**, 판크 링크 23개·고유 22(정적 블록 중복 **0**; 나머지 1건은 동적 위젯 `#pnDesk` 앵커). 블록 수: `staff-grid` 7 · `staff-mini` 5 · 08팀 `desk-mem` 3 · 09팀 `desk-mem` 4 · `sales-block` 1 · `staff-exec` 0 · trust `panc-card` 0 · `use-lead` 0 · svc `desk-mem` 0 · 담당 찾기 head 1 · `#pnDesk` 1.
+- **GEO**: `POST /v1/geo/audit` Before **100/100 A (19/19 pass)** → After **100/100 A (19/19 pass)** · 본문 34,811→34,306자 · 본문 추출 96% 유지.
+- **MCP**: `/mcp/public` 9도구 `aac6046bb6c2…2364` · `/mcp` 46도구 `893c2c2125db…f551` — **무변경** (변경 파일 `index.html`·`assets/oss-en.js` 2개뿐, `.well-known`·`geo-aidodo` 무수정).
+- **캐시**: `assets/oss-en.js?v=20261223panc1` (oss.css·oss.js 무변경). 라이브 `index.html`·`oss-en.js` 해시 = 저장소 일치. 하위 페이지 10개 모두 200.
+- **커밋**: `723ca4d fix(bpo): 판크 명함 중복 정리 …` → main push · 캡처 `downloads/bpo-panc-dedup-390.png`(desk-contacts 390) · `downloads/bpo-panc-dedup-1440.png` · `downloads/bpo-panc-dedup-svc-390.png`(01 새 링크) · 검증 `work/_bpo_panc_dedup_qa.py` · `work/_bpo_panc_dedup_qa_result_live.json`.
+- 외부 발신·결제·`ydlee@krsys.net` 접촉 0건.
+
 ## 2026-12-23 (clean1) — 🧹 UI 단순화 + 하단부 심플 정리 (kamf 스타일 · GEO 100 유지)
 
 - **요청**: 핸드오프 `✨ bpo.aidodo.kr UI 단순화 + 하단 캄프식 (GEO·MCP 무손상)` — 사람 눈엔 핵심만, GEO·MCP 문구는 하단 기본 접힘, 문구·데이터 삭제 0건.
