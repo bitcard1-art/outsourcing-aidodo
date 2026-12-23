@@ -1,5 +1,18 @@
 # 배포 상태 — AIDODO AI 아웃소싱 (AI BPO) · bpo.aidodo.kr
 
+## 2026-12-23 (clean1) — 🧹 UI 단순화 + 하단부 심플 정리 (kamf 스타일 · GEO 100 유지)
+
+- **요청**: 핸드오프 `✨ bpo.aidodo.kr UI 단순화 + 하단 캄프식 (GEO·MCP 무손상)` — 사람 눈엔 핵심만, GEO·MCP 문구는 하단 기본 접힘, 문구·데이터 삭제 0건.
+- **상단 정리**: 중복 배너 4개(2주 파일럿 바·EDC 콘솔 바·AI 콜센터 콘솔 바·BPO 통합 운영실 스트립) → **한 줄 바로가기 `.bpo-entry`** (2주 파일럿 · EDC AI 콜센터 콘솔 · AI 콜센터 콘솔 · 인바운드 in_call · 아웃바운드 out_call · 업무 협의·견적). 히어로는 H1·답변·CTA 3개(위탁 문의하기 / 2주 파일럿 · 요금 조건 / 업무별 담당자 명함)·핵심 4팩트만 남기고, 장문(hero-lead·hero-cloud·hero-note·파일럿 공개기준 문단·중복 버튼 2개)은 하단 접힘으로 이동.
+- **본문 정리**: 보이는 동선 = 히어로 → 담당 찾기 → **9대 위탁 업무(#svc)** → **위탁 절차 4단계(#process)** → **요금(시세 비교표·4패키지·절감 계산기)(#price)** → **판크×피클 사전 조율(#pre-concierge)** → **FAQ** → **위탁 문의(#inquiry)**. 비교·보유데이터·납품흐름·리스크·실증·업무별담당자·운영주체, 파일럿 결과표, 계약 트랙·포함범위·계약형태·시세 callout 3종은 `#aiDevInfo`(흰 종이 `.dev-paper`)로 이동.
+- **하단 kamf 스타일**: 링크 행 `AIDODO BPO` + `이용약관 · 개인정보처리방침` → 기본 접힘 1 `AI·개발자용 안내 보기`(#aiDevInfo: llms/robots/sitemap/API·MCP/조직도, 이동 본문, 이전 푸터 링크·법인 장문) → 기본 접힘 2 `AIDODO 패밀리 사이트 보기`(#familySites, **13카드** — Trade·CS·Job 추가) → 법정 사업자 고지 **2줄 1회** + `© 2026 주식회사 케이알시스 · KRSYS Inc.`.
+- **구조**: `</main>`을 `</footer>` 뒤로 옮겨 푸터가 `<main>` 안에 들어가게 해 AI 본문 추출 비율 유지. 접힘 안 해시 대상(#compare·#tracks·#desk-contacts 등)은 클릭/딥링크 시 `<details>` 자동 열림 스크립트 추가.
+- **실측**: 페이지 높이 1440 **23,414→11,820px** · 390 **45,311→21,422px**. 푸터 높이 1440 **603→309px** · 390 **2,288→366px**. 가로 넘침 360/390/1440 0px, 콘솔 오류 0·실패 요청 0(라이브).
+- **GEO**: `POST /v1/geo/audit` Before **100/100 A** → After **100/100 A** (19항목 전부 pass, `body_extract` 89%→**96%**, JSON-LD 정합 pass). `geo_audit_site` MCP는 시간당 한도(`rate_limited`).
+- **MCP**: `/mcp/public` 9도구 `aac6046b…2364` · `/mcp` 46도구 `893c2c21…f551` — 무변경.
+- **i18n**: 새 키 20개 KO/EN 정합(접힘 요약·푸터 용어·바로가기·패밀리 카드 3개·©). bpo는 KO/EN 2개 언어 체제(원문 그대로). 폰트·CSS 캐시 쿼리 `oss.css?v=20261223clean1`·`oss-en.js?v=20261223clean1`·`oss.js?v=20261223clean1` (정적 Pages 저장소 — sw.js 없음).
+- **커밋**: `b553d2b feat(bpo): UI 단순화 + 하단 kamf식 정리 …` → main push · 라이브=`index.html`·`oss.css`·`oss-en.js` 해시 일치. 라이브 QA **77/77** 통과. 캡처 `downloads/bpo-clean-{390,1440}-{top,bottom}.png`.
+
 ## 2026-12-19 (foot1) — 🦶 공용 푸터 정리(운영 법인 + BPO 한 줄 · ko/en)
 
 - 공용 푸터(aidodo-official)의 전 플랫폼 요금표 벽·실증·브랜드 구분 문단 제거 → 운영 법인 + BPO 한 줄 안내(ko/en), 모바일 잘림 방지 스타일.
