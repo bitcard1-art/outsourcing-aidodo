@@ -13,7 +13,7 @@
 <link rel="preconnect" href="https://api.aidodo.kr" crossorigin>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <link rel="stylesheet" href="/assets/console.css?v=20261217staff">
-<link rel="stylesheet" href="/assets/bpo-live-voice.css?v=20261224a">
+<link rel="stylesheet" href="/assets/bpo-live-voice.css?v=20261224b">
 <link rel="icon" type="image/png" sizes="64x64" href="/assets/aidodo-favicon-64.png">
 <link rel="icon" type="image/png" sizes="192x192" href="/assets/aidodo-favicon-192.png">
 <link rel="apple-touch-icon" sizes="180x180" href="/assets/aidodo-apple-touch-180.png">
@@ -71,11 +71,17 @@
 
     <section class="card" id="live-voice">
       <div class="card-h">
-        <h2>🎙️ 실시간 음성 시연 — 인바운드</h2>
-        <span class="sub">Gemini Live 1 · Aoede · BPO 공용 엔진(/v1/bpo/live/ws)</span>
+        <h2>🎙️ BPO 1호 · 피부과·성형외과 24시간 다국어 AI 고객센터</h2>
+        <span class="sub">인바운드 대표 사례 · 5개국어(KO·EN·JA·VI·ZH) · Gemini Live 1 · Aoede · BPO 공용 엔진(/v1/bpo/live/ws)</span>
       </div>
       <div class="card-b">
-        <div data-bpo-live data-direction="inbound" data-workflow="inbound" data-title="인바운드 체험 통화" data-tenant="krsys"></div>
+        <div data-bpo-live data-direction="inbound" data-workflow="dermatology"
+             data-workflows="dermatology|BPO 1호 · 피부과·성형외과 24시간 다국어 AI 고객센터;inbound|케이알시스 지식팩 인바운드(범용)"
+             data-langs="ko,en,ja,vi,zh" data-lang="ko"
+             data-title="BPO 1호 · 피부과·성형외과 24시간 다국어 AI 고객센터"
+             data-sub="업무시간 외·외국인 환자 예약 접수 · 위치·진료시간·시술 일반 안내 · 사전 문진 연결 · 언어를 고르고 시작을 누른 뒤 말을 걸면 AI가 받습니다"
+             data-tenant="krsys"></div>
+        <p class="note" style="margin:10px 0 0">본 통화는 <b>AI 상담원이 안내합니다</b> · 진단·처방·수술 결과 보장 없음 · 응급 증상 시 <b>119</b> 또는 병원 직접 연락 안내 · 실제 예약 확정·전화 발신 없음(웹 시연 최대 2분).</p>
       </div>
     </section>
 
@@ -212,7 +218,7 @@
 </main>
 
 <script src="/in_call/in_call.js?v=20261224live1"></script>
-<script src="/assets/bpo-live-voice.js?v=20261224a" defer></script>
+<script src="/assets/bpo-live-voice.js?v=20261224b" defer></script>
 <script src="/assets/aidodo-brand.js?v=20261221b" defer></script>
 </body>
 </html>

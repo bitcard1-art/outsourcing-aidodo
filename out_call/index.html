@@ -13,7 +13,7 @@
 <link rel="preconnect" href="https://api.aidodo.kr" crossorigin>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <link rel="stylesheet" href="/assets/console.css?v=20261217staff">
-<link rel="stylesheet" href="/assets/bpo-live-voice.css?v=20261224a">
+<link rel="stylesheet" href="/assets/bpo-live-voice.css?v=20261224b">
 <link rel="icon" type="image/png" sizes="64x64" href="/assets/aidodo-favicon-64.png">
 <link rel="icon" type="image/png" sizes="192x192" href="/assets/aidodo-favicon-192.png">
 <link rel="apple-touch-icon" sizes="180x180" href="/assets/aidodo-apple-touch-180.png">
@@ -67,9 +67,14 @@
   <div class="op-col">
 
     <section class="card" id="live-voice">
-      <div class="card-h"><h2>🎙️ 실시간 음성 시연 — 아웃바운드</h2><span class="sub">Gemini Live 1 · Aoede · BPO 공용 엔진(/v1/bpo/live/ws)</span></div>
+      <div class="card-h"><h2>🎙️ BPO 2호 · 케이알시스 EDC 아웃바운드 업무 센터</h2><span class="sub">아웃바운드 대표 사례 · Gemini Live 1 · Aoede · BPO 공용 엔진(/v1/bpo/live/ws)</span></div>
       <div class="card-b">
-        <div data-bpo-live data-direction="outbound" data-workflow="outbound" data-title="아웃바운드 체험 통화" data-tenant="krsys"></div>
+        <div data-bpo-live data-direction="outbound" data-workflow="outbound"
+             data-workflows="outbound|아웃바운드 일반 안내;edc|BPO 2호 · 케이알시스 EDC 아웃바운드 업무 센터"
+             data-title="아웃바운드 체험 통화"
+             data-sub="AI가 먼저 인사하고 안내를 시작합니다 · 업무 시나리오에서 BPO 2호(케이알시스 EDC 중복거래 확인 6단계)를 고를 수 있습니다"
+             data-tenant="krsys"></div>
+        <p class="note" style="margin:10px 0 0">BPO 2호 대표 사례(케이알시스 EDC 6단계 스크립트)는 위 <b>업무 시나리오</b>에서 고르거나 <a href="/edc/">/edc/</a> 에서 바로 체험할 수 있습니다 · 실제 전화 발신·과금 없음.</p>
       </div>
     </section>
 
@@ -188,7 +193,7 @@
 </main>
 
 <script src="/out_call/out_call.js?v=20261224live1"></script>
-<script src="/assets/bpo-live-voice.js?v=20261224a" defer></script>
+<script src="/assets/bpo-live-voice.js?v=20261224b" defer></script>
 <script src="/assets/aidodo-brand.js?v=20261221b" defer></script>
 </body>
 </html>
