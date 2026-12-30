@@ -354,6 +354,11 @@
       if (vIds.length) voiceOptions = VOICE_OPTIONS.filter(function (o) { return vIds.indexOf(o.id) >= 0; });
     }
     var defaultVoice = isKnownVoice(voiceAttr) ? voiceAttr : defaultVoiceFor(workflow);
+    // 딥링크 — 주소의 ?voice=voice_1|voice_2|voice_3 이면 그 음성으로 미리 고른다(좌측 메뉴 · 공유 링크).
+    try {
+      var qv = String(new URLSearchParams(location.search).get("voice") || "").trim().toLowerCase();
+      if (isKnownVoice(qv) && voiceOptions.some(function (o) { return o.id === qv; })) defaultVoice = qv;
+    } catch (e) { /* noop */ }
     if (!voiceOptions.some(function (o) { return o.id === defaultVoice; })) defaultVoice = voiceOptions.length ? voiceOptions[0].id : "voice_1";
     var multiVoice = voiceOptions.length > 1;
     var curWfLabel = title;

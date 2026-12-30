@@ -1,5 +1,16 @@
 # 배포 상태 — AIDODO AI 아웃소싱 (AI BPO) · bpo.aidodo.kr
 
+## 2026-12-30 (rail-edc-voice) — ☰ 좌측 메뉴에「시연 · 보이스」그룹 신설 — EDC 테스트 콘솔 + AIDODO Voice 1·2·3
+
+- **요청**: 의장님 직접 지시 — "Bpo에 edc 테스트로있는게. 좌측메뉴에. 옮겨줘 Aidodo. 보이스 3개 같이".
+- **변경 (`bpo.aidodo.kr`)**
+  - `index.html` 좌측 `☰` 레일: 「9대 위탁 업무」 다음에 **「시연 · 보이스」(`#railDemoGrp`)** 그룹 추가 — `EDC AI 콜센터 콜솔`(`/edc/`) + `🎙 AIDODO Voice 1·2·3`(`/edc/?voice=voice_1|voice_2|voice_3#live-voice`).
+  - 중복 정리: 상단 「바로가기」의 `EDC AI 콜센터 콜솔` 링크, `AI·개발자용 안내` 안의 EDC 배너, 하단 푸터(old)의 EDC 콜솔·샌드박스 링크 제거(모든 페이지·링크는 그대로 200). 「시연 5종」 줄은 그대로 유지.
+  - `assets/bpo-live-voice.js`: 주소의 `?voice=voice_1|voice_2|voice_3` 으로 음성을 미리 고르는 딥링크 지원(캐시 갱신 `v=20261230voice1` — `/edc/`·`/in_call/`·`/out_call/`).
+  - `edc/index.html`: 실시간 음성 시연 제목을 `AIDODO Voice로 들어 봅니다`로 중립화(선택 음성에 따라 배지·선택상자에 `AIDODO Voice N` 표시).
+  - `assets/oss-en.js`: 신규 레일 키 9개 EN 번역 추가.
+- **검증 (Playwright, 로컬 390×844 · 1440×900 · ?lang=en)**: 레일 그룹이 열자마자 화면 안에 보임 · 가로 넘침 0px · pageerror 0 · `/edc/?voice=voice_1|2|3#live-voice` 각각 음성 선택상자·배지 = `AIDODO Voice 1|2|3` 확인 · `downloads/bpo-drawer-edc-voice-390.png` · `downloads/bpo-drawer-edc-voice-1440.png`.
+
 ## 2026-12-30 (pilot-2week-slim) — ✂️ 「2주 파일럿」 페이지 글씨 대폭 축소 · 주력 2개(병의원 CS · BUYDESK) 중심 재작성
 
 - **요청**: 의장님 직접 지적(`16254.jpg`) — 12-22 옛날판은 글씨가 너무 많고 주력 2개 누락 · 가격 3중 충돌 · EDC 혼재 · `☰` 없는 상단 메뉴.
