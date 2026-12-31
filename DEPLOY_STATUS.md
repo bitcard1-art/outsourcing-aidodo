@@ -1,5 +1,18 @@
 # 배포 상태 — AIDODO AI 아웃소싱 (AI BPO) · bpo.aidodo.kr
 
+## 2026-12-31 (solo-rooms-lock) — 🎯 BPO 1·4·3호 단독 시연 화면 분리 + 홈 #rooms 모바일 고정 · 버튼 전수 검증 (커밋 `b9370d7`)
+
+- **요청**: 의장님 제보(`16362`·`16360`·`16364` "하나씩 나와야 하는데 3개를 한 페이지에 배치 했음" · `16366`·`16368` "눌렀을때 내용이 맞는지 확인해봐" · "화면 고정해").
+- **변경**
+  - **`in_call/` 단독 모드** — `?wf=dermatology|commerce|as_intake`(짧게 `derm`·`as` 도 허용) 중 **그 방 1개만** 표시. 3개 전환 탭(`.bpo-demo-tabs`)·`다른 시연:` 링크 제거 · 좌상단 **`← BPO 홈으로` 버튼 1개** · 390px 헤더에서 브랜드 글자(`AIDO…`)·상태 뱃지(`CS` 잘림)·다른 방 링크를 숨겨 가로 넘침 0. `bpo-demo-tabs.js` 가 위젯 마운트 전에 `data-workflow`·`data-title`·`data-voice`(1호 Voice 2 / 4호·3호 Voice 3)·안내 문구를 그 방 값으로 맞추고, 제목은 홈 카드와 같은 말(`BPO 1호 · 피부과·성형외과 24시간 상담` / `BPO 4호 · 커머스 24시간 상담` / `BPO 3호 · 렌탈·가전 고장 접수`). 파라미터 없는 `/in_call/` 은 1호 단독. `out_call` 의 `?wf=edc` 기존 동작 유지.
+  - **홈 `#rooms`** — 카드 `[시연 보기 →]` 3개를 `/in_call/?wf=dermatology|commerce|as_intake&solo=1` 로 연결. 2열 카드 넘침 0(`min-width:0`·`overflow-wrap:anywhere`·760/400px 간격·패딩·글씨 조정) · 모바일 `#rooms` 하단 여백 96px(우하단 `AI 상담`·`↑` 버튼이 BPO-10 `[시연 보기 →]` 를 가리지 않게). **BPO-08 `[상담 신청 →]`** 은 `/?bpo=08#inquiry` 로 가서 문의 폼 `맡기고 싶은 업무` = `BPO-08 · 렌탈·구독 결제일 사전 안내 (아웃바운드)` 선택 + 문의 내용 프리필 + 문의 섹션으로 스크롤.
+  - **전 페이지 화면 고정 강화** — `bpo-lock.css`(html·body `width/max-width:100%` · `overflow-x:clip` · `touch-action:pan-y` · `overscroll-behavior-x:none` · 미디어 `max-width:100%` · 가로 스크롤 컨테이너 `overscroll-behavior-x:contain`), `bpo-lock.js`(핀치 두 손가락 차단 · visualViewport 감시 · 1.5s 재고정). 20개 HTML `?v=20261231b`. `oss.css` 그리드 `minmax(0,1fr)` · `.cf-range` 마진 · `.card .who` 줄바꿈.
+- **검증 (Playwright 라이브 bpo.aidodo.kr 390×844 · 360×844)**:
+  - 단독 01/04/03/plain: 탭 0 · `다른 시연` 0 · 제목·설명·기본 보이스 일치 · 시작 버튼·타이머 첫 화면 안(y≤525) · `← BPO 홈으로` 노출 · `docSW=innerWidth` · 가로 스크롤 시도 후 `scrollX 0` · 새로고침 후에도 그 방 유지 · 콘솔 오류 0.
+  - 홈: `docSW=bodySW=innerWidth(390/360)` · `#rooms` 넘침 0 · `scrollX 0`(scrollTo·wheel) · 콘솔 오류 0.
+  - 버튼: BPO-01/04/03 → 각 단독 화면 PASS · BPO-08 → `/?bpo=08#inquiry` 폼 프리필 PASS · BPO-10 → `/qa/`(BPO 10호 QA 제목·안내) PASS · BPO-02 EDC(`out_call/?wf=edc` = BPO 2호 EDC · `edc.krep.co.kr` 200) PASS · 홈 내부 링크 24개 전부 200.
+  - 캡처: `downloads/bpo-solo-01-390.png` · `downloads/bpo-solo-04-390.png` · `downloads/bpo-solo-03-390.png` · `downloads/bpo-home-rooms-fixed-390.png`(+ `-full`) · `downloads/bpo-home-rooms-bottom-390.png`.
+
 ## 2026-12-31 (planB-rooms) — 📱 BPO 1~10호 마케미 B안(세로 2블록 + BPO-10 통화 점검 + 별도 1줄) · 2027년 1~3월 무료 3곳 · 시연 5종 줄 정리 · 전 페이지 모바일 화면 고정 (커밋 `eea17f8`)
 
 - **요청**: 의장 승인 — "[B안(추천·세로 2블록)으로 적용] BPO 1~10호 배치안은 마케미 추천 B안(세로 2블록 + EDC 별도 1줄 + 1~3월 무료)으로 적용하고, 390px 화면 고정까지 함께 반영해 배포해 주세요." · 정본 `work/makemi-worker/reports/2026-12-31-bpo-10rooms-layout.md` · 목업 `mock-B.html`.
