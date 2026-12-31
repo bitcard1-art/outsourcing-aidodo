@@ -411,6 +411,7 @@ window.AX_EN = {
   opt4: "Trade documents · logistics sourcing",
   opt5: "Finance · bookkeeping · settlement",
   opt6: "Research · database · briefings",
+  optBpo08: "BPO-08 · Rental &amp; subscription payment-date reminder (outbound)",
   lQty: "Scale (staff · monthly cases)",
   phQty: "e.g. 15 staff · 1,200 cases a month",
   lMessage: "Describe the work",

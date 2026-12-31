@@ -346,4 +346,34 @@
       if (c) c.focus();
     });
   }
+
+  /* ---------- 방 카드에서 넘어온 상담 신청 (?bpo=08#inquiry) — 그 방으로 문의 폼을 미리 맞춘다 ---------- */
+  (function () {
+    var bpo = "";
+    try { bpo = String(new URLSearchParams(location.search).get("bpo") || "").trim(); } catch (e) { bpo = ""; }
+    if (!bpo) return;
+    var ROOMS = {
+      "08": {
+        value: "BPO-08",
+        ko: "렌탈·구독 결제일 사전 안내(BPO-08) 상담 신청 — 결제일 3일 전 안내 전화(추심 아님 · 총 3회 상한).",
+        en: "Request a consult for BPO-08 · rental & subscription payment-date reminder — a reminder call 3 days before the billing date (not debt collection · max 3 calls)."
+      }
+    };
+    var r = ROOMS[bpo];
+    if (!r) return;
+    var cat = document.getElementById("f_category");
+    if (cat) {
+      for (var i = 0; i < cat.options.length; i++) {
+        if (cat.options[i].value === r.value) { cat.selectedIndex = i; break; }
+      }
+    }
+    var msgEl = document.getElementById("f_message");
+    if (msgEl && !msgEl.value) msgEl.value = current === "en" ? r.en : r.ko;
+    /* 해시 앵커는 첫 레이아웃(폰트·이미지 전)에 잡혀 어긋날 수 있어, 폼을 채운 뒤 한 번 더 문의 섹션으로 내려 준다 */
+    var goInquiry = function () {
+      try { var sec = document.getElementById("inquiry"); if (sec) sec.scrollIntoView({ block: "start" }); } catch (e) {}
+    };
+    if (document.readyState === "complete") setTimeout(goInquiry, 80);
+    else window.addEventListener("load", function () { setTimeout(goInquiry, 80); });
+  })();
 })();

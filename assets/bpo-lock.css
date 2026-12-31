@@ -1,8 +1,12 @@
 /* 2026-12-31 · 모바일 화면 고정 — 확대·가로 밀림 잠금 (aidodo.kr과 동일 방식, bpo.aidodo.kr 전 페이지 공통)
-   viewport meta(maximum-scale=1.0, user-scalable=no) + overflow-x clip + body touch-action pan-y + assets/bpo-lock.js(scrollX 0 가드). */
-html{max-width:100%;overflow-x:hidden;overflow-x:clip;overscroll-behavior-x:none;}
-body{max-width:100%;overflow-x:hidden;overflow-x:clip;overscroll-behavior-x:none;touch-action:pan-y;-webkit-text-size-adjust:100%;text-size-adjust:100%;}
-/* 의도된 가로 스크롤(표·코드·칩 줄)만 좌우 팬 허용 */
-.tbl-wrap,.qa-tbl-wrap,.kz-scroll,.kz-tabs,.op-nav,.doc-outer,.scroll,.bpo-entry .container,pre.code,.done-box pre{
-  touch-action:pan-x pan-y;-webkit-overflow-scrolling:touch;
+   viewport meta(maximum-scale=1.0, user-scalable=no) + overflow-x clip + touch-action pan-y + assets/bpo-lock.js(scrollX 0 가드·핀치 차단).
+   html·body 를 화면 폭에 고정하고, 넘치는 자식은 각자 안에서만(overflow-x:auto) 스크롤한다. */
+html, body { width: 100%; max-width: 100%; }
+html { overflow-x: hidden; overflow-x: clip; overscroll-behavior-x: none; touch-action: pan-y; }
+body { overflow-x: hidden; overflow-x: clip; overscroll-behavior-x: none; touch-action: pan-y; -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+/* 미디어가 컨테이너보다 넓어 가로를 뚫지 않게 (인라인 max-width:none 로고는 인라인 값이 우선) */
+img, svg, video, canvas, iframe { max-width: 100%; }
+/* 의도된 가로 스크롤(표·코드·칩 줄)만 좌우 팬 허용 — 끝에서 페이지로 넘겨 밀리지 않게 overscroll-behavior-x: contain */
+.tbl-wrap, .qa-tbl-wrap, .kz-scroll, .kz-tabs, .op-nav, .doc-outer, .scroll, .bpo-entry .container, pre.code, .done-box pre {
+  touch-action: pan-x pan-y; -webkit-overflow-scrolling: touch; overscroll-behavior-x: contain;
 }
