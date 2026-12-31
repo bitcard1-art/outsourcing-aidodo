@@ -1,5 +1,17 @@
 # 배포 상태 — AIDODO AI 아웃소싱 (AI BPO) · bpo.aidodo.kr
 
+## 2026-12-31 (planB-rooms) — 📱 BPO 1~10호 마케미 B안(세로 2블록 + BPO-10 통화 점검 + 별도 1줄) · 2027년 1~3월 무료 3곳 · 시연 5종 줄 정리 · 전 페이지 모바일 화면 고정 (커밋 `eea17f8`)
+
+- **요청**: 의장 승인 — "[B안(추천·세로 2블록)으로 적용] BPO 1~10호 배치안은 마케미 추천 B안(세로 2블록 + EDC 별도 1줄 + 1~3월 무료)으로 적용하고, 390px 화면 고정까지 함께 반영해 배포해 주세요." · 정본 `work/makemi-worker/reports/2026-12-31-bpo-10rooms-layout.md` · 목업 `mock-B.html`.
+- **변경 (`bpo.aidodo.kr` — `index.html` · `assets/oss-en.js` · 신규 `assets/bpo-lock.css`·`assets/bpo-lock.js` · 전 HTML 20쪽)**
+  - **홈 히어로 아래 새 섹션 `#rooms`** (`#rooms-inbound` · `#rooms-outbound` · `#rooms-qa`, 정적 HTML · JS 0): 인바운드 6개 방(01·04·03 `지금 시작 가능` + `시연 보기 →` `/in_call/?wf=dermatology|commerce|as_intake` · 05·06·07 `2차 확장 · 준비 중` 회색·버튼 없음) · 아웃바운드 2개 방(08 `지금 시작 가능` + `상담 신청 → #inquiry` · 09 준비 중) · BPO-10 통화 품질 전수 점검(`시연 보기 → /qa/`) · 맨 아래 회색 1줄 `별도 서비스 — 케이알시스 EDC 카드 확인 전화(중복거래 확인) → edc.krep.co.kr | 10개 방 전체 시연 목록 → 데모 센터(43.203.13.43)`.
+  - **2027년 1~3월 무료 3곳** — ① 히어로 eyebrow 금색 알약 `2027년 1~3월 무료` ② fact-strip `시작 단위` 값 `2027년 1~3월 무료` + `플랫폼 이용료 0원 · 결제 없음 · 4월부터 2주 파일럿 99만~150만 원(전환 시 전액 차감)` ③ 방 섹션 헤더 1줄 `지금 시작 가능한 5개 방은 2027년 1~3월 무료 — 플랫폼 이용료 0원 · 결제 없음`. "10개 방 모두 무료" 표기 0 · 무료 배지는 01·03·04·08·10 다섯 방만.
+  - **상단 「시연 5종」 줄 삭제**(`2호 · EDC 아웃바운드` 칩 포함) — 새 방 섹션으로 대체 · 「바로가기」 줄 유지.
+  - **전 HTML 20쪽 모바일 화면 고정**(홈 · out_call · in_call · edc · qa · consult · callcenter · trade · krsys · sales · finance · research · global_sales · edc-demo · edc/sandbox · pilot-2week ko/en · privacy · terms · 404): viewport `width=device-width, initial-scale=1, maximum-scale=1.0, user-scalable=no, viewport-fit=cover` · `bpo-lock.css`(`html,body{max-width:100%;overflow-x:hidden;overflow-x:clip;overscroll-behavior-x:none}` + `body{touch-action:pan-y}` + `.tbl-wrap`·`pre.code`·`.bpo-entry .container` 등 의도된 가로 스크롤만 `touch-action:pan-x pan-y`) · `bpo-lock.js`(scrollX 0 가드 · gesturestart/dblclick 차단, defer).
+  - 기존 실시간 음성(WebSocket) · AIDODO Voice 1·2·3 · `?wf=edc` 호환 · 요금/문의 섹션 무변경.
+- **검증 (Playwright, 라이브 bpo.aidodo.kr)**: 18쪽 × 390×844 / 1440×900 = 36회 — `scrollWidth` 390/1440 전부 일치 · 가로 넘침 0px · 가로 강제 스크롤 후 `scrollX 0` · 콘솔·페이지 오류 0건 · viewport meta 20/20 확인 · `?lang=en` 번역(방 섹션·무료 알약·fact-strip) 확인. 캡처 `downloads/bpo-planB-390.png` · `downloads/bpo-planB-1440.png`.
+- **Pages**: push `e03661b..eea17f8` → run 52875241197 success.
+
 ## 2026-12-30 (rail-edc-voice) — ☰ 좌측 메뉴에「시연 · 보이스」그룹 신설 — EDC 테스트 콘솔 + AIDODO Voice 1·2·3
 
 - **요청**: 의장님 직접 지시 — "Bpo에 edc 테스트로있는게. 좌측메뉴에. 옮겨줘 Aidodo. 보이스 3개 같이".
