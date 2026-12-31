@@ -1,0 +1,8 @@
+/* 2026-12-31 · 모바일 화면 고정 — 확대·가로 밀림 잠금 (aidodo.kr과 동일 방식, bpo.aidodo.kr 전 페이지 공통)
+   viewport meta(maximum-scale=1.0, user-scalable=no) + overflow-x clip + body touch-action pan-y + assets/bpo-lock.js(scrollX 0 가드). */
+html{max-width:100%;overflow-x:hidden;overflow-x:clip;overscroll-behavior-x:none;}
+body{max-width:100%;overflow-x:hidden;overflow-x:clip;overscroll-behavior-x:none;touch-action:pan-y;-webkit-text-size-adjust:100%;text-size-adjust:100%;}
+/* 의도된 가로 스크롤(표·코드·칩 줄)만 좌우 팬 허용 */
+.tbl-wrap,.qa-tbl-wrap,.kz-scroll,.kz-tabs,.op-nav,.doc-outer,.scroll,.bpo-entry .container,pre.code,.done-box pre{
+  touch-action:pan-x pan-y;-webkit-overflow-scrolling:touch;
+}
