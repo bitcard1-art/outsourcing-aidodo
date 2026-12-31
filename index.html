@@ -3,7 +3,7 @@
 <head>
 <link rel="preload" as="image" href="/assets/aidodo-logo-mark.png" fetchpriority="high">
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
 <title>업무 아웃소싱 · 해외영업 대행 — AIDODO AI 아웃소싱 (AI BPO) | KRSYS Inc.</title>
 <meta name="description" content="업무 아웃소싱 · 해외영업 대행 — 직원을 한 명 더 채용해야 합니까? 그 자리를 2주 동안 AI에게 맡겨 보고 결정하십시오. 콜센터·CS·해외영업·수출입 서류·규제·인증·해외 공공조달까지 9대 업무를 통째로 위탁하면 AX Cloud 엔진 위에서 AI가 24시간 실행하고, 예외·승인만 귀사 담당자에게 넘깁니다. 런칭 기념 3개월 무료(2027년 1~3월, 플랫폼 이용료 0원·무료 상담·10분 데모) 기간에는 무료로 시작하고, 2주 파일럿은 정상 요금 기간 유료 99만~150만 원(부가세 별도, 본계약 전환 시 전액 차감)입니다. 케이알시스(KRSYS Inc.)의 AI 업무 아웃소싱(AI BPO).">
 <meta name="author" content="KRSYS Inc. · 고도희 (Head of AI Outsourcing &amp; Contact Center)">
@@ -381,6 +381,38 @@ html[lang="en"] .nav-links a { font-size: 12.4px; padding: 8px 7px; letter-spaci
 .two-col b{color:var(--navy);}
 @media(max-width:900px){.tracks,.two-col{grid-template-columns:1fr;}}
 @media(max-width:520px){.track{padding:20px 17px;} .track dl > div{grid-template-columns:1fr;gap:1px;}}
+
+/* 2026-12-31 · 히어로 바로 아래 1·2번 시연 카드 2장 + 업종별 데모 센터 1줄 배너 */
+.picks{background:#fff;border-bottom:1px solid var(--line-2);padding:36px 0 30px;}
+.picks-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px;}
+.pick{position:relative;display:flex;flex-direction:column;min-width:0;border:1.5px solid rgba(176,131,68,.55);border-radius:20px;background:linear-gradient(180deg,#FFFCF6 0%,#FFFFFF 70%);box-shadow:0 22px 48px -34px rgba(15,23,42,.45);padding:28px 28px 26px;}
+.pick-top{display:flex;align-items:center;gap:10px;flex-wrap:wrap;}
+.pick-no{display:inline-flex;align-items:center;justify-content:center;min-width:44px;height:30px;padding:0 11px;border-radius:999px;background:var(--gold);color:#1B1408;font-size:15px;font-weight:850;letter-spacing:.03em;line-height:1;}
+.pick-t{margin:14px 0 0;font-size:clamp(24px,2.5vw,32px);line-height:1.25;letter-spacing:-.03em;font-weight:800;color:var(--navy);word-break:keep-all;}
+.pick-d{margin:8px 0 0;font-size:clamp(16px,1.5vw,19px);line-height:1.55;color:#42506A;font-weight:600;}
+.pick-btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;align-self:flex-start;margin-top:22px;padding:15px 26px;border-radius:12px;background:var(--navy);color:#fff;font-size:17px;font-weight:750;letter-spacing:-.01em;text-decoration:none;box-shadow:var(--shadow-sm);transition:background .15s,transform .12s;}
+.pick-btn:hover{background:#1a2742;}
+.pick-btn:active{transform:translateY(1px);}
+.pick-btn b{font-weight:750;}
+.picks-more{display:flex;align-items:center;flex-wrap:wrap;gap:8px 16px;margin-top:16px;}
+.picks-demo{display:inline-flex;align-items:center;gap:6px;font-size:15px;font-weight:750;color:#1E3A8A;text-decoration:none;border-bottom:1px solid rgba(30,58,138,.3);padding-bottom:2px;}
+.picks-demo:hover{border-bottom-color:#1E3A8A;}
+.picks-edc{font-size:13px;color:var(--muted);}
+.picks-edc a{color:inherit;text-decoration:underline;text-underline-offset:2px;}
+@media (max-width:760px){
+  .picks{padding:24px 0 22px;}
+  .picks .container{padding:0 18px;}
+  .picks-grid{grid-template-columns:1fr;gap:14px;}
+  .pick{padding:22px 20px 20px;border-radius:16px;}
+  .pick-btn{align-self:stretch;width:100%;padding:16px 20px;font-size:17px;}
+  .picks-more{gap:6px 12px;}
+  .picks-demo{font-size:14.5px;}
+  .picks-edc{font-size:12.5px;width:100%;}
+}
+/* 2026-12-31 · 모바일 화면 고정 — 확대·가로 밀림 잠금 (aidodo.kr과 동일) */
+html{max-width:100%;overflow-x:hidden;overflow-x:clip;overscroll-behavior-x:none;}
+body{max-width:100%;overflow-x:hidden;overflow-x:clip;touch-action:pan-y;overscroll-behavior-x:none;}
+.bpo-entry .container,.tbl-wrap{touch-action:pan-x pan-y;}
 </style>
 <link rel="icon" type="image/png" sizes="64x64" href="/assets/aidodo-favicon-64.png">
 <link rel="icon" type="image/png" sizes="192x192" href="/assets/aidodo-favicon-192.png">
@@ -602,6 +634,30 @@ html[lang="en"] .nav-links a { font-size: 12.4px; padding: 8px 7px; letter-spaci
         </div>
       </div>
     </div>
+  </div>
+</section>
+
+<!-- 2026-12-31 · 히어로 바로 아래 1·2번 큰 카드(01 병의원·매장 AI CS · 02 BUYDESK 구매 BPO) + 업종별 10개 방 데모 센터 1줄 -->
+<section class="picks" id="picks" aria-label="BPO 주력 시연 두 가지 · Two flagship demos">
+  <div class="container">
+    <div class="picks-grid">
+      <article class="pick">
+        <p class="pick-top"><span class="pick-no" aria-hidden="true">01</span></p>
+        <h2 class="pick-t" data-i18n="pick1T">병의원·매장 AI CS</h2>
+        <p class="pick-d" data-i18n="pick1D">24시간 다국어 예약·문의</p>
+        <a class="pick-btn" href="https://kamf.aidodo.kr/clinic/" target="_blank" rel="noopener"><span data-i18n="pickBtn">시연 보기</span> <b aria-hidden="true">→</b></a>
+      </article>
+      <article class="pick">
+        <p class="pick-top"><span class="pick-no" aria-hidden="true">02</span></p>
+        <h2 class="pick-t" data-i18n="pick2T">BUYDESK 구매 BPO</h2>
+        <p class="pick-d" data-i18n="pick2D">공급처 찾기·견적·협상 대행</p>
+        <a class="pick-btn" href="https://trade.aidodo.kr/buydesk/" target="_blank" rel="noopener"><span data-i18n="pickBtn">시연 보기</span> <b aria-hidden="true">→</b></a>
+      </article>
+    </div>
+    <p class="picks-more">
+      <a class="picks-demo" href="http://43.203.13.43/" target="_blank" rel="noopener"><span data-i18n="pickBanner">업종별 10개 방 데모 센터</span> <b aria-hidden="true">→</b></a>
+      <span class="picks-edc"><span data-i18n="pickBannerEdc">EDC는 별도</span> <a href="http://edc.krep.co.kr/" target="_blank" rel="noopener">edc.krep.co.kr</a></span>
+    </p>
   </div>
 </section>
 
@@ -2101,7 +2157,7 @@ html[lang="en"] .nav-links a { font-size: 12.4px; padding: 8px 7px; letter-spaci
 </footer>
 </main>
 
-<script src="assets/oss-en.js?v=20261224demo2"></script>
+<script src="assets/oss-en.js?v=20261231picks1"></script>
 <script src="assets/oss.js?v=20261223clean1"></script>
 <script src="assets/bpo-shell.js?v=20261217drawer"></script>
 <script src="assets/bpo-pickle.js?v=20261217rail"></script>
@@ -2194,6 +2250,27 @@ html[lang="en"] .nav-links a { font-size: 12.4px; padding: 8px 7px; letter-spaci
   });
   window.addEventListener("hashchange", function () { revealHash(location.hash || "", true); });
   if (location.hash) setTimeout(function () { revealHash(location.hash || "", true); }, 120);
+})();
+</script>
+
+<script>
+/* 2026-12-31 · 모바일 화면 고정 — 가로 밀림(삼성 인터넷) 0 보장: scrollX가 생기면 즉시 0으로 되돌리고, 핀치 확대 제스처를 막는다(aidodo.kr과 동일). */
+(function () {
+  function lockX() {
+    if (window.scrollX !== 0 || document.documentElement.scrollLeft !== 0 || document.body.scrollLeft !== 0) {
+      try { window.scrollTo({ left: 0, top: window.scrollY, behavior: "instant" }); }
+      catch (e) { window.scrollTo(0, window.scrollY); }
+      document.documentElement.scrollLeft = 0;
+      if (document.body) document.body.scrollLeft = 0;
+    }
+  }
+  window.addEventListener("scroll", lockX, { passive: true });
+  window.addEventListener("orientationchange", function () { setTimeout(lockX, 60); });
+  window.addEventListener("resize", lockX);
+  document.addEventListener("gesturestart", function (e) { e.preventDefault(); }, { passive: false });
+  if (window.matchMedia && window.matchMedia("(pointer: coarse)").matches) {
+    document.addEventListener("dblclick", function (e) { e.preventDefault(); }, { passive: false });
+  }
 })();
 </script>
 </body>

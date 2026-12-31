@@ -902,5 +902,12 @@ window.AX_EN = {
   ecoCsName: "AIDODO CS · Dori",
   ecoCsRole: "Unified AI customer centre · AI consultation &amp; intake",
   ecoJobName: "AIDODO Job",
-  ecoJobRole: "Visa, stay and entry cases by country — Stage 1 safe open (free)"
+  ecoJobRole: "Visa, stay and entry cases by country — Stage 1 safe open (free)",
+  pick1T: "Clinic &amp; store AI CS",
+  pick1D: "24/7 multilingual bookings &amp; inquiries",
+  pick2T: "BUYDESK purchasing BPO",
+  pick2D: "Supplier search, quotes &amp; negotiation",
+  pickBtn: "See demo",
+  pickBanner: "Industry demo centre — 10 rooms",
+  pickBannerEdc: "EDC is separate"
 };
