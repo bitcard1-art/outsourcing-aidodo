@@ -395,7 +395,7 @@ window.AX_EN = {
   iqLead: "Leave your company name, contact and the repetitive work you want to hand over. We reply with the pilot scope, what you need to prepare and the expected volume. Inquiries through the card are taken by AI around the clock.",
 
   formH: "Outsourcing inquiry",
-  formSub: "Company name and email are required. Everything else can be left blank.",
+  formSub: "Company name, email and consent to the collection and use of personal information are required. Everything else can be left blank.",
   lCompany: "Company <span class=\"req\">*</span>",
   phCompany: "e.g. Precision Parts Co.",
   lName: "Your name",
@@ -885,7 +885,7 @@ window.AX_EN = {
   famSummary: "AIDODO family sites",
   ariaFootNav: "Footer links",
   bizTel: "Tel 1544-7668",
-  footCopy: "© 2026 KRSYS Inc.",
+  footCopy: "© 2027 KRSYS Inc.",
   beK: "Quick links",
   bePilot: "2-week pilot · terms",
   beEdc: "EDC AI call centre console",

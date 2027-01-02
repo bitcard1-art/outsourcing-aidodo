@@ -183,7 +183,8 @@
   var C = {
     running: false, busy: false, speaking: false, listening: false,
     callId: null, startMs: 0, timerId: null, history: [], summary: null,
-    rec: null, ttsOn: true, spoken: "", mode: ""
+    rec: null, ttsOn: true, spoken: "", mode: "",
+    micDenied: false, micWarned: false
   };
   var SR = window.SpeechRecognition || window.webkitSpeechRecognition;
 
@@ -215,6 +216,7 @@
   function startCall() {
     if (C.running) return;
     C.running = true; C.busy = false; C.history = []; C.summary = null; C.mode = "";
+    C.micDenied = false; C.micWarned = false;
     C.callId = "BPO-" + Date.now().toString(36).toUpperCase();
     C.ttsOn = $("ttsOn").checked;
     $("log").innerHTML = "";
@@ -290,7 +292,7 @@
 
   /* ── 음성인식 ───────────────────────────────────────────────── */
   function startListening() {
-    if (!SR || !C.running || C.speaking) return;
+    if (!SR || !C.running || C.speaking || C.micDenied) return;
     try {
       if (!C.rec) {
         C.rec = new SR();
@@ -306,14 +308,20 @@
         };
         C.rec.onerror = function (ev) {
           if (ev && (ev.error === "not-allowed" || ev.error === "service-not-allowed")) {
-            logTurn("sys", "마이크 권한이 없습니다 — 입력창으로 계속하거나 주소창의 마이크를 허용해 주세요.");
+            /* 권한 거절은 재시작 루프를 멈추고 한 번만 안내한다(2027-01-02 검수 — 같은 안내 279회 반복 수정) */
+            C.micDenied = true; C.listening = false;
+            if (!C.micWarned) {
+              C.micWarned = true;
+              logTurn("sys", "마이크 권한이 없습니다 — 입력창으로 계속하거나 주소창의 마이크를 허용해 주세요.");
+            }
             $("btnMic").classList.remove("on");
+            setState("마이크 권한 없음 — 입력창으로 계속", "warn");
           }
         };
         C.rec.onend = function () {
           C.listening = false;
           $("btnMic").classList.remove("on");
-          if (C.running && !C.speaking) { setTimeout(function () { if (C.running && !C.speaking) startListening(); }, 250); }
+          if (C.running && !C.speaking && !C.micDenied) { setTimeout(function () { if (C.running && !C.speaking && !C.micDenied) startListening(); }, 250); }
         };
       }
       C.rec.start();
@@ -588,7 +596,7 @@
     });
     $("btnMic").addEventListener("click", function () {
       if (C.listening) { stopListening(); setState("마이크 꺼짐 — 입력창으로 계속", "warn"); }
-      else { startListening(); setState("🎙 듣는 중 — 말씀하세요", "live"); }
+      else { C.micDenied = false; C.micWarned = false; startListening(); setState("🎙 듣는 중 — 말씀하세요", "live"); }
     });
     $("btnTicket").addEventListener("click", sendTicket);
     $("btnFoldSum").addEventListener("click", function () { $("sumCard").hidden = true; });

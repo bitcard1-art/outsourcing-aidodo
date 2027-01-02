@@ -65,8 +65,22 @@
     if (langCode) langCode.textContent = current.toUpperCase();
     try { localStorage.setItem("aidodo-bpo-lang", current); } catch (e) {}
     if (submitBtn && submitting) submitBtn.textContent = tr("sending", "접수 중…");
+    syncPilotLinks();
     renderCalc();
     syncTableLabels();
+  }
+
+  /* 언어에 맞는 파일럿·요금표 주소로 연결 — EN은 /pilot-2week/en/ (2027-01-02 검수) */
+  function syncPilotLinks() {
+    var links = document.querySelectorAll('a[href*="/pilot-2week/"]');
+    Array.prototype.forEach.call(links, function (a) {
+      var h = a.getAttribute("href") || "";
+      if (current === "en") {
+        if (!/\/pilot-2week\/en\//.test(h)) a.setAttribute("href", h.replace("/pilot-2week/", "/pilot-2week/en/"));
+      } else if (/\/pilot-2week\/en\//.test(h)) {
+        a.setAttribute("href", h.replace("/pilot-2week/en/", "/pilot-2week/"));
+      }
+    });
   }
 
   var langSelect = document.querySelector("[data-lang-select]");
