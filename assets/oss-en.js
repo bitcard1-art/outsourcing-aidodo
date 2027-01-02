@@ -941,5 +941,26 @@ window.AX_EN = {
   ecoCsName: "AIDODO CS · Dori",
   ecoCsRole: "Unified AI customer centre · AI consultation &amp; intake",
   ecoJobName: "AIDODO Job",
-  ecoJobRole: "Visa, stay and entry cases by country — Stage 1 safe open (free)"
+  ecoJobRole: "Visa, stay and entry cases by country — Stage 1 safe open (free)",
+  /* 2027-01-02 전면 상품 2축 — ① 인바운드 ② 아웃바운드 */
+  taKicker: "Front products · two axes",
+  taH: "① Inbound · ② Outbound — two ways to outsource",
+  taLead: "<b>Inbound</b> is the bookings, enquiries and calls that come in; <b>outbound</b> is lead discovery and overseas/domestic sales. Both start free in Jan–Mar 2027 — run a 2-week pilot, then decide.",
+  taInK: "① Inbound · INBOUND",
+  taInH: "Bookings, enquiries and multilingual CS outsourced",
+  taInD: "AI gives first-line replies in five languages, 24/7, to incoming bookings, enquiries and questions by phone, chat and email, and takes bookings. Clinic CS (night and foreign-patient enquiries first, handed to the doctor) is the same axis.",
+  taInL1: "Bookings · enquiries · multilingual CS (KO·EN·VI·JA·ZH) — 24/7 first response",
+  taInL2: "Clinic CS — 30-day managed pilot KRW 490,000 for the first 30 days → KRW 490k/990k/1.99–2.49M per month",
+  taInL3: "CS · first response KRW 990k–1.5M+ per month · 2-week pilot KRW 990k–1.5M (fully credited on conversion)",
+  taInCta: "See the six inbound rooms →",
+  taInCta2: "Inbound outsourcing consult →",
+  taOutK: "② Outbound · OUTBOUND",
+  taOutH: "Lead discovery and overseas/domestic sales outsourced",
+  taOutD: "AI finds candidates in 108k Korean companies and 32k overseas buyers, then calls and emails first to book consultations and secure a first reply. Overseas sales outsourcing and scripted outbound calls are the same axis.",
+  taOutL1: "Overseas sales · buyer discovery — Track A KRW 1.5–3M per month + setup KRW 2–5M (one-off) + success fee 5–7% of FOB · Track B 50:50 of net margin, zero-cost pilot",
+  taOutL2: "Scripted outbound calls (confirm · inform · book) — KRW 900–1,300 per call · full recording + TRACE decision log",
+  taOutL3: "Free Jan–Mar 2027 · 2-week pilot KRW 990k–1.5M (fully credited on conversion)",
+  taOutCta: "See the two outbound rooms →",
+  taOutCta2: "Outbound outsourcing consult →"
+
 };
