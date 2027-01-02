@@ -394,6 +394,7 @@ html[lang="en"] .nav-links a { font-size: 12.4px; padding: 8px 7px; letter-spaci
 .bpo-rooms h2.rm-h em{font-style:normal;color:#1D4ED8;}
 .bpo-rooms .rm-lead{margin:10px 0 0;font-size:15.5px;line-height:1.65;color:#42506A;max-width:760px;}
 .bpo-rooms .rm-free{margin:12px 0 0;display:inline-flex;align-items:center;gap:8px;font-size:14.5px;font-weight:800;color:#7A4F0B;background:#FFF7E6;border:1px solid rgba(176,131,68,.45);border-radius:10px;padding:8px 12px;line-height:1.5;}
+.bpo-rooms .rm-med{margin:10px 0 0;font-size:13.5px;line-height:1.6;color:#7A4F0B;background:#FFF7E6;border:1px solid rgba(176,131,68,.35);border-radius:8px;padding:8px 12px;max-width:760px;}
 .rm-block{margin-top:22px;}
 .rm-head{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px;}
 .rm-dir{display:inline-flex;align-items:center;height:30px;padding:0 12px;border-radius:999px;font-size:13.5px;font-weight:850;letter-spacing:.02em;line-height:1;white-space:nowrap;}
@@ -674,6 +675,7 @@ html[lang="en"] .nav-links a { font-size: 12.4px; padding: 8px 7px; letter-spaci
     <h2 class="rm-h" data-i18n="rmH">전화는 두 갈래입니다 — <em>걸려오는 전화</em>, <em>AI가 먼저 거는 전화</em></h2>
     <p class="rm-lead" data-i18n="rmLead">10가지 방을 인바운드 6 · 아웃바운드 2 · 통화 점검 1로 나눴습니다(케이알시스 EDC는 별도 서비스). 내 업종과 같은 줄을 고르시면 됩니다.</p>
     <p class="rm-free" data-i18n="rmFree">지금 시작 가능한 5개 방은 2027년 1~3월 무료 — 플랫폼 이용료 0원 · 결제 없음</p>
+    <p class="rm-med" data-i18n="rmMed">※ 병의원 관련 방은 예약·운영 안내 보조이며, 의료 상담·진료 행위가 아닙니다.</p>
   </div>
   <div class="container">
     <div class="rm-block" id="rooms-inbound">
@@ -1146,7 +1148,7 @@ html[lang="en"] .nav-links a { font-size: 12.4px; padding: 8px 7px; letter-spaci
           <div class="cr-tile">
             <span class="cr-k" data-i18n="clR3k">예상 효율 여력 (연간)</span>
             <span class="cr-v" id="calcGap">5,910만 원</span>
-            <span class="cr-s" id="calcGapSub">재배치·채용 대체 기준 약 2.1명분</span>
+            <span class="cr-s" id="calcGapSub">재배치·채용 대체 기준 약 1.7명분</span>
           </div>
           <div class="calc-bars" aria-hidden="true">
             <div class="cbar"><span class="cb-track"><i id="calcBarLabor" style="width:100%"></i></span><span class="cb-cap" data-i18n="clBar1">인건비 환산</span></div>
@@ -1456,13 +1458,13 @@ html[lang="en"] .nav-links a { font-size: 12.4px; padding: 8px 7px; letter-spaci
           <p class="hero-lead" data-i18n="heroLead">반복 업무·콜센터·CS·해외영업을 통째로 위탁하세요. <strong>AX Cloud</strong> 엔진 위에서 AI가 24시간 실행하고, <strong>예외·승인만 귀사 담당자에게</strong> 넘깁니다. 채용 공고도, 교육 기간도, 야간 당직도 필요 없습니다. 국내는 물론 해외 중소기업도 영문·국문 24시간 접수로 CS·해외영업·수출입 서류·리서치를 맡길 수 있습니다.</p>
           <p class="hero-cloud" data-i18n="heroCloud"><b>직접 운영할지, 통째로 맡길지 고민된다면</b> — 같은 엔진을 우리 회사에 설치하는 <a href="https://cloud.aidodo.kr" target="_blank" rel="noopener">AX Cloud · cloud.aidodo.kr</a>와의 차이를 <a href="#compare">무엇을 사는가</a>에서 먼저 확인하세요. 도구는 사고 운영은 우리 팀이 하는 쪽(Cloud)과, 운영까지 넘기는 쪽(BPO)입니다.</p>
           <p class="hero-note" data-i18n="heroNote">업무별 담당자 판크 명함은 24시간 열려 있습니다 · 이메일 <a href="mailto:godori@aidodo.kr">godori@aidodo.kr</a></p>
-          <p id="pilot-2week-facts" data-i18n="pilotFacts" style="margin:12px 0 18px;padding:11px 14px;border:1px solid rgba(176,131,68,.45);border-radius:11px;background:rgba(176,131,68,.13);color:#E6EBF2;font-size:12.5px;line-height:1.7"><b style="color:#E7C58D">2주 파일럿 공개 기준</b> — 오픈테스트 0원·자동 결제 없음 · 트랙 A 월정액 / 트랙 B 순마진 50:50 성과 연동 · 월정액·성과 연동 다국어(베트남·일본·미국) AI 해외영업 대행 · 24시간 1차 AI 응대(영어·일본어·베트남어) → 다음 날 사람 단가 승인·견적 발송 · 5개국어 · EDC(카드 중복거래 확인) 보안 분리: 마스킹·감사기록, 보류 해제·취소·카드사 전문 송신은 별도 승인 · 소상공인 주문·예약 응대 + 만족도 조사(KAMF 연계) · <a href="/pilot-2week/" style="color:#E7C58D;font-weight:700;white-space:nowrap">2주 파일럿 · 요금 조건 보기 →</a></p>
+          <p id="pilot-2week-facts" data-i18n="pilotFacts" style="margin:12px 0 18px;padding:11px 14px;border:1px solid rgba(176,131,68,.45);border-radius:11px;background:rgba(176,131,68,.13);color:#E6EBF2;font-size:12.5px;line-height:1.7"><b style="color:#E7C58D">2주 파일럿 공개 기준</b> — 런칭 기념 3개월 무료(2027년 1~3월)·플랫폼 이용료 0원·자동 결제 없음 · 트랙 A 월정액 / 트랙 B 순마진 50:50 성과 연동 · 월정액·성과 연동 다국어(베트남·일본·미국) AI 해외영업 대행 · 24시간 1차 AI 응대(영어·일본어·베트남어) → 다음 날 사람 단가 승인·견적 발송 · 5개국어 · EDC(카드 중복거래 확인) 보안 분리: 마스킹·감사기록, 보류 해제·취소·카드사 전문 송신은 별도 승인 · 소상공인 주문·예약 응대 + 만족도 조사(KAMF 연계) · <a href="/pilot-2week/" style="color:#E7C58D;font-weight:700;white-space:nowrap">2주 파일럿 · 요금 조건 보기 →</a></p>
         </div>
         <div class="dev-bars">
 <a class="pilot-bar" href="/pilot-2week/" aria-label="2주 파일럿 · 요금 조건 보기">
   <span class="pb-in">
     <span class="pb-tag" data-i18n="pbPilotTag" style="background:#B08344;color:#1B1408">공개 기준</span>
-    <span class="pb-txt"><b data-i18n="pbPilotT" style="color:#fff">2주 파일럿 · 트랙 A/B · EDC 보안</b><span data-i18n="pbPilotS" style="color:#c9d3e1"> — 오픈테스트 0원·자동 결제 없음 · 24시간 1차 AI 응대 → 사람 단가 승인 · 5개국어</span></span>
+    <span class="pb-txt"><b data-i18n="pbPilotT" style="color:#fff">2주 파일럿 · 트랙 A/B · EDC 보안</b><span data-i18n="pbPilotS" style="color:#c9d3e1"> — 런칭 기념 3개월 무료(2027년 1~3월)·플랫폼 이용료 0원·자동 결제 없음 · 24시간 1차 AI 응대 → 사람 단가 승인 · 5개국어</span></span>
     <span class="pb-go" data-i18n="pbPilotGo" style="color:#e7c58d">2주 파일럿 · 요금 조건 보기 →</span>
   </span>
 </a>
@@ -2240,8 +2242,8 @@ html[lang="en"] .nav-links a { font-size: 12.4px; padding: 8px 7px; letter-spaci
 </footer>
 </main>
 
-<script src="assets/oss-en.js?v=20261231planB1"></script>
-<script src="assets/oss.js?v=20261223clean1"></script>
+<script src="assets/oss-en.js?v=20270102audit1"></script>
+<script src="assets/oss.js?v=20270102audit1"></script>
 <script src="assets/bpo-shell.js?v=20261217drawer"></script>
 <script src="assets/bpo-pickle.js?v=20261217rail"></script>
 <script src="https://cloud.aidodo.kr/assets/account-widget.js?v=20261219my2" defer></script>

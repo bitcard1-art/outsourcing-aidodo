@@ -128,7 +128,8 @@
     var labor = people * perCap * (ratioPct / 100);
     var bpoYear = monthly * 12;
     var gap = labor - bpoYear;
-    var fte = people * (ratioPct / 100);
+    /* 효율 여력(절감액)을 1인당 연간 비용으로 나눈 명분 — 5,910만 ÷ 3,500만 ≈ 1.7 */
+    var fte = perCap > 0 ? gap / perCap : 0;
 
     if (calcEls.peopleOut) {
       calcEls.peopleOut.textContent = current === "en"
@@ -161,7 +162,7 @@
       calcEls.gapSub.textContent = gap < 0
         ? (current === "en" ? "BPO costs more than the staffing equivalent" : "BPO 연간 비용이 인건비 환산보다 큽니다")
         : (current === "en"
-            ? "≈ " + fte.toFixed(1) + " FTE re-deployed or not hired, per year"
+            ? "≈ " + fte.toFixed(1) + " person-years of cost (re-deploy or avoid hiring), per year"
             : "재배치·채용 대체 기준 약 " + fte.toFixed(1) + "명분");
     }
     var max = Math.max(labor, bpoYear, 1);
