@@ -688,14 +688,14 @@
       list.innerHTML = '<li class="ln-denied"><b>관리자 연결이 필요합니다</b>' +
         "미답변 결손 원장·보강 등록은 관리자 API(api.aidodo.kr/v1/admin/callcenter/learning)만 열 수 있어, 키가 없을 때는 원장을 부르지 않습니다. <b>🔑 관리자 키</b>를 한 번 넣으면 이 브라우저에만 저장되어 다음부터 바로 열립니다." +
         '<span style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn btn-outline btn-sm" type="button" data-ln-key>🔑 관리자 키 입력</button>' +
-        '<button class="btn btn-outline btn-sm" type="button" data-ln-sso>통합 로그인(관리자)으로 시도</button></span></li>';
+        '<button class="btn btn-outline btn-sm" type="button" data-ln-sso>AIDODO 계정 로그인(관리자)으로 시도</button></span></li>';
       var kb = list.querySelector("[data-ln-key]");
       if (kb) kb.addEventListener("click", function () { openKeyForm(true); });
       var sb = list.querySelector("[data-ln-sso]");
       if (sb) sb.addEventListener("click", function () { loadLearning(true); });
     } else if (learn.denied) {
       list.innerHTML = '<li class="ln-denied"><b>관리자 키가 필요합니다</b>' +
-        "미답변 결손 원장은 관리자 API(api.aidodo.kr/v1/admin/callcenter/learning)만 열 수 있습니다. 위 <b>🔑 관리자 키</b>로 연결하거나, aidodo 통합 로그인의 관리자 계정으로 로그인한 뒤 다시 열어 주세요.</li>";
+        "미답변 결손 원장은 관리자 API(api.aidodo.kr/v1/admin/callcenter/learning)만 열 수 있습니다. 위 <b>🔑 관리자 키</b>로 연결하거나, AIDODO 계정 로그인(관리자)으로 로그인한 뒤 다시 열어 주세요.</li>";
     } else if (learn.error) {
       list.innerHTML = '<li class="cc-empty">원장을 불러오지 못했습니다: ' + esc(learn.error.message) + "</li>";
     } else if (!gaps.length) {
